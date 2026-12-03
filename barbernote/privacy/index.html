@@ -69,7 +69,7 @@
   <div class="content">
     <div class="doc-label">Legal</div>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 6 November 2026</p>
+    <p class="updated">Last updated: 3 December 2026</p>
 
     <p>This privacy policy applies to the BarberNote app. BarberNote is developed by EloLabs.</p>
 
@@ -212,20 +212,31 @@
       <li>The name and phone number you enter.</li>
       <li>The services you chose (with their name, price and duration at the time of booking), the date and time, and the language of the page.</li>
       <li>The booking's status (confirmed, waiting for approval, cancelled, declined or expired), who cancelled it, a booking code for your booking link, and a one-time request ID that prevents duplicate bookings if your connection drops.</li>
+      <li>Your email address (optional), if the barber has turned on the email feature and you entered one.</li>
     </ul>
     <p>We use this to:</p>
     <ul>
       <li>deliver your booking to the barber and notify them;</li>
       <li>let you view and cancel your booking from your booking link, or find it with your phone number ("Find my booking" shows your name only in masked form, for example A*** Y***);</li>
-      <li>prevent abuse, for example by limiting the number of upcoming bookings per phone number at the same barber.</li>
+      <li>prevent abuse, for example by limiting the number of upcoming bookings per phone number at the same barber;</li>
+      <li>if you gave an email address, send you a booking confirmation and a reminder email before your appointment. The email contains the shop's details, the appointment time, the services and a link where you can view and cancel your booking.</li>
     </ul>
     <p>
       <strong>Who is responsible.</strong> Your booking information (your name and phone number) belongs to the
       barber you book with. EloLabs stores it on the barber's behalf, only to provide the booking link.
     </p>
     <p>
-      <strong>In your browser.</strong> The booking page saves your booking codes and the name, phone number
-      and country you entered in your browser's local storage, on your own device, so you can see your bookings
+      <strong>Your email address.</strong> We use your email address only to send these emails. Your address is
+      not shown to the barber and is not sent to the barber's app; the barber only sees whether the email was
+      sent or could not be sent. The emails are sent with Cloudflare's email sending service; we don't use your
+      address for any other purpose and don't share it with anyone. Your address is deleted from our server once
+      the appointment time has passed; it is deleted immediately if the booking is cancelled or declined, or if a
+      request waiting for approval expires. Replies to these emails are not read; please contact the barber with
+      any questions.
+    </p>
+    <p>
+      <strong>In your browser.</strong> The booking page saves your booking codes and the name, phone number,
+      country and email address (if any) you entered in your browser's local storage, on your own device, so you can see your bookings
       and don't have to type your details again. You can remove them by clearing this site's data in your
       browser.
     </p>
@@ -291,8 +302,8 @@
       <li>
         <strong>Rate limits.</strong> To limit bookings and searches per visitor, and the number of new booking
         links created per day, our server keeps short-lived counters keyed by IP address (and, for new links,
-        by Google or Apple account identifier). Counters for bookings and searches are deleted within about two
-        hours; counters for new links are deleted within about one day. Cloudflare also applies a short-term
+        by Google or Apple account identifier). These counters are usually deleted within about one day, and
+        normally within two days at most. Cloudflare also applies a short-term
         rate limit to booking requests.
       </li>
     </ul>
@@ -300,9 +311,10 @@
     <h2 id="retention">8. How long we keep data</h2>
     <ul>
       <li><strong>Online bookings</strong> (including the client's name and phone number) are deleted completely approximately 90 days after the appointment ends. We don't keep anonymised copies.</li>
+      <li><strong>The client's email address</strong> is deleted once the appointment time has passed (because of the daily deletion job, usually within one day, and normally within two days at most); it is deleted immediately if the booking is cancelled or declined, or if a request waiting for approval expires. The record of whether the email was sent is deleted together with the booking, approximately 90 days later.</li>
       <li><strong>Booking notifications for the app</strong> (the list the app reads new bookings and cancellations from) are deleted approximately 90 days after they were created.</li>
       <li><strong>Busy times</strong> from your agenda are deleted one day after they end.</li>
-      <li><strong>Rate limit counters</strong> (which contain IP addresses) are deleted within about two hours. The IP address of a barber who creates a new booking link is kept for at most about one day.</li>
+      <li><strong>Rate limit counters</strong> (which contain IP addresses) are usually deleted within about one day, and normally within two days at most. This also applies to the IP address of a barber who creates a new booking link.</li>
       <li>
         <strong>Your booking page, account identifier and subscription identifiers</strong> are kept for as long as
         your link exists, including after your subscription ends: your link stays reserved for you, so it works
@@ -322,7 +334,7 @@
 
     <h2 id="third-parties">9. Third-party services</h2>
     <ul>
-      <li><strong>Cloudflare</strong> — hosting of our server and booking pages (Cloudflare Workers), database (Cloudflare D1), bot protection (Turnstile) and rate limiting. Data is stored on Cloudflare servers in Eastern Europe. Requests may pass through Cloudflare's network in other countries.</li>
+      <li><strong>Cloudflare</strong> — hosting of our server and booking pages (Cloudflare Workers), database (Cloudflare D1), bot protection (Turnstile), rate limiting and sending booking emails to clients (Cloudflare Email Sending). Data is stored on Cloudflare servers in Eastern Europe. Requests may pass through Cloudflare's network in other countries.</li>
       <li><strong>RevenueCat</strong> — subscription management, using an anonymous app user ID.</li>
       <li><strong>Apple App Store and Google Play</strong> — app distribution and payments.</li>
       <li><strong>Google Sign-In and Sign in with Apple</strong> — tying an online booking link to its owner (Online booking only).</li>
