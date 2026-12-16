@@ -66,47 +66,67 @@
     <div class="highlight-box">
       <p>
         SubRadar is designed with privacy at its core.
-        <strong>We do not sell your data, and your subscription details never leave your device.</strong>
+        <strong>We do not sell your data, and the subscription records you enter stay on your device.</strong>
+        The app does connect to the internet for exchange rates and purchases, as described below.
       </p>
     </div>
 
     <h2>1. Information We Do Not Collect</h2>
-    <p>SubRadar does not collect any personally identifiable information. Specifically, we do not collect:</p>
+    <p>SubRadar has no user accounts. We do not collect:</p>
     <ul>
       <li>Your name, email address, or any account credentials</li>
-      <li>Your subscription data, payment history, or spending information</li>
+      <li>The subscriptions, payments, or spending you record in the app</li>
       <li>Your precise location</li>
     </ul>
+    <p>
+      Some data is still processed: our purchase provider, RevenueCat, processes an anonymous
+      user ID and purchase history. See section 4.
+    </p>
 
     <h2>2. Data Storage</h2>
     <p>
-      All data you enter in SubRadar — subscriptions, payment records, categories, settings —
-      is stored exclusively on your device using local storage.
-      No data is transmitted to our servers or any third-party servers.
+      The data you enter in SubRadar (subscriptions, payment records, categories, and settings)
+      is stored on your device. We do not send it to our servers or to anyone else. It leaves
+      your device only if you export a backup and share it yourself (section 6).
     </p>
-    <p>
-      SubRadar works fully offline. An internet connection is only used for
-      two optional features: fetching live exchange rates (via a privacy-safe proxy)
-      and in-app purchases (Pro subscription).
-    </p>
+    <p>You can track your subscriptions offline. The app does send data over the internet in two cases:</p>
+    <ul>
+      <li>To get exchange rates from elolabs.app (section 3)</li>
+      <li>To check and manage Pro purchases through RevenueCat (section 4)</li>
+    </ul>
 
     <h2>3. Exchange Rate Fetching</h2>
     <p>
-      If you use the multi-currency feature, SubRadar may fetch current exchange rates
-      through a Cloudflare Worker proxy. This request contains no personal information —
-      only a request for currency conversion rates. Rates are cached on your device
-      for 24 hours to minimize network requests.
+      SubRadar gets current exchange rates from elolabs.app. It does this when you open the app
+      for the first time, when you open it and the saved rates are more than 24 hours old, and
+      when you refresh the rates in Settings. This happens even if you use only one currency.
+    </p>
+    <p>
+      The request only asks for the latest rates. It does not include your subscription data or
+      anything else you have entered. As with any internet request, the server receives technical
+      information such as your IP address.
+    </p>
+    <p>
+      The rate service runs on Cloudflare and gets its rates from Frankfurter. Your device does
+      not contact Frankfurter directly. The rates are saved on your device.
     </p>
 
     <h2>4. In-App Purchases</h2>
     <p>
-      SubRadar offers an optional Pro subscription via the Apple App Store (iOS)
-      or Google Play (Android).
-      Purchase transactions are handled entirely by Apple or Google and RevenueCat,
-      subject to their respective privacy policies.
-      We only receive confirmation of whether a subscription is active —
-      no payment details are ever shared with us.
+      SubRadar offers an optional Pro subscription through the Apple App Store (iOS) or Google Play
+      (Android). Apple or Google handles the payment. We never receive your card or bank details.
     </p>
+    <p>
+      We use RevenueCat to manage subscriptions. The app connects to RevenueCat when it starts,
+      even if you have not bought anything. RevenueCat identifies your installation with an
+      anonymous user ID and processes your purchase history under that ID.
+    </p>
+    <p>
+      We can see this information in RevenueCat. It includes more than whether your subscription
+      is active: for example, your transaction history, country, and platform (iOS or Android).
+      The subscriptions you track in the app are not sent to RevenueCat.
+    </p>
+    <p>Apple, Google, and RevenueCat handle data under their own privacy policies.</p>
 
     <h2>5. Notifications</h2>
     <p>
@@ -125,16 +145,19 @@
     <h2>7. Third-Party Services</h2>
     <p>SubRadar uses the following third-party services:</p>
     <ul>
-      <li><strong>RevenueCat</strong> — subscription management. Their privacy policy applies to purchase flows.</li>
-      <li><strong>Apple App Store / Google Play</strong> — app distribution and payments.</li>
-      <li><strong>Frankfurter API / Cloudflare</strong> — anonymous exchange rate data. No personal data is transmitted.</li>
+      <li><strong>RevenueCat</strong>: subscription management. Processes an anonymous user ID and purchase history (section 4).</li>
+      <li><strong>Apple App Store / Google Play</strong>: app distribution and payments.</li>
+      <li><strong>Cloudflare</strong>: runs our exchange rate service (section 3).</li>
+      <li><strong>Frankfurter API</strong>: source of the exchange rates. Your device does not contact it directly.</li>
     </ul>
     <p>We do not use any advertising networks or sell data to third parties.</p>
 
     <h2>8. Children's Privacy</h2>
     <p>
-      SubRadar does not knowingly collect data from children under 13.
-      Since we collect no personal data at all, the app is safe for users of all ages.
+      SubRadar does not knowingly collect personal information from children under 13.
+      The app does not ask for a name or email address, and the subscription records you enter
+      stay on your device. RevenueCat processes an anonymous user ID and purchase history, as
+      described in section 4.
     </p>
 
     <h2>9. Changes to This Policy</h2>
