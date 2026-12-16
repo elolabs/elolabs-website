@@ -69,19 +69,23 @@
   <div class="content">
     <div class="doc-label">Legal</div>
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 3 December 2026</p>
+    <p class="updated">Last updated: 16 December 2026</p>
 
     <p>This privacy policy applies to the BarberNote app. BarberNote is developed by EloLabs.</p>
 
     <div class="highlight-box">
       <p>
-        <strong>Your agenda stays on your phone.</strong>
-        Appointments, customers, notes, cash and reports are stored only on your device. We never receive them.
+        <strong>For a single barber, your agenda stays on your phone.</strong>
+        Without a Team plan, appointments, customers, notes, cash and reports are stored only on your device. We never receive them.
       </p>
       <p>
         If you turn on the optional <strong>Online booking</strong> feature (Pro + Online subscription), we store
         only what your booking link needs to work. This policy explains exactly what that is, why we need it,
         how long we keep it and how you can delete it.
+      </p>
+      <p>
+        <strong>Team plans work differently:</strong> the shop's shared schedule and records are stored on our
+        servers. See <a href="#team">Team plans</a>.
       </p>
     </div>
 
@@ -99,6 +103,7 @@
         <li><a href="#rights">Your choices and deleting your data</a></li>
         <li><a href="#security">Security</a></li>
         <li><a href="#children">Children's privacy</a></li>
+        <li><a href="#team">Team plans</a></li>
         <li><a href="#changes">Changes to this policy</a></li>
         <li><a href="#contact">Contact</a></li>
       </ol>
@@ -106,13 +111,14 @@
 
     <h2 id="who">1. Who we are</h2>
     <p>
-      BarberNote is an app for independent barbers, made by EloLabs. In this policy, "we" means EloLabs,
+      BarberNote is an app for barbers and barbershops, made by EloLabs. In this policy, "we" means EloLabs,
       "you" means the barber using the app, and "clients" means people who book an appointment through
       a barber's online booking link.
     </p>
 
     <h2 id="on-device">2. The app on your device (Free and Pro)</h2>
     <p>
+      This section applies when you use BarberNote without a Team plan (for Team plans see <a href="#team">section 13</a>).
       Everything you enter in BarberNote — appointments, customers (names, phone numbers, notes), services,
       products, cash records, expenses and settings — is stored only on your device. BarberNote has no user
       accounts: you don't sign up or sign in to use the agenda. The agenda, customers, cash and reports work
@@ -149,6 +155,8 @@
 
     <h2 id="online">3. Online booking (Pro + Online)</h2>
     <p>
+      This section describes Online booking for a single barber; what a Team shop stores is described in
+      <a href="#team">section 13</a>.
       Online booking gives you a personal link (for example <em>book.elolabs.app/b/your-shop</em>) where
       clients can book a free time without installing an app. To make this work, the following information
       is stored on our server, hosted by Cloudflare (Cloudflare Workers and Cloudflare D1 database).
@@ -208,6 +216,7 @@
       If you book an appointment through a barber's BarberNote link, the barber receives your booking in their
       BarberNote app. To make and manage the booking, we store:
     </p>
+    <p>If the shop has a Team plan, your booking is kept as part of the shop's records for the periods in <a href="#team">section 13</a>.</p>
     <ul>
       <li>The name and phone number you enter.</li>
       <li>The services you chose (with their name, price and duration at the time of booking), the date and time, and the language of the page.</li>
@@ -309,6 +318,11 @@
     </ul>
 
     <h2 id="retention">8. How long we keep data</h2>
+    <p>
+      The periods below apply to a single barber. For Team plans, appointments, their change history and expenses
+      are kept for 24 months, and team data is deleted 180 days after the Team subscription ends or the shop
+      leaves Team mode (details and exceptions in <a href="#team">section 13</a>).
+    </p>
     <ul>
       <li><strong>Online bookings</strong> (including the client's name and phone number) are deleted completely approximately 90 days after the appointment ends. We don't keep anonymised copies.</li>
       <li><strong>The client's email address</strong> is deleted once the appointment time has passed (because of the daily deletion job, usually within one day, and normally within two days at most); it is deleted immediately if the booking is cancelled or declined, or if a request waiting for approval expires. The record of whether the email was sent is deleted together with the booking, approximately 90 days later.</li>
@@ -338,7 +352,7 @@
       <li><strong>RevenueCat</strong> — subscription management, using an anonymous app user ID.</li>
       <li><strong>Apple App Store and Google Play</strong> — app distribution and payments.</li>
       <li><strong>Google Sign-In and Sign in with Apple</strong> — tying an online booking link to its owner (Online booking only).</li>
-      <li><strong>Expo push notifications, Firebase Cloud Messaging and Apple Push Notification service</strong> — delivering booking notifications to the barber (Online booking only).</li>
+      <li><strong>Expo push notifications, Firebase Cloud Messaging and Apple Push Notification service</strong> — delivering booking notifications to the barber and team members (Online booking and Team plans).</li>
       <li>
         <strong>YouTube</strong> — the tutorial video in the app opens a page on book.elolabs.app that plays the
         video with YouTube's privacy-enhanced mode (youtube-nocookie.com). When you play it, Google may collect
@@ -358,9 +372,10 @@
         "Delete my link and Google connection" (on iPhone: "Delete my link and Apple connection"). If you no
         longer have the app, you can ask us to delete it —
         <a href="/barbernote/support#delete-account">see how to delete your link and account</a>.
+        A shop with a Team plan has to leave Team mode before the link can be deleted.
       </li>
       <li>
-        <strong>Agenda data</strong> on your phone is deleted when you use Settings → "Reset All Data", clear the app's
+        <strong>Agenda data</strong> on your phone (without a Team plan) is deleted when you use Settings → "Reset All Data", clear the app's
         data or uninstall the app (make a backup first if you want to keep it).
       </li>
       <li>
@@ -378,7 +393,8 @@
     <h2 id="security">11. Security</h2>
     <p>
       All connections to our server use HTTPS. The key that identifies your phone is stored on our server only
-      as a hash, and client phone numbers sent for approval settings are stored only as hashes.
+      as a hash, and a single barber's client phone numbers sent for approval settings are stored only as hashes.
+      Team plan client records include the phone number itself (see <a href="#team">section 13</a>).
     </p>
 
     <h2 id="children">12. Children's privacy</h2>
@@ -387,13 +403,62 @@
       knowingly collect data from children under 13.
     </p>
 
-    <h2 id="changes">13. Changes to this policy</h2>
+    <h2 id="team">13. Team plans</h2>
+    <p>
+      With a Team plan, the shop's shared schedule and records are stored on our servers (Cloudflare), not only
+      on a phone. The shop owner (manager) is responsible for this data; we store and process it to provide the
+      service.
+    </p>
+
+    <h3>What we store</h3>
+    <ul>
+      <li><strong>Team members:</strong> name, optional photo, role, status, working days and hours, breaks and time off.</li>
+      <li><strong>Clients:</strong> name, phone number, notes, whether their online bookings need approval, and visit statistics (visits, total spent, last visit, no-shows and cancellations).</li>
+      <li><strong>Appointments:</strong> client name and phone, services, price, date and time, team member, status, payment method (for example cash or card; no card details) and change history.</li>
+      <li><strong>Shop expenses and report summaries.</strong> The monthly summaries contain counts and totals, not client names or phone numbers.</li>
+      <li><strong>Devices and sessions:</strong> access keys and invitation codes (stored as hashes; codes for web access also in encrypted form), device name, last activity and notification token.</li>
+    </ul>
+
+    <h3>Who can see it</h3>
+    <ul>
+      <li><strong>The manager</strong> sees all shop data.</li>
+      <li><strong>Team members</strong> see their own schedule and reports and the shop's client list, including client notes. They see other members' schedules unless the manager turns this off. Client phone numbers are partly hidden from them unless the manager allows them to see the numbers.</li>
+      <li><strong>A shared device or a shared web session</strong> (front desk) sees all members' schedules and the client list with full phone numbers and notes, but no reports or revenue totals; of the expenses it sees only those entered on shared devices.</li>
+    </ul>
+    <p>Team members join with an invitation and do not create an account.</p>
+
+    <h3>Moving from a single-barber setup</h3>
+    <p>
+      When you buy a Team plan and move your shop to it, your clients (with their notes), upcoming appointments,
+      appointments from the last 24 months, expenses, time off, services and shop settings are uploaded from your
+      phone to our servers.
+    </p>
+
+    <h3>How long we keep it</h3>
+    <ul>
+      <li><strong>Appointments, their change history and expenses:</strong> 24 months. The monthly report summaries are kept longer, as long as the rest of the team data.</li>
+      <li><strong>Client records and team members:</strong> not deleted because of age; they are kept until the manager deletes them or the team data is deleted.</li>
+      <li><strong>After the Team subscription ends</strong> the team data becomes read-only and is deleted after 180 days. If the shop leaves Team mode, it is deleted 180 days after leaving.</li>
+      <li><strong>Exception:</strong> a log of changes (which can contain team member names) is currently not removed by this 180-day deletion. It is deleted when the link is deleted.</li>
+    </ul>
+
+    <h3>Your choices</h3>
+    <p>
+      The manager can manage clients and team members in the app. Deleting a client removes the client record and
+      the name and phone number on that client's appointments; the appointment itself (services, price, time)
+      remains. A deactivated team member's personal details (name, photo, working hours, time off, devices) can be
+      erased; past appointments and revenue remain without the name. Clients and team members can ask the shop, or
+      write to us at <a href="mailto:support@elolabs.app">support@elolabs.app</a>, to access, correct or delete
+      their data.
+    </p>
+
+    <h2 id="changes">14. Changes to this policy</h2>
     <p>
       If we update this privacy policy, the new version will be posted on this page with an updated date.
       We encourage you to review it periodically.
     </p>
 
-    <h2 id="contact">14. Contact</h2>
+    <h2 id="contact">15. Contact</h2>
     <p>
       Questions about this privacy policy? Contact us at
       <a href="mailto:support@elolabs.app">support@elolabs.app</a> or through our
