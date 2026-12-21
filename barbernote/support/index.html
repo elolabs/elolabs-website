@@ -92,6 +92,10 @@
     details ul { padding: 0 20px 18px 40px; }
     details li { font-size: 14px; line-height: 1.7; color: var(--ink2); margin-bottom: 4px; }
     .faq-title.sub-title { margin-top: 32px; }
+    details ol { padding: 0 20px 18px 40px; }
+    details p + ol, details ol + p, details ol + ul { margin-top: -6px; }
+    .faq-intro { font-size: 14px; line-height: 1.7; color: var(--ink2); margin-bottom: 16px; }
+    #team { scroll-margin-top: 24px; }
 
     /* DELETE NOTICE + SECTION */
     .delete-notice {
@@ -160,13 +164,13 @@
 
       <details>
         <summary>Is my data private and secure?</summary>
-        <p>Your agenda — appointments, customers, notes and cash records — is stored only on your device. We never receive it and never share it with anyone, and these features work offline.</p>
+        <p>For a single barber (without a Team plan), your agenda — appointments, customers, notes and cash records — is stored only on your device. We never receive it and never share it with anyone, and these features work offline. Team plans keep the shop’s shared records on our servers.</p>
         <p>If you use Online booking, only what your booking link needs is stored on our server: your shop details and services, the busy times in your agenda (times only, no names) and the bookings clients make through your link. See our <a href="/barbernote/privacy">Privacy Policy</a> for the details.</p>
       </details>
 
       <details>
         <summary>Do I need an internet connection to use BarberNote?</summary>
-        <p>Not for the agenda. Your appointments, customers, cash records and reports are stored on your device and work offline.</p>
+        <p>Not for the agenda, if you work alone (Team plans do need a connection). Your appointments, customers, cash records and reports are stored on your device and work offline.</p>
         <p>You need an internet connection to buy or restore a subscription, and for Online booking: your booking link runs on our server, and the app needs a connection to receive new online bookings and to keep your free times up to date. If the app can't reach our server, the agenda shows "No connection: online bookings are not updating".</p>
       </details>
 
@@ -177,7 +181,7 @@
 
       <details>
         <summary>How do I cancel my subscription?</summary>
-        <p>Subscriptions (Pro and Pro + Online) are managed by the store you bought them from. You'll keep access until the end of your billing period.</p>
+        <p>Subscriptions (Pro, Pro + Online and Team) are managed by the store you bought them from. You'll keep access until the end of your billing period.</p>
         <ul>
           <li><strong>Android:</strong> open Google Play → tap your profile picture → Payments &amp; subscriptions → Subscriptions → BarberNote → Cancel subscription.</li>
           <li><strong>iPhone:</strong> open Settings → tap your name → Subscriptions → BarberNote → Cancel Subscription.</li>
@@ -239,12 +243,213 @@
         </ul>
         <p>Your link moves to the new phone; the old phone can no longer manage it. Moving a link between iPhone and Android isn't supported automatically — <a href="#support-form">contact us</a> and we'll help.</p>
       </details>
+
+      <div class="faq-title sub-title" id="team">Team</div>
+      <p class="faq-intro">Team is for shops with more than one barber: a shared agenda, one online booking link and a separate calendar for each barber. Team needs an internet connection.</p>
+
+      <details>
+        <summary>1. Choose a plan and buy it</summary>
+        <ol>
+          <li>Tap <strong>Settings</strong> in the bottom bar, then the <strong>Team</strong> row.</li>
+          <li>Select the <strong>Team</strong> tab at the top.</li>
+          <li>Choose <strong>Monthly</strong> or <strong>Yearly</strong>.</li>
+          <li>Pick a plan: <strong>Team 5 + Online</strong> (up to 5 barbers, including the manager) or <strong>Team 10 + Online</strong> (up to 10 barbers).</li>
+          <li>Tap <strong>Continue</strong> and confirm on the store’s payment screen.</li>
+        </ol>
+        <p><strong>Note:</strong> the payment is taken by the store account selected on your phone (Google Play or the App Store). The subscription renews automatically; you cancel it on the store’s subscriptions screen.</p>
+      </details>
+
+      <details>
+        <summary>2. Set up your online booking link</summary>
+        <ol>
+          <li>When the purchase finishes, the app opens the Online booking screen by itself.</li>
+          <li>Tap <strong>Continue with Google</strong> (on iPhone, <strong>Continue with Apple</strong>) and choose your account. The link is tied to this account, so it stays yours if you change phones.</li>
+          <li>Type a link name (for example <em>classic-cuts</em>) and save. Your address will look like <em>book.elolabs.app/b/classic-cuts</em>.</li>
+        </ol>
+        <p>If you already have a link, this step is skipped and your link stays the same.</p>
+      </details>
+
+      <details>
+        <summary>3. Move your shop to Team</summary>
+        <ol>
+          <li>Once the link is set up, the <strong>“Your shop is moving to Team”</strong> screen opens by itself. Your clients, appointments and expenses move to the shared agenda; the records on your phone are not deleted.</li>
+          <li>Tap <strong>Start the move</strong>.</li>
+          <li>A backup file is made first: in the share sheet, choose Drive (or Gmail) and save it for yourself.</li>
+          <li>Wait until the <strong>“Moving your data to the team”</strong> screen finishes. Don’t close the app.</li>
+        </ol>
+        <p>If the screen doesn’t open, or the move stops halfway, that’s fine: you can carry on where you left off from the orange <strong>Team 5 + Online · Finish the move</strong> box at the top of Settings, or from the <strong>“Move to Team is paused · Continue”</strong> strip in the Agenda.</p>
+      </details>
+
+      <details>
+        <summary>4. The Team screen and the Getting started list</summary>
+        <ol>
+          <li>The bottom bar is now <strong>Agenda · Customers · Team · Reports · Settings</strong>. Open the <strong>Team</strong> tab.</li>
+          <li>A counter such as <strong>“1 / 5 barbers”</strong> appears at the top (barbers added / plan limit).</li>
+          <li>The <strong>Getting started</strong> box has four items: <strong>Check your online link</strong> · <strong>Add your barbers</strong> · <strong>Check your hours</strong> · <strong>Check your services</strong>.</li>
+          <li>Tapping an item opens the matching screen. When the job is done it gets a green tick; once all four are done, the list goes away.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. Add and invite barbers</summary>
+        <p>A barber can be added without having the app: enter their name first and send the invite later.</p>
+        <ol>
+          <li>Open the <strong>Team</strong> tab and tap <strong>Add barber</strong>.</li>
+          <li>Type the <strong>Barber’s name</strong> and tap <strong>Add</strong>. The barber appears in the list and the counter goes up (for example 2 / 5).</li>
+          <li>Tap the barber’s row in the <strong>Barbers</strong> list. On their page you’ll find: <strong>Name</strong> and <strong>Photo</strong> (the photo is shown when clients choose a barber) · <strong>Send invite</strong> · <strong>Takes online bookings</strong> (when off, the barber doesn’t appear on the client page) · <strong>Use shop hours</strong> (turn it off to give the barber separate days and hours; they can’t go outside the shop’s hours) · <strong>Regular break</strong> · <strong>Disconnect their phone</strong> and <strong>Deactivate</strong> (red).</li>
+          <li>Tap <strong>Send invite</strong>. A ready-made message opens, with the iPhone and Android store links and the instruction to tap the invite link after installing. Send it with WhatsApp or another app.</li>
+        </ol>
+        <ul>
+          <li>An invite link is valid for 7 days, works once and needs no password.</li>
+          <li><strong>Note:</strong> if you send it by email, check that the message has really left your Outbox. WhatsApp is safer.</li>
+          <li>The list shows each barber’s status: <strong>Invite sent</strong>, <strong>Joined</strong> or <strong>No app</strong>. If an invite has expired, send it again from the same place.</li>
+          <li><strong>I also work as a barber:</strong> If you, the manager, also take appointments, you use one barber place. If you only own or manage the shop, turn off <strong>“I also work as a barber”</strong> in Team settings; then you can add 5 barbers on the 5-barber plan. (If you have upcoming appointments, you are asked to transfer them first.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. What the barber does (on their own phone)</summary>
+        <ol>
+          <li>The barber installs BarberNote on their phone and taps the link in the message.</li>
+          <li>The join screen opens: if the name is right, they tap <strong>Join</strong>; if the invite reached the wrong person, <strong>“I’m not …”</strong>.</li>
+          <li>They allow notifications, so they hear about new appointments.</li>
+          <li>Their bottom bar is <strong>Agenda · Customers · My report · Settings</strong>. In the Agenda, the <strong>Me | Team</strong> switch shows only their own appointments or everyone’s.</li>
+          <li>To leave, they go to <strong>Settings → Leave the team</strong>.</li>
+        </ol>
+        <ul>
+          <li>Each barber is signed in on one phone only.</li>
+          <li>Barbers don’t have to use the app. You can follow their appointments on the shared device at the front desk, and when the client arrives, send them to the barber who doesn’t use the app.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Sign in from a computer or tablet</summary>
+        <p>A front-desk tablet or the shop computer doesn’t need the app: you sign in from the browser.</p>
+        <ol>
+          <li>On the manager’s phone, open the <strong>Team</strong> tab, then <strong>Web sign-ins</strong> → <strong>Computer and tablet</strong>.</li>
+          <li>Choose the type: <strong>Shared device (front desk)</strong> or <strong>Manager sign-in</strong>. Give the device a name (for example “Front desk tablet”) and choose the session length (3 to 12 months).</li>
+          <li>Tap <strong>Get code</strong>. The code is valid for 10 minutes and works once.</li>
+          <li>On the computer or tablet, open <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> in the browser and enter the code.</li>
+        </ol>
+        <ul>
+          <li><strong>Shared device</strong> (up to 2): sees the whole team’s agenda, adds appointments, changes the time of online appointments, moves an appointment to another barber, takes payment and records expenses. Reports and manager settings are closed.</li>
+          <li><strong>Manager sign-in</strong> (up to 3): your own computer or tablet, with reports and settings.</li>
+          <li>Sessions are listed by name. As the manager, you can close one remotely at any time from <strong>Team → Web sign-ins</strong> (useful for a forgotten device).</li>
+          <li>The computer doesn’t get push notifications; use the app for those.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Record expenses</summary>
+        <p>Only the manager and the shared device can record expenses; barbers can’t.</p>
+        <ul>
+          <li><strong>On the shared device</strong>: in the bottom bar, open <strong>Menu → Expenses → + Add Expense</strong>. Fill in <strong>Date</strong>, <strong>Category</strong> (Supplies / Fixed / Equipment / Other), <strong>Expense name</strong> and <strong>Amount</strong>, then tap <strong>Save</strong>. Date and amount are required. The same window lists the last 3 months; the shared device only sees expenses entered on shared devices.</li>
+          <li><strong>Manager</strong>: in the <strong>Reports</strong> tab, tap the <strong>Expenses</strong> box to open the expense list. <strong>+ Add expense</strong> on the box goes straight to a new expense.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Settings: what is where?</summary>
+        <ul>
+          <li><strong>Team settings</strong> (in the Team tab): Barbers see each other’s agenda · Barbers can see customer phone numbers (off by default) · Barbers see their own revenue · I also work as a barber · Notify me of other barbers’ online bookings (off by default).</li>
+          <li><strong>Working hours</strong> (in Settings): hours for each day, and <strong>Close temporarily</strong> for holidays and special days. Online booking is closed on those days; existing appointments are not cancelled.</li>
+          <li><strong>Services and prices</strong> (in Settings): service name, price and duration.</li>
+          <li><strong>Online booking</strong> (in Settings): whether the client chooses the barber or the shop assigns one, how much notice is needed, and the booking times.</li>
+          <li><strong>Reports</strong>: for each barber, occupancy, days and hours worked, online share and no-shows.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Remove a barber</summary>
+        <ol>
+          <li>On the manager’s phone, open the <strong>Team</strong> tab.</li>
+          <li>Tap the barber’s row in the <strong>Barbers</strong> list.</li>
+          <li>On their page, tap the red <strong>Deactivate</strong> button. Their upcoming appointments are transferred to another barber; past appointments stay with them.</li>
+          <li>An inactive barber is hidden from the agenda and the client page. To delete them for good, open <strong>Inactive barbers</strong> in the Team tab, select the barber and tap <strong>Delete</strong>.</li>
+        </ol>
+        <p>If a barber leaves the team from their own phone, they show as <strong>No app</strong> in the list and keep their place in your plan until you remove them.</p>
+      </details>
+
+      <details>
+        <summary>11. Changing plans and when a subscription ends</summary>
+        <ul>
+          <li>Upgrading from 5 to 10 takes effect right away. When you move down from 10 to 5, the change starts at the end of the current period, and barbers over the limit of 5 (never the manager) are made inactive automatically.</li>
+          <li>If the subscription ends, the agenda becomes read-only and the online link stops taking new bookings. A red box appears on every tab: <strong>Renew subscription</strong> · <strong>Continue as a single barber</strong> · <strong>Download Team records as a file</strong>. Barbers can see their appointments but can’t change anything.</li>
+          <li><strong>Continue as a single barber</strong>: your own appointments, all clients and expenses come to your phone. Other barbers’ appointments remain only in the downloaded Excel file.</li>
+          <li>If you renew, you carry on where you left off. If you don’t, the Team records are deleted after 180 days.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">Team FAQ</div>
+
+      <details>
+        <summary>What is the difference between Team and Pro + Online?</summary>
+        <p>Team is for more than one barber: a shared agenda and one booking link where clients can choose a barber.</p>
+      </details>
+
+      <details>
+        <summary>Do the barbers pay?</summary>
+        <p>No. Only the manager buys the subscription.</p>
+      </details>
+
+      <details>
+        <summary>What if a barber doesn’t have the app?</summary>
+        <p>Add them by name. You or the shared device enter their appointments, and you can send the invite later.</p>
+      </details>
+
+      <details>
+        <summary>The invite link doesn’t work or has expired.</summary>
+        <p>Send it again from the barber’s row. It is valid for 7 days and works once.</p>
+      </details>
+
+      <details>
+        <summary>Which barber does the client get?</summary>
+        <p>It depends on your Online booking setting: either the client chooses or the shop assigns one.</p>
+      </details>
+
+      <details>
+        <summary>Why can’t I delete a barber right away?</summary>
+        <p>Tap <strong>Deactivate</strong> first, then <strong>Delete</strong> them from the list of inactive barbers.</p>
+      </details>
+
+      <details>
+        <summary>My plan is full.</summary>
+        <p>Upgrade your plan or remove a barber you no longer need. If you are the manager and don’t cut hair, turn off <strong>“I also work as a barber”</strong>.</p>
+      </details>
+
+      <details>
+        <summary>I changed my phone.</summary>
+        <p><strong>Manager:</strong> install the app on the new phone, finish the welcome steps and use the same store account (your subscription must be active). Your link and Team come back by themselves. If they don’t, go to <strong>Settings → Online booking</strong> and tap <strong>Restore my link</strong>, or continue with Google or Apple. The old phone loses access.</p>
+        <p>If you are moving from Android to iPhone (or the other way round), a subscription can’t be transferred between platforms. <a href="#support-form">Contact us</a> and we’ll move your link; don’t create a new one.</p>
+        <p><strong>Barber:</strong> the manager taps <strong>Disconnect their phone</strong> on the barber’s page and sends a new invite (valid for 7 days, works once). The barber installs the app on the new phone and taps the link.</p>
+      </details>
+
+      <details>
+        <summary>What if there is no internet?</summary>
+        <p>The agenda shows its last known state, and appointments can’t be added.</p>
+      </details>
+
+      <details>
+        <summary>How long is my data kept?</summary>
+        <p>Appointments and expenses for 24 months; client records for as long as you subscribe. If the subscription ends, the data is deleted after 180 days. See our <a href="/barbernote/privacy#team">Privacy Policy</a>.</p>
+      </details>
+
+      <details>
+        <summary>How do I delete my Team data?</summary>
+        <p>Only the manager can: <strong>Settings → Account and data → “Delete my link, my Google connection and my Team data” (on iPhone: “my Apple connection”)</strong>. Your records are downloaded as a file before anything is deleted. Appointments, clients, expenses and barbers’ names and photos are deleted, and barbers’ sign-ins and web sessions end. Cancel your subscription separately in the store.</p>
+        <p>If you no longer have the app, ask us by email or form (see <a href="#delete-account">Delete your link and account</a>). No backup file is made this way. A barber who has a question about their own data can ask the shop or us.</p>
+      </details>
+
+      <details>
+        <summary>Can the shop mix Android and iPhone?</summary>
+        <p>Yes. If the manager changes platform, contact us and we’ll move your link.</p>
+      </details>
     </div>
 
     <!-- DELETE LINK AND ACCOUNT -->
     <section class="delete-card" id="delete-account">
       <h2>Delete your BarberNote link and account</h2>
-      <p>BarberNote has no accounts for the agenda: your appointments, customers and cash records live only on your phone. If you use Online booking, your booking link and its connection to your Google account (on Android) or Apple Account (on iPhone) are stored on our server. You can delete them at any time — in the app, or by asking us.</p>
+      <p>For a single barber, BarberNote has no accounts for the agenda: your appointments, customers and cash records live only on your phone (for Team plans, see <a href="#delete-team">Team</a> below). If you use Online booking, your booking link and its connection to your Google account (on Android) or Apple Account (on iPhone) are stored on our server. You can delete them at any time — in the app, or by asking us.</p>
 
       <h3>Delete in the app</h3>
       <ol>
@@ -273,7 +478,16 @@
       <h3>What is kept</h3>
       <ul>
         <li><strong>Your link name</strong> (and any previous link names) is kept on a locked list, without any personal data, so nobody else can take your link and receive your clients. It can't be used again — not even by you.</li>
-        <li><strong>Your agenda</strong> — appointments, customers, notes, cash — never reaches our server, so we don't hold it. It stays on your phone until you delete it there (Settings → "Reset All Data") or uninstall the app.</li>
+        <li><strong>Your agenda</strong> (single barbers without a Team plan) — appointments, customers, notes, cash — never reaches our server, so we don't hold it. It stays on your phone until you delete it there (Settings → "Reset All Data") or uninstall the app.</li>
+      </ul>
+
+      <h3 id="delete-team">Team</h3>
+      <ul>
+        <li><strong>In the app (manager):</strong> go to <span class="ui">Settings → Account and data → "Delete my link, my Google connection and my Team data"</span> (on iPhone: <span class="ui">"…my Apple connection…"</span>). Your records are downloaded as a file first, then deleted.</li>
+        <li><strong>What is deleted:</strong> appointments, clients, expenses, and barbers' names and photos. Barbers' sign-ins and web sessions end. The link name stays on a locked list and can't be used again.</li>
+        <li><strong>Without the app:</strong> the form or email above also works for Team. We confirm ownership with a WhatsApp message to the shop phone number and delete within 7 days after you confirm. No backup file is made this way.</li>
+        <li><strong>Subscription:</strong> cancel it separately in the store. Deleting does not cancel it.</li>
+        <li><strong>Who can ask:</strong> only the manager can request deletion. A barber can contact the shop or us about their own data.</li>
       </ul>
 
       <div class="note">
