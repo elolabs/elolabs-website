@@ -61,6 +61,9 @@
     .app-card-shot { flex: 1 0 232px; align-self: flex-end; height: 440px; overflow: hidden; display: flex; justify-content: center; padding-top: 36px; }
     .app-card-shot .phone { width: 232px; align-self: flex-start; border-color: rgba(255,255,255,.22); }
 
+    .wall-band { height: 200px; background: #0a1330 url("/assets/wall.webp") center / cover no-repeat; background-attachment: scroll; }
+    @media (min-width: 900px) { .wall-band { height: 320px; } }
+    @media (min-width: 900px) and (prefers-reduced-motion: no-preference) { .wall-band { background-attachment: fixed; } }
     .mission { background: var(--brand); color: var(--on-brand); padding: clamp(64px, 8vw, 120px) var(--gutter); }
     .mission-inner { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 40px 72px; }
     .mission .eyebrow { color: #fff; }
@@ -226,6 +229,8 @@
       </div>
     </div>
   </section>
+
+  <div class="wall-band" aria-hidden="true"></div>
 
   <section class="mission" id="vision">
     <div class="mission-inner">
