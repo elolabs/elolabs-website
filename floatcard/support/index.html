@@ -4,48 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Support — FloatCard</title>
+<meta name="theme-color" content="#0B0D12" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root { --gold: #C9A84C; --green: #0A1F1C; --green2: #0F2A26; --ink: #0D1117; --ink2: #3A4251; --muted: #7A8394; --border: #E8ECF2; --bg: #F7F9FC; --white: #FFFFFF; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
-    nav { display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; height: 64px; background: var(--white); border-bottom: 1px solid var(--border); }
-    .nav-back { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s; }
-    .nav-back:hover { color: var(--gold); }
-    .nav-brand { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: var(--ink); }
-    .page { max-width: 640px; margin: 0 auto; padding: 64px 5vw 100px; }
-    .doc-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
-    h1 { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; letter-spacing: -1px; color: var(--ink); margin-bottom: 12px; }
-    .sub { font-size: 16px; color: var(--ink2); line-height: 1.6; margin-bottom: 48px; }
-    .faq { margin-bottom: 56px; }
-    .faq-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 16px; }
-    details { border: 1px solid var(--border); border-radius: 14px; background: var(--white); margin-bottom: 10px; overflow: hidden; }
-    summary { padding: 18px 20px; font-size: 15px; font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: '+'; font-size: 20px; color: var(--gold); font-weight: 300; }
-    details[open] summary::after { content: '−'; }
-    details p { padding: 0 20px 18px; font-size: 14px; line-height: 1.7; color: var(--ink2); }
-    .form-card { background: var(--white); border: 1px solid var(--border); border-radius: 24px; padding: 40px 36px; }
-    .form-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-    .form-sub { font-size: 14px; color: var(--muted); margin-bottom: 32px; }
-    .field { margin-bottom: 20px; }
-    label { display: block; font-size: 13px; font-weight: 600; color: var(--ink2); margin-bottom: 6px; }
-    input, select, textarea { width: 100%; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; font-size: 15px; font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--bg); transition: border-color .2s, box-shadow .2s; outline: none; }
-    input:focus, select:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,168,76,.12); background: var(--white); }
-    textarea { resize: vertical; min-height: 140px; }
-    .submit-btn { width: 100%; background: var(--green); color: #fff; border: none; border-radius: 12px; padding: 14px 28px; font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif; cursor: pointer; transition: all .2s; }
-    .submit-btn:hover { background: var(--green2); transform: translateY(-1px); }
-    .success-msg { display: none; background: #d1fae5; border: 1px solid #6ee7b7; border-radius: 14px; padding: 20px 24px; font-size: 15px; color: #065f46; font-weight: 500; margin-top: 20px; }
-    .direct-email { text-align: center; margin-top: 24px; font-size: 13px; color: var(--muted); }
-    .direct-email a { color: var(--gold); }
-    footer { padding: 32px 5vw; border-top: 1px solid var(--border); background: var(--white); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    footer span, footer a { font-size: 13px; color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--gold); }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>:root { --panel: #0B2F29; --accent: #E5C468; }</style>
 </head>
-<body>
+<body class="doc">
   <nav>
     <a href="/floatcard" class="nav-back">← FloatCard</a>
     <span class="nav-brand">Support</span>

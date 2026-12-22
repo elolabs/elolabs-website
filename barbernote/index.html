@@ -3,357 +3,207 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0D12" />
   <title>BarberNote — Your Barbershop, Organized</title>
   <meta name="description" content="BarberNote is the daily companion for independent barbers — appointments, customers, cash, and reports that work offline in 18 languages, plus an optional online booking link for your clients." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --ink: #0D1117; --ink2: #3A4251; --muted: #7A8394;
-      --border: #E8ECF2; --bg: #F7F9FC; --white: #FFFFFF;
-      --red: #D94040; --red2: #A83232; --blue: #2E80DE; --accent: #fdecec;
-      --dark: #0f0f0f; --dark2: #1e1e1e;
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--ink); overflow-x: hidden; }
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    .hero-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .app-hero h1 { font-size: clamp(40px, 5vw, 64px); }
+    .app-hero h1 em { font-style: normal; color: var(--accent); }
+    .app-nav .nav-links { display: flex; align-items: center; gap: 4px; }
+    .app-nav .nav-links a { color: var(--text-2); font-size: 15px; font-weight: 500; padding: 10px 12px; text-decoration: none; }
+    .app-nav .nav-links a:hover { color: #fff; }
+    .app-nav .nav-links a.btn { color: var(--panel); padding: 0 18px; margin-left: 8px; }
+    .nav-links-list { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    @media (max-width: 900px) { .nav-links-list li:not(:last-child) { display: none; } }
 
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 5vw; height: 68px;
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-back { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s; }
-    .nav-back:hover { color: var(--red); }
-    .nav-logo { display: flex; align-items: center; gap: 10px; }
-    .nav-logo-mark { width: 34px; height: 34px; border-radius: 9px; overflow: hidden; }
-    .nav-logo-mark img { width: 100%; height: 100%; object-fit: cover; }
-    .nav-logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; color: var(--ink); }
-    .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
-    .nav-links a { text-decoration: none; color: var(--ink2); font-size: 14px; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--red); }
-    .nav-cta { background: var(--red); color: #fff !important; padding: 9px 18px; border-radius: 10px; }
-    .nav-cta:hover { background: var(--red2) !important; }
-
-    .hero {
-      min-height: 92vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 120px 5vw 60px; position: relative; overflow: hidden;
-    }
-    .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 50% -10%, #fdecec 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 90% 80%, #dbeafe 0%, transparent 50%); }
-    .hero-grid { position: absolute; inset: 0; z-index: 0; opacity: 0.04; background-image: linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px); background-size: 40px 40px; }
-    .hero-content { position: relative; z-index: 1; text-align: center; max-width: 760px; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); border: 1px solid #f3b8b8; border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 500; color: var(--red2); margin-bottom: 28px; }
-    .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
-    h1 { font-family: 'Syne', sans-serif; font-size: clamp(38px, 6vw, 68px); font-weight: 800; line-height: 1.08; letter-spacing: -2px; color: var(--ink); margin-bottom: 24px; }
-    h1 em { font-style: italic; color: var(--red); }
-    .hero-sub { font-size: 17px; color: var(--ink2); line-height: 1.7; max-width: 560px; margin: 0 auto 36px; }
-    .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; margin-bottom: 56px; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--red); color: #fff; padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 500; text-decoration: none; transition: all .2s; box-shadow: 0 4px 20px rgba(217,64,64,.3); }
-    .btn-primary:hover { background: var(--red2); transform: translateY(-2px); }
-    .btn-secondary { display: inline-flex; align-items: center; padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--ink2); text-decoration: none; border: 1px solid var(--border); transition: all .2s; }
-    .btn-secondary:hover { border-color: var(--red); color: var(--red); }
-
-    .hero-shot { position: relative; z-index: 1; max-width: 280px; width: 60vw; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.18); border: 8px solid var(--dark); }
-    .hero-shot img { width: 100%; display: block; }
-
-    .features { padding: 90px 5vw; max-width: 1100px; margin: 0 auto; }
-    .section-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 12px; text-align: center; }
-    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -1px; color: var(--ink); margin-bottom: 56px; text-align: center; }
-
-    .feature-row { display: flex; align-items: center; gap: 56px; margin-bottom: 100px; }
+    .feature-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px clamp(32px, 6vw, 96px); align-items: center; margin-bottom: clamp(56px, 7vw, 96px); }
     .feature-row:last-child { margin-bottom: 0; }
-    .feature-row.reverse { flex-direction: row-reverse; }
-    .feature-text { flex: 1; min-width: 260px; }
-    .feature-shot { flex: 1; min-width: 220px; display: flex; justify-content: center; }
-    .feature-shot img { max-width: 240px; width: 100%; border-radius: 22px; box-shadow: 0 20px 50px rgba(0,0,0,.12); border: 6px solid var(--dark); }
-    .feature-icon { font-size: 30px; display: block; margin-bottom: 16px; }
-    .feature-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 12px; }
-    .feature-desc { font-size: 15px; color: var(--ink2); line-height: 1.75; margin-bottom: 18px; }
-    .feature-list { list-style: none; }
-    .feature-list li { font-size: 14px; color: var(--ink2); padding-left: 24px; position: relative; margin-bottom: 10px; }
-    .feature-list li::before { content: '✓'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
-
+    .feature-row.reverse { grid-template-columns: auto minmax(0, 1fr); }
+    .feature-row.reverse .feature-text { order: 2; }
+    .feature-text .ico { display: block; margin-bottom: 14px; }
+    .feature-text h3 { margin: 0 0 12px; font-family: var(--font-head); font-size: clamp(26px, 3vw, 36px); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+    .feature-text > p { margin: 0 0 18px; font-size: 17px; line-height: 1.6; color: var(--text-muted); max-width: 560px; }
+    .feature-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; max-width: 560px; }
+    .feature-list li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.5; color: var(--text-2); }
+    .feature-list li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 10px; height: 2px; border-radius: 2px; background: var(--accent); }
+    .feature-shot .phone { width: 260px; }
+    .new-tag { display: inline-block; font-size: 12px; font-weight: 700; background: var(--accent); color: var(--panel); padding: 2px 8px; border-radius: 99px; margin-left: 10px; vertical-align: middle; }
+    .team-inner > p { margin: 0 0 18px; font-size: 18px; line-height: 1.6; color: var(--text-2); max-width: 640px; }
+    .team-inner .feature-list { margin-bottom: 28px; }
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+    .price-card { position: relative; background: var(--surface-card); border-radius: var(--radius-lg); padding: 36px 30px; }
+    .price-card.featured { background: var(--panel); border: 1px solid var(--accent); }
+    .price-badge { position: absolute; top: -14px; left: 30px; background: var(--accent); color: var(--panel); font-size: 13px; font-weight: 700; padding: 3px 12px; border-radius: 99px; }
+    .price-name { font-family: var(--font-head); font-size: 26px; font-weight: 800; }
+    .price-card.featured .price-name { color: var(--accent); }
+    .price-desc { font-size: 15px; color: var(--text-muted); margin: 4px 0 20px; }
+    .price-amount { font-family: var(--font-head); font-size: 34px; font-weight: 800; line-height: 1.1; margin-bottom: 22px; }
+    .price-amount span { font-family: var(--font-body); font-size: 16px; font-weight: 500; color: var(--text-2); }
+    .price-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .price-list li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.45; color: var(--text-2); }
+    .price-card.featured .price-list li { color: #fff; }
+    .price-list li::before { content: ''; position: absolute; left: 2px; top: .62em; width: 10px; height: 2px; border-radius: 2px; background: var(--accent); }
+    .lang-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .lang-pill { font-size: 15px; padding: 8px 16px; border-radius: 99px; background: var(--surface-card); color: var(--text-2); }
+    .cta .eyebrow { color: var(--accent); }
+    .cta p { max-width: 640px; margin-left: auto; margin-right: auto; }
     @media (max-width: 780px) {
-      .feature-row, .feature-row.reverse { flex-direction: column; text-align: center; }
-      .feature-list li { text-align: left; }
+      .feature-row, .feature-row.reverse { grid-template-columns: minmax(0, 1fr); }
+      .feature-row.reverse .feature-text { order: 0; }
+      .feature-shot { justify-self: center; }
     }
-
-    .online { padding: 90px 5vw; background: var(--bg); }
-    .online-inner { max-width: 1100px; margin: 0 auto; }
-    .new-tag { display: inline-block; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 100px; margin-left: 8px; vertical-align: middle; letter-spacing: .5px; }
-    .feature-shot picture { display: block; width: 100%; max-width: 240px; }
-    .feature-shot picture img { height: auto; }
-
-    .team { padding: 90px 5vw; }
-    .team-inner { max-width: 640px; margin: 0 auto; text-align: center; }
-    .team .section-title { margin-bottom: 20px; }
-    .team .feature-desc { margin-bottom: 24px; }
-    .team .feature-list { display: inline-block; text-align: left; margin-bottom: 28px; }
-    .pricing { padding: 90px 5vw; }
-    .pricing-inner { max-width: 1040px; margin: 0 auto; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
-    .price-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 32px 28px; }
-    .price-card.featured { border: 2px solid var(--red); position: relative; }
-    .price-badge { position: absolute; top: -12px; right: 24px; background: var(--red); color: #fff; font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: 100px; }
-    .price-name { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
-    .price-desc { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
-    .price-amount { font-family: 'Syne', sans-serif; font-size: 34px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
-    .price-amount span { font-size: 14px; font-weight: 500; color: var(--muted); }
-    .price-list { list-style: none; margin: 20px 0 0; }
-    .price-list li { font-size: 13px; color: var(--ink2); padding-left: 22px; position: relative; margin-bottom: 9px; }
-    .price-list li::before { content: '✓'; position: absolute; left: 0; color: var(--red); font-weight: 700; }
-
-    .langs { padding: 70px 5vw; text-align: center; }
-    .lang-pills { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; max-width: 700px; margin: 0 auto; }
-    .lang-pill { font-size: 13px; font-weight: 500; padding: 7px 14px; border-radius: 100px; background: var(--bg); color: var(--ink2); border: 1px solid var(--border); }
-
-    .final-cta { padding: 100px 5vw; position: relative; overflow: hidden; text-align: center; }
-    .final-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #0f0f0f 0%, #1e1e1e 100%); }
-    .final-content { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
-    .final-content .section-label { color: #f3b8b8; }
-    .final-content h2 { font-family: 'Syne', sans-serif; font-size: clamp(26px, 4vw, 38px); font-weight: 800; color: #fff; margin-bottom: 20px; letter-spacing: -1px; }
-    .final-content p { font-size: 15px; color: #94a3b8; line-height: 1.7; margin-bottom: 32px; }
-
-    footer { padding: 32px 5vw; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .footer-links { display: flex; gap: 24px; list-style: none; }
-    footer span, footer a { font-size: 13px; color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--red); }
-
-    @media (max-width: 640px) { .nav-links { display: none; } footer { flex-direction: column; text-align: center; } }
+    @media (max-width: 480px) { .site-footer { flex-direction: column; text-align: center; } }
   </style>
 </head>
 <body>
 
-  <nav>
+  <nav class="app-nav" aria-label="Main">
     <a href="/" class="nav-back">← EloLabs</a>
-    <div class="nav-logo">
-      <div class="nav-logo-mark"><img src="/barbernote/screens/icon.png" alt="BarberNote" /></div>
-      <span class="nav-logo-text">BarberNote</span>
+    <div class="nav-brand">
+      <img src="/barbernote/screens/icon-512.png" width="512" height="512" alt="BarberNote" />
+      <span>BarberNote</span>
     </div>
-    <ul class="nav-links">
-      <li><a href="#features">Features</a></li>
-      <li><a href="#online-booking">Online booking</a></li>
-      <li><a href="#pricing">Pricing</a></li>
-      <li><a href="/barbernote/support">Support</a></li>
-      <li><a href="#download" class="nav-cta">Download</a></li>
-    </ul>
+    <div class="nav-links">
+      <ul class="nav-links-list">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#online-booking">Online booking</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="/barbernote/support">Support</a></li>
+        <li><a href="#download" class="btn btn-accent btn-sm">Download</a></li>
+      </ul>
+    </div>
   </nav>
 
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
-    <div class="hero-content">
-      <div class="hero-badge"><div class="hero-badge-dot"></div>Made for barbers and barbershops</div>
-      <h1>Run your chair like<br /><em>a real business.</em></h1>
-      <p class="hero-sub">Appointments, customers, cash, and profit — all in one simple app that works offline. Add your own online booking link when you want clients to book themselves. No subscriptions forced on you. Just your shop, organized.</p>
-      <div class="hero-cta">
-        <a href="https://apps.apple.com/app/id6789102901" class="btn-primary" data-store="ios">Download on the App Store →</a>
-        <a href="https://play.google.com/store/apps/details?id=com.elolabs.barbernote" class="btn-secondary" data-store="android">Get it on Google Play →</a>
-        <a href="#features" class="btn-secondary">See how it works</a>
+  <!-- HERO -->
+  <header class="app-hero">
+    <div class="app-hero-inner">
+      <div class="app-hero-text">
+        <div class="pill"><span class="hero-dot" aria-hidden="true"></span>Made for barbers and barbershops</div>
+        <h1>Run your chair like<br /><em>a real business.</em></h1>
+        <p class="app-hero-desc">Appointments, customers, cash, and profit — all in one simple app that works offline. Add your own online booking link when you want clients to book themselves. No subscriptions forced on you. Just your shop, organized.</p>
+        <div class="app-hero-actions">
+          <a href="https://apps.apple.com/app/id6789102901" class="btn btn-accent" data-store="ios">Download on the App Store →</a><a href="https://play.google.com/store/apps/details?id=com.elolabs.barbernote" class="btn btn-ghost" data-store="android">Get it on Google Play →</a><a href="#features" class="btn btn-ghost">See how it works</a>
+        </div>
+      </div>
+      <div class="app-hero-shots">
+        <div class="phone hero-shot-one"><img src="/barbernote/screens/screen-agenda.png?v=20261102" width="840" height="1633" alt="BarberNote agenda screen" /></div>
       </div>
     </div>
-    <div class="hero-shot">
-      <img src="/barbernote/screens/screen-agenda.png?v=20261102" alt="BarberNote agenda screen" />
-    </div>
-  </section>
+  </header>
 
-  <section class="features" id="features">
-    <div class="section-label">What You Get</div>
-    <div class="section-title">Everything a barber needs. Nothing they don't.</div>
-
-    <div class="feature-row">
-      <div class="feature-text">
-        <span class="feature-icon">📅</span>
-        <div class="feature-title">Agenda that just works</div>
-        <p class="feature-desc">Scroll through a full year, book appointments in seconds, and check customers out with multiple services, product sales, and tips — all from one screen. Add as many services as you like, each with its own price and duration.</p>
-        <ul class="feature-list">
-          <li>Choose a 15- or 30-minute booking grid</li>
-          <li>Appointment length follows your services, however long each one takes</li>
-          <li>Multi-service checkout in one tap</li>
-          <li>Product sales tracked alongside services</li>
-          <li>Cash or card, tips included</li>
-          <li>One-tap WhatsApp or SMS reminder, or call the customer straight from the agenda</li>
-        </ul>
-      </div>
-      <div class="feature-shot">
-        <img src="/barbernote/screens/screen-checkout.png?v=20261102" alt="BarberNote checkout screen" />
-      </div>
-    </div>
-
-    <div class="feature-row reverse">
-      <div class="feature-text">
-        <span class="feature-icon">👥</span>
-        <div class="feature-title">A customer book that remembers</div>
-        <p class="feature-desc">Every visit, every note, every total spent — automatically tracked per customer. Know who your regulars are and what they like, without relying on memory.</p>
-        <ul class="feature-list">
-          <li>Visit history and lifetime spend</li>
-          <li>Personal notes per customer</li>
-          <li>Quick search and recent visits</li>
-        </ul>
-      </div>
-      <div class="feature-shot">
-        <img src="/barbernote/screens/screen-customers.png?v=20261102" alt="BarberNote customers screen" />
-      </div>
-    </div>
-
-    <div class="feature-row">
-      <div class="feature-text">
-        <span class="feature-icon">💵</span>
-        <div class="feature-title">Know your real numbers</div>
-        <p class="feature-desc">Track cash and expenses by category, then see your actual profit — not just revenue — in clean weekly and monthly reports.</p>
-        <ul class="feature-list">
-          <li>Expense categories: supplies, fixed costs, equipment, other</li>
-          <li>Income breakdown by service vs. product</li>
-          <li>Weekly and monthly summary notifications</li>
-        </ul>
-      </div>
-      <div class="feature-shot">
-        <img src="/barbernote/screens/screen-cash.png?v=20261102" alt="BarberNote cash screen" />
-      </div>
-    </div>
-
-    <div class="feature-row reverse">
-      <div class="feature-text">
-        <span class="feature-icon">📊</span>
-        <div class="feature-title">Reports that make sense</div>
-        <p class="feature-desc">Clear KPIs for income, tips, expenses, and net profit — with breakdowns you can actually use to make decisions about your shop.</p>
-        <ul class="feature-list">
-          <li>Daily, weekly, monthly, custom ranges</li>
-          <li>Monthly income chart with your average, so you see where the year is heading</li>
-          <li>One-tap backup — send it to yourself, restore anytime</li>
-          <li>Agenda, customers, cash and reports work offline</li>
-        </ul>
-      </div>
-      <div class="feature-shot">
-        <img src="/barbernote/screens/screen-reports.png?v=20261102" alt="BarberNote reports screen" />
-      </div>
-    </div>
-  </section>
-
-  <section class="online" id="online-booking">
-    <div class="online-inner">
-      <div class="section-label">New · Online Booking</div>
-      <div class="section-title">Let clients book themselves.</div>
-
+  <!-- FEATURES -->
+  <section class="band" id="features">
+    <div class="band-inner">
+      <p class="eyebrow">What You Get</p>
+      <h2 class="h-section">Everything a barber needs. Nothing they don't.</h2>
       <div class="feature-row">
         <div class="feature-text">
-          <span class="feature-icon">🔗</span>
-          <div class="feature-title">Your own booking link<span class="new-tag">NEW</span></div>
-          <p class="feature-desc">Get a personal link like book.elolabs.app/b/your-shop and share it on Instagram, WhatsApp or as a QR code in your shop. Clients open it in their browser, see your free times and book — no app to download, no account to create.</p>
-          <ul class="feature-list">
-            <li>Bookings land straight in your agenda, with a notification</li>
-            <li>Clients only see times that are free in your agenda, within the working hours you set for each day</li>
-            <li>Choose which clients can book instantly and which need your approval</li>
-            <li>Clients can view or cancel their own booking from their link</li>
-            <li>Your page in 18 languages, in your theme color</li>
-            <li>No commission, no fee per booking</li>
-            <li>Available on iPhone and Android</li>
-          </ul>
+          <svg class="ico" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8 3.5v4M16 3.5v4"/></svg>
+          <h3>Agenda that just works</h3>
+          <p>Scroll through a full year, book appointments in seconds, and check customers out with multiple services, product sales, and tips — all from one screen. Add as many services as you like, each with its own price and duration.</p>
+          <ul class="feature-list"><li>Choose a 15- or 30-minute booking grid</li><li>Appointment length follows your services, however long each one takes</li><li>Multi-service checkout in one tap</li><li>Product sales tracked alongside services</li><li>Cash or card, tips included</li><li>One-tap WhatsApp or SMS reminder, or call the customer straight from the agenda</li></ul>
         </div>
-        <div class="feature-shot">
-          <picture>
-            <source srcset="/barbernote/screens/screen-booking.webp" type="image/webp" />
-            <img src="/barbernote/screens/screen-booking.png" width="540" height="1061" loading="lazy" alt="BarberNote online booking page: the client picks a service and a day from the barber's link" />
-          </picture>
+        <div class="feature-shot"><div class="phone"><img src="/barbernote/screens/screen-checkout.png?v=20261102" width="840" height="1633" alt="BarberNote checkout screen" loading="lazy" /></div></div>
+      </div>
+      <div class="feature-row reverse">
+        <div class="feature-text">
+          <svg class="ico" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9.5" r="2.3"/><path d="M17 14a4.5 4.5 0 0 1 3.5 5"/></svg>
+          <h3>A customer book that remembers</h3>
+          <p>Every visit, every note, every total spent — automatically tracked per customer. Know who your regulars are and what they like, without relying on memory.</p>
+          <ul class="feature-list"><li>Visit history and lifetime spend</li><li>Personal notes per customer</li><li>Quick search and recent visits</li></ul>
         </div>
+        <div class="feature-shot"><div class="phone"><img src="/barbernote/screens/screen-customers.png?v=20261102" width="840" height="1633" alt="BarberNote customers screen" loading="lazy" /></div></div>
+      </div>
+      <div class="feature-row">
+        <div class="feature-text">
+          <svg class="ico" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6.5" width="18" height="11" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 12h.01M17.5 12h.01"/></svg>
+          <h3>Know your real numbers</h3>
+          <p>Track cash and expenses by category, then see your actual profit — not just revenue — in clean weekly and monthly reports.</p>
+          <ul class="feature-list"><li>Expense categories: supplies, fixed costs, equipment, other</li><li>Income breakdown by service vs. product</li><li>Weekly and monthly summary notifications</li></ul>
+        </div>
+        <div class="feature-shot"><div class="phone"><img src="/barbernote/screens/screen-cash.png?v=20261102" width="840" height="1633" alt="BarberNote cash screen" loading="lazy" /></div></div>
+      </div>
+      <div class="feature-row reverse">
+        <div class="feature-text">
+          <svg class="ico" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+          <h3>Reports that make sense</h3>
+          <p>Clear KPIs for income, tips, expenses, and net profit — with breakdowns you can actually use to make decisions about your shop.</p>
+          <ul class="feature-list"><li>Daily, weekly, monthly, custom ranges</li><li>Monthly income chart with your average, so you see where the year is heading</li><li>One-tap backup — send it to yourself, restore anytime</li><li>Agenda, customers, cash and reports work offline</li></ul>
+        </div>
+        <div class="feature-shot"><div class="phone"><img src="/barbernote/screens/screen-reports.png?v=20261102" width="840" height="1633" alt="BarberNote reports screen" loading="lazy" /></div></div>
       </div>
     </div>
   </section>
 
-  <section class="team" id="team">
-    <div class="team-inner">
-      <div class="section-label">Team</div>
-      <div class="section-title">More than one barber? Work as a team.</div>
-      <p class="feature-desc">With a Team plan, the whole shop shares one agenda and clients book through one online link.</p>
-      <ul class="feature-list">
-        <li>One shared agenda, with a calendar for each barber</li>
-        <li>One booking link where clients can choose their barber</li>
-        <li>A shared device: use a tablet or computer at the front desk, right in the browser</li>
-        <li>Plans for up to 5 or up to 10 barbers</li>
-        <li>Needs an internet connection</li>
-      </ul>
-      <div><a href="/barbernote/support#team" class="btn-primary">Team guide →</a></div>
-    </div>
-  </section>
-
-  <section class="pricing" id="pricing">
-    <div class="pricing-inner">
-      <div class="section-label">Pricing</div>
-      <div class="section-title">Try it free. Upgrade when you're ready.</div>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <div class="price-name">Free Trial</div>
-          <div class="price-desc">Full access, no time limit</div>
-          <div class="price-amount">150 <span>appointments</span></div>
-          <ul class="price-list">
-            <li>Agenda, customers, cash and reports unlocked</li>
-            <li>All 5 themes and 18 languages</li>
-            <li>Backup and restore included</li>
-            <li>No credit card required</li>
-            <li>Your data stays on your device</li>
-          </ul>
+  <!-- ONLINE BOOKING -->
+  <section class="band band--alt" id="online-booking">
+    <div class="band-inner">
+      <p class="eyebrow">New · Online Booking</p>
+      <h2 class="h-section">Let clients book themselves.</h2>
+      <div class="feature-row">
+        <div class="feature-text">
+          <svg class="ico" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
+          <h3>Your own booking link<span class="new-tag">NEW</span></h3>
+          <p>Get a personal link like book.elolabs.app/b/your-shop and share it on Instagram, WhatsApp or as a QR code in your shop. Clients open it in their browser, see your free times and book — no app to download, no account to create.</p>
+          <ul class="feature-list"><li>Bookings land straight in your agenda, with a notification</li><li>Clients only see times that are free in your agenda, within the working hours you set for each day</li><li>Choose which clients can book instantly and which need your approval</li><li>Clients can view or cancel their own booking from their link</li><li>Your page in 18 languages, in your theme color</li><li>No commission, no fee per booking</li><li>Available on iPhone and Android</li></ul>
         </div>
-        <div class="price-card">
-          <div class="price-name">BarberNote Pro</div>
-          <div class="price-desc">For shops that never stop</div>
-          <div class="price-amount">Unlimited <span>appointments</span></div>
-          <ul class="price-list">
-            <li>Unlimited appointments, forever</li>
-            <li>Everything in the free trial</li>
-            <li>Weekly &amp; monthly profit notifications</li>
-            <li>Your data stays on your device</li>
-            <li>Monthly or yearly billing</li>
-          </ul>
-        </div>
-        <div class="price-card featured">
-          <div class="price-badge">NEW</div>
-          <div class="price-name">Pro + Online</div>
-          <div class="price-desc">For shops that want clients to book themselves</div>
-          <div class="price-amount">Your own <span>booking link</span></div>
-          <ul class="price-list">
-            <li>Everything in Pro, plus:</li>
-            <li>Personal booking link and QR code</li>
-            <li>Clients book without an app or account</li>
-            <li>Bookings land in your agenda, with notifications</li>
-            <li>Approve bookings for selected clients</li>
-            <li>Link tied to your Google account (Apple on iPhone), so it stays yours when you change phones</li>
-            <li>No commission per booking</li>
-            <li>Monthly or yearly billing</li>
-          </ul>
-        </div>
+        <div class="feature-shot"><span class="phone" style="display:block"><picture> <source srcset="/barbernote/screens/screen-booking.webp" type="image/webp" /> <img src="/barbernote/screens/screen-booking.png" width="540" height="1061" loading="lazy" alt="BarberNote online booking page: the client picks a service and a day from the barber's link" /> </picture></span></div>
       </div>
     </div>
   </section>
 
-  <section class="langs">
-    <div class="section-label">Available Worldwide</div>
-    <div class="section-title" style="margin-bottom:32px;">Speaks your language. 18 of them.</div>
-    <div class="lang-pills">
-      <span class="lang-pill">Türkçe</span><span class="lang-pill">English</span><span class="lang-pill">Español</span>
-      <span class="lang-pill">Français</span><span class="lang-pill">Português</span><span class="lang-pill">Italiano</span>
-      <span class="lang-pill">Deutsch</span><span class="lang-pill">Nederlands</span><span class="lang-pill">Svenska</span>
-      <span class="lang-pill">Polski</span><span class="lang-pill">Bahasa Indonesia</span><span class="lang-pill">Русский</span>
-      <span class="lang-pill">Български</span><span class="lang-pill">Magyar</span><span class="lang-pill">العربية</span>
-      <span class="lang-pill">Tiếng Việt</span><span class="lang-pill">ไทย</span><span class="lang-pill">हिन्दी</span>
+  <!-- TEAM -->
+  <section class="band" id="team">
+    <div class="band-inner team-inner">
+      <p class="eyebrow">Team</p>
+      <h2 class="h-section">More than one barber? Work as a team.</h2>
+      <p>With a Team plan, the whole shop shares one agenda and clients book through one online link.</p>
+      <ul class="feature-list"><li>One shared agenda, with a calendar for each barber</li><li>One booking link where clients can choose their barber</li><li>A shared device: use a tablet or computer at the front desk, right in the browser</li><li>Plans for up to 5 or up to 10 barbers</li><li>Needs an internet connection</li></ul>
+      <div><a href="/barbernote/support#team" class="btn btn-accent">Team guide →</a></div>
     </div>
   </section>
 
-  <section class="final-cta" id="download">
-    <div class="final-bg"></div>
-    <div class="final-content">
-      <div class="section-label">Get Started</div>
-      <h2>Your shop deserves better than a paper notebook.</h2>
-      <p>Download BarberNote and start tracking your first appointment in under a minute. No sign-up needed, and your agenda works offline.</p>
-      <a href="https://apps.apple.com/app/id6789102901" class="btn-primary" data-store="ios">Download on the App Store →</a>
-      <a href="https://play.google.com/store/apps/details?id=com.elolabs.barbernote" class="btn-secondary" data-store="android">Get it on Google Play →</a>
+  <!-- PRICING -->
+  <section class="band band--alt" id="pricing">
+    <div class="band-inner">
+      <p class="eyebrow">Pricing</p>
+      <h2 class="h-section">Try it free. Upgrade when you're ready.</h2>
+      <div class="price-grid">
+        <div class="price-card"><div class="price-name">Free Trial</div><div class="price-desc">Full access, no time limit</div><div class="price-amount">150 <span>appointments</span></div><ul class="price-list"><li>Agenda, customers, cash and reports unlocked</li><li>All 5 themes and 18 languages</li><li>Backup and restore included</li><li>No credit card required</li><li>Your data stays on your device</li></ul></div>
+        <div class="price-card"><div class="price-name">BarberNote Pro</div><div class="price-desc">For shops that never stop</div><div class="price-amount">Unlimited <span>appointments</span></div><ul class="price-list"><li>Unlimited appointments, forever</li><li>Everything in the free trial</li><li>Weekly &amp; monthly profit notifications</li><li>Your data stays on your device</li><li>Monthly or yearly billing</li></ul></div>
+        <div class="price-card featured"><div class="price-badge">NEW</div><div class="price-name">Pro + Online</div><div class="price-desc">For shops that want clients to book themselves</div><div class="price-amount">Your own <span>booking link</span></div><ul class="price-list"><li>Everything in Pro, plus:</li><li>Personal booking link and QR code</li><li>Clients book without an app or account</li><li>Bookings land in your agenda, with notifications</li><li>Approve bookings for selected clients</li><li>Link tied to your Google account (Apple on iPhone), so it stays yours when you change phones</li><li>No commission per booking</li><li>Monthly or yearly billing</li></ul></div>
+      </div>
     </div>
   </section>
 
-  <footer>
-    <div class="footer-left">© 2026 EloLabs. All rights reserved.</div>
+  <!-- LANGUAGES -->
+  <section class="band">
+    <div class="band-inner">
+      <p class="eyebrow">Available Worldwide</p>
+      <h2 class="h-section">Speaks your language. 18 of them.</h2>
+      <div class="lang-pills"><span class="lang-pill">Türkçe</span><span class="lang-pill">English</span><span class="lang-pill">Español</span><span class="lang-pill">Français</span><span class="lang-pill">Português</span><span class="lang-pill">Italiano</span><span class="lang-pill">Deutsch</span><span class="lang-pill">Nederlands</span><span class="lang-pill">Svenska</span><span class="lang-pill">Polski</span><span class="lang-pill">Bahasa Indonesia</span><span class="lang-pill">Русский</span><span class="lang-pill">Български</span><span class="lang-pill">Magyar</span><span class="lang-pill">العربية</span><span class="lang-pill">Tiếng Việt</span><span class="lang-pill">ไทย</span><span class="lang-pill">हिन्दी</span></div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section class="band band--panel cta" id="download">
+    <p class="eyebrow">Get Started</p>
+    <h2>Your shop deserves better than a paper notebook.</h2>
+    <p>Download BarberNote and start tracking your first appointment in under a minute. No sign-up needed, and your agenda works offline.</p>
+    <div class="cta-actions">
+      <a href="https://apps.apple.com/app/id6789102901" class="btn btn-accent btn-lg" data-store="ios">Download on the App Store →</a><a href="https://play.google.com/store/apps/details?id=com.elolabs.barbernote" class="btn btn-outline btn-lg" data-store="android">Get it on Google Play →</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <span>© 2026 EloLabs. All rights reserved.</span>
     <ul class="footer-links">
       <li><a href="/barbernote/support">Support</a></li>
       <li><a href="/barbernote/privacy">Privacy Policy</a></li>

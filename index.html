@@ -3,219 +3,247 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0D12" />
   <title>EloLabs — Apps for a Better Life</title>
   <meta name="description" content="EloLabs builds mobile apps that simplify daily life — finance, health, time, and beyond." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --ink: #0D1117; --ink2: #3A4251; --muted: #7A8394;
-      --border: #E8ECF2; --bg: #F7F9FC; --white: #FFFFFF;
-      --blue: #1A6FD4; --blue2: #0F52A8; --orange: #F5821F; --accent: #EAF2FF;
-      --green: #1B5E20; --green2: #154a19; --green3: #e8f5e9;
+    /* Ana sayfaya özel */
+    .hero { padding: clamp(48px, 6vw, 88px) var(--gutter) 0; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    .hero .eyebrow { margin: 0; font-weight: 500; }
+    .h-display { font-weight: 800; font-size: clamp(36px, 7vw, 96px); line-height: 1; letter-spacing: -.035em; }
+    .hero-sub { margin: 0; max-width: 560px; font-size: 18px; line-height: 1.6; color: var(--text-2); }
+    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+    .phone-row { height: 460px; margin-top: 56px; overflow: hidden; display: flex; justify-content: center; gap: 18px; }
+    .hero-phone { animation: settle .7s ease-out 1; }
+    /* Altı telefon: ortadaki ikisi en büyük, kenarlara simetrik küçülür (1400px ve üstü, tamamı sığar) */
+    .hero-phone:nth-child(1), .hero-phone:nth-child(6) { width: 190px; margin-top: 96px; }
+    .hero-phone:nth-child(2), .hero-phone:nth-child(5) { width: 214px; margin-top: 44px; }
+    .hero-phone:nth-child(3), .hero-phone:nth-child(4) { width: 238px; margin-top: 0; }
+
+    .band { padding: clamp(56px, 7vw, 96px) var(--gutter); }
+    .band--alt { background: var(--surface-alt); }
+    .band-inner { max-width: var(--maxw); margin: 0 auto; }
+    .band .h-section { margin-bottom: 40px; }
+    .band .eyebrow { color: var(--brand-text); }
+
+    .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+    .pillar { border-top: 1px solid var(--line-strong); padding-top: 22px; }
+    .pillar .ico { color: var(--brand-text); }
+    .pillar h3 { margin: 14px 0 6px; font-family: var(--font-head); font-size: 20px; font-weight: 700; }
+    .pillar p { margin: 0; font-size: 16px; line-height: 1.55; color: var(--text-muted); }
+
+    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); gap: 20px; }
+    .app-card { background: var(--panel); color: #fff; border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-wrap: wrap; gap: 0 28px; transition: transform .2s ease; }
+    .app-card:hover { transform: translateY(-4px); }
+    .app-card--clearbudget { --panel: #0E3A50; --accent: #8AD3F2; }
+    .app-card--subradar    { --panel: #2B1D5C; --accent: #C3B0FF; }
+    .app-card--marketset   { --panel: #123F1C; --accent: #93DB9C; }
+    .app-card--floatcard   { --panel: #0B2F29; --accent: #E5C468; }
+    .app-card--convertradar{ --panel: #0A3540; --accent: #6FE3F5; }
+    .app-card--barbernote  { --panel: #43161B; --accent: #FFA9A4; }
+    .app-card-text { flex: 1 1 270px; min-width: 0; padding: 32px 20px 32px 32px; display: flex; flex-direction: column; gap: 18px; }
+    .app-card-head { display: flex; align-items: center; gap: 14px; }
+    .app-card-head img { width: 60px; height: 60px; border-radius: 15px; }
+    .app-card-title { display: flex; align-items: center; gap: 8px; }
+    .app-card .h-card { font-size: 24px; font-weight: 700; }
+    .badge { font-size: 13px; font-weight: 700; background: var(--accent); color: var(--panel); padding: 2px 9px; border-radius: 99px; }
+    .app-card-cat { margin: 2px 0 0; font-size: 14px; color: var(--accent); }
+    .app-card-desc { margin: 0; font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.86); }
+    .tags { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+    .tags li { font-size: 13px; padding: 5px 11px; border-radius: 99px; background: rgba(255,255,255,.1); color: #fff; }
+    .app-card-link { margin-top: auto; display: inline-flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .app-card-link:hover { text-decoration: underline; }
+    .app-card-shot { flex: 1 0 232px; align-self: flex-end; height: 440px; overflow: hidden; display: flex; justify-content: center; padding-top: 36px; }
+    .app-card-shot .phone { width: 232px; align-self: flex-start; border-color: rgba(255,255,255,.22); }
+
+    .mission { background: var(--brand); color: var(--on-brand); padding: clamp(64px, 8vw, 120px) var(--gutter); }
+    .mission-inner { max-width: var(--maxw); margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 40px 72px; }
+    .mission .eyebrow { color: #fff; }
+    .mission .h-section { font-size: clamp(32px, 4.4vw, 60px); line-height: 1.05; letter-spacing: -.03em; margin: 0; }
+    .mission-text { display: flex; flex-direction: column; gap: 18px; font-size: 18px; line-height: 1.6; }
+    .mission-text p { margin: 0; }
+
+    /* Daha dar ekranlarda üç telefon: ClearBudget, BarberNote (ortada, en büyük), ConvertRadar */
+    @media (max-width: 1399px) {
+      .phone-row .hero-phone:nth-child(1), .phone-row .hero-phone:nth-child(5), .phone-row .hero-phone:nth-child(6) { display: none; }
+      .phone-row .hero-phone:nth-child(4) { order: 1; }
+      .phone-row .hero-phone:nth-child(3) { order: 2; }
+      .phone-row .hero-phone:nth-child(2) { order: 3; }
+      .phone-row .hero-phone:nth-child(2), .phone-row .hero-phone:nth-child(4) { width: 210px; margin-top: 44px; }
+      .phone-row .hero-phone:nth-child(3) { width: 262px; margin-top: 0; }
     }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--ink); overflow-x: hidden; }
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 5vw; height: 68px;
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+    @media (max-width: 760px) {
+      /* Mobilde üç telefonun tamamı görünür */
+      .phone-row { height: auto; overflow: visible; margin: 40px 0; padding: 0 20px; gap: 10px; align-items: flex-start; }
+      .hero-phone { padding: 4px; border-radius: 22px; }
+      .hero-phone img { border-radius: 18px; }
+      .phone-row .hero-phone:nth-child(2), .phone-row .hero-phone:nth-child(4) { width: calc((100vw - 60px) * .3); margin-top: 32px; }
+      .phone-row .hero-phone:nth-child(3) { width: calc((100vw - 60px) * .4); margin-top: 0; }
     }
-    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .nav-logo-mark { width: 36px; height: 36px; background: linear-gradient(135deg, #1A6FD4, #0F52A8); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; color: #fff; }
-    .nav-logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; color: var(--ink); }
-    .nav-logo-text span { color: var(--orange); }
-    .nav-links { display: flex; gap: 32px; list-style: none; }
-    .nav-links a { text-decoration: none; color: var(--ink2); font-size: 14px; font-weight: 500; transition: color .2s; }
-    .nav-links a:hover { color: var(--blue); }
-    .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 120px 5vw 80px; position: relative; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; z-index: 0; background: radial-gradient(ellipse 80% 60% at 50% -10%, #dbeafe 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 90% 80%, #fef3c7 0%, transparent 50%); }
-    .hero-grid { position: absolute; inset: 0; z-index: 0; opacity: 0.04; background-image: linear-gradient(var(--ink) 1px, transparent 1px), linear-gradient(90deg, var(--ink) 1px, transparent 1px); background-size: 40px 40px; }
-    .hero-content { position: relative; z-index: 1; text-align: center; max-width: 760px; }
-    .hero-badge { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); border: 1px solid #bfdbfe; border-radius: 100px; padding: 6px 16px; font-size: 13px; font-weight: 500; color: var(--blue2); margin-bottom: 28px; }
-    .hero-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); }
-    h1 { font-family: 'Syne', sans-serif; font-size: clamp(40px, 6vw, 72px); font-weight: 800; line-height: 1.05; letter-spacing: -2px; color: var(--ink); margin-bottom: 24px; }
-    h1 em { font-style: italic; color: var(--blue); }
-    .hero-sub { font-size: 17px; color: var(--ink2); line-height: 1.7; max-width: 540px; margin: 0 auto 40px; }
-    .hero-cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-    .btn-primary { display: inline-flex; align-items: center; gap: 8px; background: var(--blue); color: #fff; padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 500; text-decoration: none; transition: all .2s; box-shadow: 0 4px 20px rgba(26,111,212,.3); }
-    .btn-primary:hover { background: var(--blue2); transform: translateY(-2px); }
-    .btn-secondary { display: inline-flex; align-items: center; padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 500; color: var(--ink2); text-decoration: none; border: 1px solid var(--border); transition: all .2s; }
-    .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
-    .pillars { padding: 80px 5vw; max-width: 1100px; margin: 0 auto; }
-    .section-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--blue); margin-bottom: 12px; }
-    .section-title { font-family: 'Syne', sans-serif; font-size: clamp(28px, 4vw, 42px); font-weight: 800; letter-spacing: -1px; color: var(--ink); margin-bottom: 48px; }
-    .pillars-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
-    .pillar-card { background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 28px 24px; }
-    .pillar-icon { font-size: 28px; display: block; margin-bottom: 14px; }
-    .pillar-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
-    .pillar-desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
-    .apps { padding: 80px 5vw; background: var(--bg); }
-    .apps-inner { max-width: 1100px; margin: 0 auto; }
-    .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; margin-top: 0; }
-    .app-card { background: var(--white); border: 1px solid var(--border); border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 16px; transition: box-shadow .2s, transform .2s; }
-    .app-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,.08); transform: translateY(-2px); }
-    .app-card-header { display: flex; align-items: center; gap: 14px; }
-    .app-icon { width: 52px; height: 52px; border-radius: 14px; overflow: hidden; flex-shrink: 0; }
-    .app-icon img { width: 100%; height: 100%; object-fit: cover; }
-    .app-name { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: var(--ink); }
-    .app-category { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .app-desc { font-size: 14px; color: var(--ink2); line-height: 1.65; flex: 1; }
-    .app-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .tag { font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 100px; background: var(--bg); color: var(--ink2); border: 1px solid var(--border); }
-    .tag-purple { background: #ede9fe; color: #5B21B6; border-color: #c4b5fd; }
-    .tag-gold { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
-    .tag-green { background: var(--green3); color: var(--green2); border-color: #a5d6a7; }
-    .app-link { font-size: 14px; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; }
-    .app-link.blue { color: var(--blue); }
-    .app-link.purple { color: #7C3AED; }
-    .app-link.gold { color: #92400e; }
-    .app-link.green { color: var(--green); }
-    .new-badge { font-size: 10px; font-weight: 700; background: #7C3AED; color: #fff; padding: 2px 7px; border-radius: 100px; vertical-align: middle; margin-left: 6px; }
-    .new-badge-gold { font-size: 10px; font-weight: 700; background: #C9A84C; color: #0A1F1C; padding: 2px 7px; border-radius: 100px; vertical-align: middle; margin-left: 6px; }
-    .new-badge-green { font-size: 10px; font-weight: 700; background: var(--green); color: #fff; padding: 2px 7px; border-radius: 100px; vertical-align: middle; margin-left: 6px; }
-    .vision { padding: 100px 5vw; position: relative; overflow: hidden; }
-    .vision-bg { position: absolute; inset: 0; background: linear-gradient(135deg, #0D1117 0%, #1a2535 100%); }
-    .vision-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; text-align: center; }
-    .vision-content .section-label { color: #60a5fa; }
-    .vision-content .section-title { color: #fff; margin-bottom: 32px; }
-    .vision-text { font-size: 16px; color: #94a3b8; line-height: 1.8; margin-bottom: 20px; }
-    .vision-text strong { color: #e2e8f0; }
-    footer { padding: 32px 5vw; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-    .footer-links { display: flex; gap: 24px; list-style: none; }
-    footer span, footer a { font-size: 13px; color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--blue); }
-    @media (max-width: 640px) { .nav-links { display: none; } footer { flex-direction: column; text-align: center; } }
   </style>
 </head>
 <body>
-  <nav>
-    <a href="/" class="nav-logo">
-      <div class="nav-logo-mark">E</div>
-      <span class="nav-logo-text">Elo<span>Labs</span></span>
-    </a>
-    <ul class="nav-links">
-      <li><a href="#apps">Apps</a></li>
-      <li><a id="nav-contact" href="#">Contact</a></li>
-    </ul>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/" class="logo"><span class="logo-mark" aria-hidden="true">E</span><span>Elo<span class="logo-labs">Labs</span></span></a>
+    <div class="nav-links">
+      <a href="#apps">Apps</a>
+      <a id="nav-contact" href="#">Contact</a>
+    </div>
   </nav>
 
-  <section class="hero">
-    <div class="hero-bg"></div>
-    <div class="hero-grid"></div>
-    <div class="hero-content">
-      <div class="hero-badge"><div class="hero-badge-dot"></div>Building apps that matter</div>
-      <h1>Life is complex.<br /><em>Apps shouldn't be.</em></h1>
-      <p class="hero-sub">We design and build mobile applications that simplify the everyday — finance, time, health, and everything in between.</p>
-      <div class="hero-cta">
-        <a href="#apps" class="btn-primary">Explore Our Apps →</a>
-        <a href="#vision" class="btn-secondary">Our Mission</a>
+  <header class="hero">
+    <p class="eyebrow">Building apps that matter</p>
+    <h1 class="h-display">Life is complex.<br />Apps shouldn't be.</h1>
+    <p class="hero-sub">We design and build mobile applications that simplify the everyday — finance, time, health, and everything in between.</p>
+    <div class="hero-cta">
+      <a href="#apps" class="btn btn-primary">Explore Our Apps →</a>
+      <a href="#vision" class="btn btn-ghost">Our Mission</a>
+    </div>
+  </header>
+
+  <div class="phone-row">
+      <div class="phone hero-phone"><img src="/floatcard/screens/en-1.png" width="976" height="2048" alt="FloatCard app screen" loading="lazy" /></div>
+      <div class="phone hero-phone"><img src="/convertradar/screens/1_main.png" width="1080" height="1929" alt="ConvertRadar app screen" /></div>
+      <div class="phone hero-phone"><img src="/barbernote/screens/screen-agenda.png" width="840" height="1633" alt="BarberNote app screen" /></div>
+      <div class="phone hero-phone"><img src="/clearbudget/screens/home.jpg" width="784" height="1540" alt="ClearBudget app screen" /></div>
+      <div class="phone hero-phone"><img src="/subradar/screens/1_main.jpg" width="1080" height="2148" alt="SubRadar app screen" loading="lazy" /></div>
+      <div class="phone hero-phone"><img src="/marketset/screens/screen1.png" width="1045" height="2048" alt="MarketSet app screen" loading="lazy" /></div>
+  </div>
+
+  <section class="band band--alt">
+    <div class="band-inner">
+      <p class="eyebrow">What We Build</p>
+      <h2 class="h-section">Tools for every dimension of life</h2>
+      <div class="pillars">
+        <div class="pillar"><svg class="ico" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11"/><path d="M16 13.5h.01"/></svg><h3>Finance</h3><p>Budget tracking, expense management, subscription radar, and financial clarity.</p></div>
+        <div class="pillar"><svg class="ico" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><h3>Time</h3><p>Productivity tools, habit trackers, and smart scheduling for your day.</p></div>
+        <div class="pillar"><svg class="ico" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg><h3>Mind &amp; Body</h3><p>Mental wellness, fitness tracking, and tools for a healthier you.</p></div>
+        <div class="pillar"><svg class="ico" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7v8a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/><path d="M9.5 20.5V14h5v6.5"/></svg><h3>Everyday Life</h3><p>Practical apps for travel, shopping, home, and daily decisions.</p></div>
       </div>
     </div>
   </section>
 
-  <section class="pillars">
-    <div class="section-label">What We Build</div>
-    <div class="section-title">Tools for every dimension of life</div>
-    <div class="pillars-grid">
-      <div class="pillar-card"><span class="pillar-icon">💰</span><div class="pillar-title">Finance</div><p class="pillar-desc">Budget tracking, expense management, subscription radar, and financial clarity.</p></div>
-      <div class="pillar-card"><span class="pillar-icon">⏱️</span><div class="pillar-title">Time</div><p class="pillar-desc">Productivity tools, habit trackers, and smart scheduling for your day.</p></div>
-      <div class="pillar-card"><span class="pillar-icon">🧠</span><div class="pillar-title">Mind & Body</div><p class="pillar-desc">Mental wellness, fitness tracking, and tools for a healthier you.</p></div>
-      <div class="pillar-card"><span class="pillar-icon">🌍</span><div class="pillar-title">Everyday Life</div><p class="pillar-desc">Practical apps for travel, shopping, home, and daily decisions.</p></div>
-    </div>
-  </section>
-
-  <section class="apps" id="apps">
-    <div class="apps-inner">
-      <div class="section-label">Our Apps</div>
-      <div class="section-title">Simple tools. Real impact.</div>
+  <section class="band" id="apps">
+    <div class="band-inner">
+      <p class="eyebrow">Our Apps</p>
+      <h2 class="h-section">Simple tools. Real impact.</h2>
       <div class="apps-grid">
-
-        <div class="app-card cb">
-          <div class="app-card-header">
-            <div class="app-icon" style="background:#fff;"><img src="/clearbudget/screens/icon.png" alt="ClearBudget" /></div>
-            <div><div class="app-name">ClearBudget</div><div class="app-category">Finance · Free</div></div>
+        <article class="app-card app-card--barbernote">
+          <div class="app-card-text">
+            <div class="app-card-head">
+              <img src="/barbernote/screens/icon-512.png" width="60" height="60" alt="" loading="lazy" />
+              <div>
+                <div class="app-card-title"><h3 class="h-card">BarberNote</h3><span class="badge">NEW</span></div>
+                <p class="app-card-cat">Business · Free + Pro</p>
+              </div>
+            </div>
+            <p class="app-card-desc">The daily companion for independent barbers. Manage appointments, track customers, log cash and expenses, and see your real profit — all offline, in 18 languages.</p>
+            <ul class="tags"><li>Appointment Scheduling</li><li>Customer Book</li><li>18 Languages</li><li>Android &amp; iOS</li></ul>
+            <a href="/barbernote" class="app-card-link">Learn more →</a>
           </div>
-          <p class="app-desc">A clean, intuitive budget tracker with donut charts, recurring payments, savings goals, asset tracking, and multi-currency support in 16 languages. Free forever — no paywalls on the essentials.</p>
-          <div class="app-tags"><span class="tag">Budget Tracking</span><span class="tag">Savings Goals</span><span class="tag">16 Languages</span><span class="tag">Android &amp; iOS</span></div>
-          <a href="/clearbudget" class="app-link blue">Learn more →</a>
-        </div>
-
-        <div class="app-card sr">
-          <div class="app-card-header">
-            <div class="app-icon" style="background:#1e1b4b;"><img src="/subradar/screens/icon.png" alt="SubRadar" /></div>
-            <div><div class="app-name">SubRadar</div><div class="app-category">Finance · Free + Pro</div></div>
+          <div class="app-card-shot"><div class="phone"><img src="/barbernote/screens/screen-agenda.png" width="840" height="1633" alt="BarberNote app screen" loading="lazy" /></div></div>
+        </article>
+        <article class="app-card app-card--clearbudget">
+          <div class="app-card-text">
+            <div class="app-card-head">
+              <img src="/clearbudget/screens/icon.png" width="60" height="60" alt="" loading="lazy" />
+              <div>
+                <div class="app-card-title"><h3 class="h-card">ClearBudget</h3></div>
+                <p class="app-card-cat">Finance · Free</p>
+              </div>
+            </div>
+            <p class="app-card-desc">A clean, intuitive budget tracker with donut charts, recurring payments, savings goals, asset tracking, and multi-currency support in 16 languages. Free forever — no paywalls on the essentials.</p>
+            <ul class="tags"><li>Budget Tracking</li><li>Savings Goals</li><li>16 Languages</li><li>Android &amp; iOS</li></ul>
+            <a href="/clearbudget" class="app-card-link">Learn more →</a>
           </div>
-          <p class="app-desc">Track all your subscriptions in one place. Know exactly what you're paying, when it's due, and how much it adds up to — with smart reports, multi-currency support, and payment reminders.</p>
-          <div class="app-tags"><span class="tag tag-purple">Subscription Tracking</span><span class="tag tag-purple">Payment Reminders</span><span class="tag tag-purple">21 Languages</span><span class="tag tag-purple">Android &amp; iOS</span></div>
-          <a href="/subradar" class="app-link purple">Learn more →</a>
-        </div>
-
-        <div class="app-card ms">
-          <div class="app-card-header">
-            <div class="app-icon" style="background:#f1f8f1;"><img src="/marketset/screens/icon.png" alt="MarketSet" /></div>
-            <div><div class="app-name">MarketSet <span class="new-badge-green">NEW</span></div><div class="app-category">Shopping · Free + Pro</div></div>
+          <div class="app-card-shot"><div class="phone"><img src="/clearbudget/screens/home.jpg" width="784" height="1540" alt="ClearBudget app screen" loading="lazy" /></div></div>
+        </article>
+        <article class="app-card app-card--convertradar">
+          <div class="app-card-text">
+            <div class="app-card-head">
+              <img src="/convertradar/screens/icon.png" width="60" height="60" alt="" loading="lazy" />
+              <div>
+                <div class="app-card-title"><h3 class="h-card">ConvertRadar</h3><span class="badge">NEW</span></div>
+                <p class="app-card-cat">Finance · Free</p>
+              </div>
+            </div>
+            <p class="app-card-desc">A fast, minimal currency converter with a built-in calculator. 150+ currencies, offline support, 25 languages, and 5 beautiful themes. No ads. No account. Just exchange rates.</p>
+            <ul class="tags"><li>Currency Converter</li><li>150+ Currencies</li><li>25 Languages</li><li>Android &amp; iOS</li></ul>
+            <a href="/convertradar" class="app-card-link">Learn more →</a>
           </div>
-          <p class="app-desc">The smart shopping list that tracks your budget as you shop. Dual-view mode, catalog with 150+ products, spending statistics, and reminders — in 28 languages.</p>
-          <div class="app-tags"><span class="tag tag-green">Shopping Lists</span><span class="tag tag-green">Budget Tracking</span><span class="tag tag-green">28 Languages</span><span class="tag tag-green">Android</span></div>
-          <a href="/marketset" class="app-link green">Learn more →</a>
-        </div>
-
-        <div class="app-card fc">
-          <div class="app-card-header">
-            <div class="app-icon" style="background:#0A1F1C;"><img src="/floatcard/screens/icon.png" alt="FloatCard" /></div>
-            <div><div class="app-name">FloatCard <span class="new-badge-gold">NEW</span></div><div class="app-category">Finance · Free + Pro</div></div>
+          <div class="app-card-shot"><div class="phone"><img src="/convertradar/screens/1_main.png" width="1080" height="1929" alt="ConvertRadar app screen" loading="lazy" /></div></div>
+        </article>
+        <article class="app-card app-card--subradar">
+          <div class="app-card-text">
+            <div class="app-card-head">
+              <img src="/subradar/screens/icon.png" width="60" height="60" alt="" loading="lazy" />
+              <div>
+                <div class="app-card-title"><h3 class="h-card">SubRadar</h3></div>
+                <p class="app-card-cat">Finance · Free + Pro</p>
+              </div>
+            </div>
+            <p class="app-card-desc">Track all your subscriptions in one place. Know exactly what you're paying, when it's due, and how much it adds up to — with smart reports, multi-currency support, and payment reminders.</p>
+            <ul class="tags"><li>Subscription Tracking</li><li>Payment Reminders</li><li>21 Languages</li><li>Android &amp; iOS</li></ul>
+            <a href="/subradar" class="app-card-link">Learn more →</a>
           </div>
-          <p class="app-desc">Earn interest while you spend. FloatCard helps you time your credit card purchases to maximize the float window — keeping your money in a money market fund for as long as possible.</p>
-          <div class="app-tags"><span class="tag tag-gold">Credit Card Float</span><span class="tag tag-gold">Interest Earnings</span><span class="tag tag-gold">4 Languages</span><span class="tag tag-gold">Android</span></div>
-          <a href="/floatcard" class="app-link gold">Learn more →</a>
-        </div>
-
-        <!-- ConvertRadar -->
-        <div class="app-card cr">
-          <div class="app-card-header">
-            <div class="app-icon" style="background:#0F0F11;"><img src="/convertradar/screens/icon.png" alt="ConvertRadar" /></div>
-            <div><div class="app-name">ConvertRadar <span class="new-badge" style="background:#00B8D4;">NEW</span></div><div class="app-category">Finance · Free</div></div>
+          <div class="app-card-shot"><div class="phone"><img src="/subradar/screens/1_main.jpg" width="1080" height="2148" alt="SubRadar app screen" loading="lazy" /></div></div>
+        </article>
+        <article class="app-card app-card--floatcard">
+          <div class="app-card-text">
+            <div class="app-card-head">
+              <img src="/floatcard/screens/icon.png" width="60" height="60" alt="" loading="lazy" />
+              <div>
+                <div class="app-card-title"><h3 class="h-card">FloatCard</h3><span class="badge">NEW</span></div>
+                <p class="app-card-cat">Finance · Free + Pro</p>
+              </div>
+            </div>
+            <p class="app-card-desc">Earn interest while you spend. FloatCard helps you time your credit card purchases to maximize the float window — keeping your money in a money market fund for as long as possible.</p>
+            <ul class="tags"><li>Credit Card Float</li><li>Interest Earnings</li><li>4 Languages</li><li>Android</li></ul>
+            <a href="/floatcard" class="app-card-link">Learn more →</a>
           </div>
-          <p class="app-desc">A fast, minimal currency converter with a built-in calculator. 150+ currencies, offline support, 25 languages, and 5 beautiful themes. No ads. No account. Just exchange rates.</p>
-          <div class="app-tags"><span class="tag" style="background:#e0f7fa;color:#00838F;border-color:#80deea;">Currency Converter</span><span class="tag" style="background:#e0f7fa;color:#00838F;border-color:#80deea;">150+ Currencies</span><span class="tag" style="background:#e0f7fa;color:#00838F;border-color:#80deea;">25 Languages</span><span class="tag" style="background:#e0f7fa;color:#00838F;border-color:#80deea;">Android &amp; iOS</span></div>
-          <a href="/convertradar" class="app-link" style="color:#00B8D4;">Learn more →</a>
-        </div>
-
-        <!-- BarberNote -->
-        <div class="app-card bn">
-          <div class="app-card-header">
-            <div class="app-icon" style="background:#0f0f0f;"><img src="/barbernote/screens/icon.png" alt="BarberNote" /></div>
-            <div><div class="app-name">BarberNote <span class="new-badge" style="background:#D94040;">NEW</span></div><div class="app-category">Business · Free + Pro</div></div>
+          <div class="app-card-shot"><div class="phone"><img src="/floatcard/screens/en-1.png" width="976" height="2048" alt="FloatCard app screen" loading="lazy" /></div></div>
+        </article>
+        <article class="app-card app-card--marketset">
+          <div class="app-card-text">
+            <div class="app-card-head">
+              <img src="/marketset/screens/icon-512.png" width="60" height="60" alt="" loading="lazy" />
+              <div>
+                <div class="app-card-title"><h3 class="h-card">MarketSet</h3><span class="badge">NEW</span></div>
+                <p class="app-card-cat">Shopping · Free + Pro</p>
+              </div>
+            </div>
+            <p class="app-card-desc">The smart shopping list that tracks your budget as you shop. Dual-view mode, catalog with 140+ products, spending statistics, and reminders — in 28 languages.</p>
+            <ul class="tags"><li>Shopping Lists</li><li>Budget Tracking</li><li>28 Languages</li><li>iOS</li></ul>
+            <a href="/marketset" class="app-card-link">Learn more →</a>
           </div>
-          <p class="app-desc">The daily companion for independent barbers. Manage appointments, track customers, log cash and expenses, and see your real profit — all offline, in 18 languages.</p>
-          <div class="app-tags"><span class="tag" style="background:#fdecec;color:#a83232;border-color:#f3b8b8;">Appointment Scheduling</span><span class="tag" style="background:#fdecec;color:#a83232;border-color:#f3b8b8;">Customer Book</span><span class="tag" style="background:#fdecec;color:#a83232;border-color:#f3b8b8;">18 Languages</span><span class="tag" style="background:#fdecec;color:#a83232;border-color:#f3b8b8;">Android &amp; iOS</span></div>
-          <a href="/barbernote" class="app-link" style="color:#D94040;">Learn more →</a>
-        </div>
-
-
+          <div class="app-card-shot"><div class="phone"><img src="/marketset/screens/screen1.png" width="1045" height="2048" alt="MarketSet app screen" loading="lazy" /></div></div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="vision" id="vision">
-    <div class="vision-bg"></div>
-    <div class="vision-content">
-      <div class="section-label">Our Mission</div>
-      <div class="section-title">Technology that serves people, not the other way around.</div>
-      <p class="vision-text">At EloLabs, we believe the best app is the one you barely notice — because it just <strong>works</strong>. We obsess over simplicity, speed, and clarity so you can focus on what matters.</p>
-      <p class="vision-text">We build for the <strong>real world</strong>: apps that work offline, respect your privacy, and never hold your data hostage. Free tiers that are genuinely useful. Premium tiers that are worth it.</p>
-      <p class="vision-text">Every app we ship is a step toward a <strong>simpler, better daily life</strong> — for as many people as possible, in as many languages as possible.</p>
+  <section class="mission" id="vision">
+    <div class="mission-inner">
+      <div>
+        <p class="eyebrow">Our Mission</p>
+        <h2 class="h-section">Technology that serves people, not the other way around.</h2>
+      </div>
+      <div class="mission-text">
+        <p>At EloLabs, we believe the best app is the one you barely notice — because it just <strong>works</strong>. We obsess over simplicity, speed, and clarity so you can focus on what matters.</p>
+        <p>We build for the <strong>real world</strong>: apps that work offline, respect your privacy, and never hold your data hostage. Free tiers that are genuinely useful. Premium tiers that are worth it.</p>
+        <p>Every app we ship is a step toward a <strong>simpler, better daily life</strong> — for as many people as possible, in as many languages as possible.</p>
+      </div>
     </div>
   </section>
 
-  <footer>
+  <footer class="site-footer">
     <div class="footer-left">© 2026 EloLabs. All rights reserved.</div>
-    <ul class="footer-links"><li><a id="footer-contact" href="#">Contact</a></li></ul>
+    <a id="footer-contact" href="#">Contact</a>
   </footer>
 
   <script>
