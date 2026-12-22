@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सहायता — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'hi', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">← BarberNote</a>
+    <span class="nav-brand">सहायता</span>
+    <details class="lang-switch"><summary aria-label="भाषा"><span aria-hidden="true">🌐</span> <span lang="hi">हिन्दी</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi" aria-current="true">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">सहायता केंद्र</div>
+    <h1>हम आपकी कैसे मदद कर सकते हैं?</h1>
+    <p class="sub">नीचे दिए गए अक्सर पूछे जाने वाले प्रश्न देखें या हमें संदेश भेजें। हम आमतौर पर 1–2 कार्य दिवसों में उत्तर देते हैं।</p>
+
+    <div class="delete-notice">
+      <span>क्या आप अपना ऑनलाइन बुकिंग लिंक और खाता हटाना चाहते हैं?</span>
+      <a href="#delete-account">अपना लिंक और खाता हटाएँ ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">अक्सर पूछे जाने वाले प्रश्न</div>
+
+      <details>
+        <summary>क्या BarberNote सच में मुफ़्त है?</summary>
+        <p>हाँ। आपको 150 अपॉइंटमेंट का मुफ़्त ट्रायल मिलता है, जिसमें एजेंडा, ग्राहक, कैश और रिपोर्ट की पूरी पहुँच है — कोई समय सीमा नहीं और क्रेडिट कार्ड की ज़रूरत नहीं। ट्रायल पूरा होने के बाद BarberNote Pro अपॉइंटमेंट की सीमा हटा देता है। थीम, भाषाएँ और बैकअप सबके लिए मुफ़्त रहते हैं। ऑनलाइन बुकिंग, यानी आपका अपना बुकिंग लिंक, Pro + Online सदस्यता का हिस्सा है।</p>
+      </details>
+
+      <details>
+        <summary>क्या मेरा डेटा निजी और सुरक्षित है?</summary>
+        <p>अकेले नाई के लिए (Team प्लान के बिना) आपका एजेंडा — अपॉइंटमेंट, ग्राहक, नोट्स और कैश रिकॉर्ड — सिर्फ़ आपके डिवाइस पर रहता है। हम इसे कभी प्राप्त नहीं करते और किसी के साथ साझा नहीं करते, और ये सुविधाएँ ऑफ़लाइन चलती हैं। Team प्लान में दुकान के साझा रिकॉर्ड हमारे सर्वर पर रखे जाते हैं।</p>
+        <p>अगर आप ऑनलाइन बुकिंग इस्तेमाल करते हैं, तो हमारे सर्वर पर सिर्फ़ वही रखा जाता है जो आपके बुकिंग लिंक को चाहिए: आपकी दुकान की जानकारी और सेवाएँ, आपके एजेंडा के व्यस्त समय (सिर्फ़ समय, कोई नाम नहीं) और ग्राहकों द्वारा आपके लिंक से की गई बुकिंग। विवरण के लिए हमारी <a href="/barbernote/privacy">गोपनीयता नीति</a> देखें।</p>
+      </details>
+
+      <details>
+        <summary>क्या BarberNote इस्तेमाल करने के लिए इंटरनेट कनेक्शन चाहिए?</summary>
+        <p>एजेंडा के लिए नहीं, अगर आप अकेले काम करते हैं (Team प्लान के लिए कनेक्शन चाहिए)। आपके अपॉइंटमेंट, ग्राहक, कैश रिकॉर्ड और रिपोर्ट आपके डिवाइस पर रहते हैं और ऑफ़लाइन चलते हैं।</p>
+        <p>सदस्यता खरीदने या बहाल करने के लिए और ऑनलाइन बुकिंग के लिए इंटरनेट कनेक्शन चाहिए: आपका बुकिंग लिंक हमारे सर्वर पर चलता है, और नई ऑनलाइन बुकिंग पाने तथा आपके खाली समय को अप-टू-डेट रखने के लिए ऐप को कनेक्शन चाहिए। अगर ऐप हमारे सर्वर तक नहीं पहुँच पाता, तो एजेंडा में “कनेक्शन नहीं: ऑनलाइन बुकिंग अपडेट नहीं हो रही” दिखता है।</p>
+      </details>
+
+      <details>
+        <summary>खरीदारी कैसे पुनर्स्थापित करें?</summary>
+        <p>अगर आपने ऐप दोबारा इंस्टॉल किया है या डिवाइस बदला है, तो सदस्यता स्क्रीन खोलें और “खरीदारी पुनर्स्थापित करें” पर टैप करें। आपकी सदस्यता उसी स्टोर से बहाल होती है जहाँ से आपने खरीदी थी — iPhone पर आपका Apple खाता, या Android पर आपका Google Play खाता। ध्यान दें कि एक प्लेटफ़ॉर्म पर खरीदी गई सदस्यता दूसरे पर स्थानांतरित नहीं की जा सकती। अगर आप ऑनलाइन बुकिंग इस्तेमाल करते हैं, तो नीचे “मैंने फ़ोन बदला या ऐप दोबारा इंस्टॉल किया” देखें।</p>
+      </details>
+
+      <details>
+        <summary>अपनी सदस्यता कैसे रद्द करें?</summary>
+        <p>सदस्यताएँ (Pro, Pro + Online और Team) उस स्टोर द्वारा प्रबंधित होती हैं जहाँ से आपने उन्हें खरीदा। आपकी बिलिंग अवधि के अंत तक आपकी पहुँच बनी रहती है।</p>
+        <ul>
+          <li><strong>Android:</strong> Google Play खोलें → अपनी प्रोफ़ाइल फ़ोटो पर टैप करें → भुगतान और सदस्यताएँ → सदस्यताएँ → BarberNote → सदस्यता रद्द करें।</li>
+          <li><strong>iPhone:</strong> सेटिंग्स खोलें → अपने नाम पर टैप करें → सदस्यताएँ → BarberNote → सदस्यता रद्द करें।</li>
+        </ul>
+        <p>ऐप अनइंस्टॉल करने या अपना बुकिंग लिंक हटाने से आपकी सदस्यता रद्द नहीं होती।</p>
+      </details>
+
+      <details>
+        <summary>अपने डेटा का बैकअप कैसे लें?</summary>
+        <p>सेटिंग्स → बैकअप → बैकअप बनाएँ पर जाएँ। आपकी दुकान का डेटा JSON फ़ाइल के रूप में सहेजा जाता है और आपके डिवाइस की शेयर शीट खुलती है, ताकि आप उसे WhatsApp पर खुद को भेज सकें, अपने क्लाउड ड्राइव में सहेज सकें या लोकल स्टोरेज में रख सकें। iPhone और Android पर चरण एक जैसे हैं। सेटिंग्स आपके आखिरी बैकअप की तारीख भी दिखाती है, और एक महीना बीतने पर एजेंडा आपको याद दिलाता है।</p>
+      </details>
+
+      <details>
+        <summary>बैकअप से अपना डेटा कैसे बहाल करें?</summary>
+        <p>सेटिंग्स → बैकअप → बैकअप से बहाल करें पर जाएँ, फिर अपने डिवाइस से बैकअप फ़ाइल चुनें। कुछ भी बदलने से पहले BarberNote आपको फ़ाइल की तारीख और उसमें कितने ग्राहक, अपॉइंटमेंट और खर्च के रिकॉर्ड हैं, यह दिखाता है। आपके मौजूदा रिकॉर्ड बैकअप से बदल दिए जाते हैं, इसलिए अगर आपको पक्का न हो तो पहले नया बैकअप बना लें। बहाल करने से आपकी Pro सदस्यता पर कोई असर नहीं पड़ता।</p>
+      </details>
+
+      <details>
+        <summary>क्या मैं हर 15 मिनट पर अपॉइंटमेंट दे सकता/सकती हूँ?</summary>
+        <p>हाँ। सेटिंग्स → अपॉइंटमेंट अंतराल पर जाएँ और 15 या 30 मिनट चुनें — जो आपकी दुकान के लिए ठीक हो। हर अपॉइंटमेंट की अवधि आपकी सेवाओं के अनुसार तय होती है, इसलिए लंबे काम एजेंडा में उतनी ही जगह घेरते हैं।</p>
+      </details>
+
+      <details>
+        <summary>ऐप गलत भाषा में है। इसे कैसे बदलें?</summary>
+        <p>सेटिंग्स → भाषा पर जाएँ और अपनी पसंदीदा भाषा चुनें। BarberNote 20 भाषाओं का समर्थन करता है: Türkçe, English, Español, Français, Português, Italiano, Polski, Bahasa Indonesia, العربية, Tiếng Việt, ไทย, हिन्दी, Русский, Български, Magyar, Deutsch, Nederlands, Svenska, Ελληνικά और Română। आपका ऑनलाइन बुकिंग पेज भी इन्हीं 20 भाषाओं में उपलब्ध है।</p>
+      </details>
+
+      <details>
+        <summary>साप्ताहिक और मासिक सूचनाएँ क्या हैं?</summary>
+        <p>अगर आप सूचनाओं की अनुमति देते हैं, तो BarberNote हर सोमवार और हर महीने के पहले दिन आपको एक छोटा सारांश भेजता है — जिसमें उस अवधि में पूरे किए गए अपॉइंटमेंट, आपकी आय, टिप, खर्च और शुद्ध लाभ दिखता है।</p>
+      </details>
+
+      <div class="faq-title sub-title">ऑनलाइन बुकिंग</div>
+
+      <details>
+        <summary>ऑनलाइन बुकिंग क्या है?</summary>
+        <p>Pro + Online सदस्यता के साथ आपको अपना बुकिंग लिंक मिलता है (उदाहरण के लिए book.elolabs.app/b/your-shop)। इसे Instagram, WhatsApp या QR कोड के रूप में साझा करें। ग्राहक इसे अपने ब्राउज़र में खोलते हैं, आपके कार्य समय के भीतर दिन-दर-दिन आपके खाली समय देखते हैं और बुक करते हैं — न कोई ऐप इंस्टॉल करना, न खाता बनाना। बुकिंग आपके एजेंडा में आ जाती है और आपको सूचना मिलती है। प्रति बुकिंग कोई कमीशन या शुल्क नहीं है।</p>
+        <p>ऑनलाइन बुकिंग iPhone और Android दोनों पर काम करती है। इसे सेट करने के लिए सेटिंग्स → ऑनलाइन बुकिंग पर जाएँ।</p>
+      </details>
+
+      <details>
+        <summary>क्या मैं कुछ ग्राहकों की बुकिंग पक्की होने से पहले मंज़ूर कर सकता/सकती हूँ?</summary>
+        <p>हाँ। डिफ़ॉल्ट रूप से हर ग्राहक तुरंत बुक कर सकता है। किसी ग्राहक का कार्ड खोलें और “तुरंत बुक कर सकते हैं” बंद करें: तब उस ग्राहक की ऑनलाइन बुकिंग एजेंडा में आपकी मंज़ूरी का इंतज़ार करती हैं। अगर आप जवाब नहीं देते, तो अनुरोध अपॉइंटमेंट से 30 मिनट पहले (या 24 घंटे बाद, जो भी पहले हो) समाप्त हो जाता है।</p>
+      </details>
+
+      <details>
+        <summary>अगर मेरी सदस्यता खत्म हो जाए तो मेरे लिंक का क्या होगा?</summary>
+        <p>आपका पेज चालू रहता है लेकिन नई बुकिंग लेना बंद कर देता है: ग्राहकों को आपके कॉल और WhatsApp बटन के साथ “ऑनलाइन बुकिंग अभी उपलब्ध नहीं है” दिखता है। मौजूदा बुकिंग रद्द नहीं होतीं। आपका लिंक आपके लिए सुरक्षित रहता है और दोबारा सदस्यता लेते ही फिर काम करने लगता है। BarberNote का बाकी हिस्सा पहले की तरह चलता रहता है।</p>
+      </details>
+
+      <details>
+        <summary>मैंने फ़ोन बदला या ऐप दोबारा इंस्टॉल किया। अपना लिंक वापस कैसे पाऊँ?</summary>
+        <p>BarberNote इंस्टॉल करें और पक्का करें कि आपके फ़ोन का स्टोर खाता वही है जिससे आपने सदस्यता ली थी।</p>
+        <ul>
+          <li><strong>अपने आप:</strong> जब तक आपकी Pro + Online सदस्यता चालू है, BarberNote आपकी सदस्यता के ज़रिए आपका लिंक ढूँढकर नए फ़ोन पर ले आता है — आमतौर पर आपको कुछ करने की ज़रूरत नहीं होती। ऑनलाइन बुकिंग स्क्रीन पर आपको “आपका लिंक इस फ़ोन पर आ गया है।” दिखेगा।</li>
+          <li><strong>अपने Google खाते से:</strong> अगर लिंक अपने आप वापस नहीं आता, तो सेटिंग्स → ऑनलाइन बुकिंग पर जाएँ और “Google के साथ जारी रखें” पर टैप करें। वही Google खाता चुनें जो आपने लिंक बनाते समय इस्तेमाल किया था। अगर “इस खाते से कोई लिंक नहीं जुड़ा है” दिखे, तो अपने फ़ोन का कोई दूसरा Google खाता चुनें।</li>
+          <li><strong>iPhone पर</strong> इसके बजाय Apple के साथ जारी रखें, उसी Apple खाते से जिससे आपने लिंक बनाया था।</li>
+          <li><strong>अगर आपकी सदस्यता नहीं मिलती,</strong> ऑनलाइन बुकिंग स्क्रीन पर “मेरा लिंक रीस्टोर करें” (या सदस्यता स्क्रीन पर “खरीदारी पुनर्स्थापित करें”) पर टैप करें।</li>
+        </ul>
+        <p>आपका लिंक नए फ़ोन पर आ जाता है; पुराना फ़ोन अब उसे संभाल नहीं सकता। iPhone और Android के बीच लिंक ले जाना अपने आप समर्थित नहीं है — <a href="#support-form">हमसे संपर्क करें</a>, हम मदद करेंगे।</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">Team</div>
+      <p class="faq-intro">Team उन दुकानों के लिए है जिनमें एक से ज़्यादा नाई हैं: साझा एजेंडा, एक ऑनलाइन बुकिंग लिंक और हर नाई के लिए अलग कैलेंडर। Team के लिए इंटरनेट कनेक्शन चाहिए।</p>
+
+      <details>
+        <summary>1. प्लान चुनें और खरीदें</summary>
+        <ol>
+          <li>निचली पट्टी में <strong>सेटिंग्स</strong> पर टैप करें, फिर <strong>Team</strong> वाली पंक्ति पर।</li>
+          <li>ऊपर <strong>Team</strong> टैब चुनें।</li>
+          <li><strong>मासिक</strong> या <strong>वार्षिक</strong> चुनें।</li>
+          <li>एक प्लान चुनें: <strong>Team 5 + Online</strong> (मैनेजर सहित 5 नाई तक) या <strong>Team 10 + Online</strong> (10 नाई तक)।</li>
+          <li><strong>जारी रखें</strong> पर टैप करें और स्टोर की भुगतान स्क्रीन पर पुष्टि करें।</li>
+        </ol>
+        <p><strong>ध्यान दें:</strong> भुगतान आपके फ़ोन पर चुने गए स्टोर खाते (Google Play या App Store) से लिया जाता है। सदस्यता अपने आप नवीनीकृत होती है; आप इसे स्टोर की सदस्यता स्क्रीन पर रद्द करते हैं।</p>
+      </details>
+
+      <details>
+        <summary>2. अपना ऑनलाइन बुकिंग लिंक सेट करें</summary>
+        <ol>
+          <li>खरीदारी पूरी होने पर ऐप खुद ऑनलाइन बुकिंग स्क्रीन खोल देता है।</li>
+          <li><strong>Google के साथ जारी रखें</strong> (iPhone पर <strong>Apple के साथ जारी रखें</strong>) पर टैप करें और अपना खाता चुनें। लिंक इसी खाते से जुड़ा रहता है, इसलिए फ़ोन बदलने पर भी आपका ही रहता है।</li>
+          <li>एक लिंक नाम लिखें (उदाहरण के लिए <em>classic-cuts</em>) और सहेजें। आपका पता कुछ ऐसा दिखेगा: <em>book.elolabs.app/b/classic-cuts</em>।</li>
+        </ol>
+        <p>अगर आपके पास पहले से लिंक है, तो यह चरण छोड़ दिया जाता है और आपका लिंक वही रहता है।</p>
+      </details>
+
+      <details>
+        <summary>3. अपनी दुकान को Team पर ले जाएँ</summary>
+        <ol>
+          <li>लिंक सेट होने के बाद <strong>“आपकी दुकान Team पर जा रही है”</strong> स्क्रीन अपने आप खुलती है। आपके ग्राहक, अपॉइंटमेंट और खर्च साझा एजेंडा में चले जाते हैं; आपके फ़ोन के रिकॉर्ड हटाए नहीं जाते।</li>
+          <li><strong>स्थानांतरण शुरू करें</strong> पर टैप करें।</li>
+          <li>पहले एक बैकअप फ़ाइल बनती है: शेयर शीट में Drive (या Gmail) चुनें और उसे अपने लिए सहेज लें।</li>
+          <li><strong>“आपका डेटा टीम में ले जाया जा रहा है”</strong> स्क्रीन पूरी होने तक इंतज़ार करें। ऐप बंद न करें।</li>
+        </ol>
+        <p>अगर स्क्रीन नहीं खुलती, या स्थानांतरण बीच में रुक जाता है, तो कोई बात नहीं: आप सेटिंग्स के ऊपर नारंगी <strong>Team 5 + Online · स्थानांतरण पूरा करें</strong> बॉक्स से, या एजेंडा में <strong>“Team पर स्थानांतरण रुका है · जारी रखें”</strong> पट्टी से वहीं से आगे बढ़ सकते हैं जहाँ रुके थे।</p>
+      </details>
+
+      <details>
+        <summary>4. टीम स्क्रीन और शुरुआत सूची</summary>
+        <ol>
+          <li>निचली पट्टी अब <strong>एजेंडा · ग्राहक · टीम · रिपोर्ट · सेटिंग्स</strong> है। <strong>टीम</strong> टैब खोलें।</li>
+          <li>ऊपर <strong>“1 / 5 नाई”</strong> जैसा काउंटर दिखता है (जोड़े गए नाई / प्लान की सीमा)।</li>
+          <li><strong>शुरुआत करें</strong> बॉक्स में चार चीज़ें हैं: <strong>अपना ऑनलाइन लिंक जांचें</strong> · <strong>अपने नाई जोड़ें</strong> · <strong>घंटे जांचें</strong> · <strong>सेवाएं जांचें</strong>।</li>
+          <li>किसी चीज़ पर टैप करने से संबंधित स्क्रीन खुलती है। काम पूरा होने पर उस पर हरा निशान लग जाता है; चारों पूरे होने पर सूची गायब हो जाती है।</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. नाई जोड़ें और आमंत्रित करें</summary>
+        <p>किसी नाई को ऐप के बिना भी जोड़ा जा सकता है: पहले उसका नाम दर्ज करें और आमंत्रण बाद में भेजें।</p>
+        <ol>
+          <li><strong>टीम</strong> टैब खोलें और <strong>नाई जोड़ें</strong> पर टैप करें।</li>
+          <li><strong>नाई का नाम</strong> लिखें और <strong>जोड़ें</strong> पर टैप करें। नाई सूची में दिखता है और काउंटर बढ़ जाता है (उदाहरण के लिए 2 / 5)।</li>
+          <li><strong>नाई</strong> सूची में नाई की पंक्ति पर टैप करें। उसके पेज पर आपको मिलेगा: <strong>नाम</strong> और <strong>फ़ोटो</strong> (ग्राहक जब नाई चुनते हैं तब फ़ोटो दिखती है) · <strong>आमंत्रण भेजें</strong> · <strong>ऑनलाइन बुकिंग लेता/लेती है</strong> (बंद होने पर नाई ग्राहक पेज पर नहीं दिखता) · <strong>दुकान का समय इस्तेमाल करें</strong> (नाई को अलग दिन और समय देने के लिए इसे बंद करें; वह दुकान के समय से बाहर नहीं जा सकता) · <strong>नियमित ब्रेक</strong> · <strong>उनका फ़ोन अलग करें</strong> और <strong>निष्क्रिय करें</strong> (लाल)।</li>
+          <li><strong>आमंत्रण भेजें</strong> पर टैप करें। एक तैयार संदेश खुलता है, जिसमें iPhone और Android स्टोर के लिंक हैं और इंस्टॉल करने के बाद आमंत्रण लिंक पर टैप करने का निर्देश है। इसे WhatsApp या किसी और ऐप से भेजें।</li>
+        </ol>
+        <ul>
+          <li>आमंत्रण लिंक 7 दिन तक मान्य रहता है, एक बार ही चलता है और पासवर्ड नहीं माँगता।</li>
+          <li><strong>ध्यान दें:</strong> अगर आप इसे ईमेल से भेजते हैं, तो जाँच लें कि संदेश सचमुच आपके आउटबॉक्स से निकल गया है। WhatsApp ज़्यादा सुरक्षित है।</li>
+          <li>सूची हर नाई की स्थिति दिखाती है: <strong>आमंत्रण भेजा गया</strong>, <strong>शामिल हो गए</strong> या <strong>ऐप के बिना</strong>। अगर आमंत्रण की अवधि खत्म हो गई है, तो उसी जगह से दोबारा भेजें।</li>
+          <li><strong>मैं भी नाई का काम करता/करती हूं:</strong> अगर आप, मैनेजर, भी अपॉइंटमेंट लेते हैं, तो आप एक नाई की जगह इस्तेमाल करते हैं। अगर आप सिर्फ़ दुकान के मालिक या प्रबंधक हैं, तो Team सेटिंग्स में <strong>“मैं भी नाई का काम करता/करती हूं”</strong> बंद करें; तब आप 5 नाई वाले प्लान में 5 नाई जोड़ सकते हैं। (अगर आपके आने वाले अपॉइंटमेंट हैं, तो पहले उन्हें स्थानांतरित करने को कहा जाता है।)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. नाई क्या करता है (अपने फ़ोन पर)</summary>
+        <ol>
+          <li>नाई अपने फ़ोन पर BarberNote इंस्टॉल करता है और संदेश में दिए लिंक पर टैप करता है।</li>
+          <li>शामिल होने की स्क्रीन खुलती है: अगर नाम सही है, तो वह <strong>शामिल हों</strong> पर टैप करता है; अगर आमंत्रण गलत व्यक्ति को पहुँचा है, तो <strong>“मैं … नहीं हूँ”</strong> पर।</li>
+          <li>वह सूचनाओं की अनुमति देता है, ताकि नए अपॉइंटमेंट की खबर मिले।</li>
+          <li>उसकी निचली पट्टी <strong>एजेंडा · ग्राहक · मेरी रिपोर्ट · सेटिंग्स</strong> है। एजेंडा में <strong>मैं | टीम</strong> स्विच सिर्फ़ उसके अपने अपॉइंटमेंट या सबके अपॉइंटमेंट दिखाता है।</li>
+          <li>छोड़ने के लिए वह <strong>सेटिंग्स → टीम छोड़ें</strong> पर जाता है।</li>
+        </ol>
+        <ul>
+          <li>हर नाई सिर्फ़ एक फ़ोन पर साइन इन रहता है।</li>
+          <li>नाइयों को ऐप इस्तेमाल करना ज़रूरी नहीं है। आप रिसेप्शन पर साझा डिवाइस पर उनके अपॉइंटमेंट देख सकते हैं, और ग्राहक आने पर उसे उस नाई के पास भेज सकते हैं जो ऐप इस्तेमाल नहीं करता।</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. कंप्यूटर या टैबलेट से साइन इन करें</summary>
+        <p>रिसेप्शन के टैबलेट या दुकान के कंप्यूटर को ऐप की ज़रूरत नहीं: आप ब्राउज़र से साइन इन करते हैं।</p>
+        <ol>
+          <li>मैनेजर के फ़ोन पर <strong>टीम</strong> टैब खोलें, फिर <strong>वेब साइन-इन</strong> → <strong>कंप्यूटर और टैबलेट</strong>।</li>
+          <li>प्रकार चुनें: <strong>साझा डिवाइस (रिसेप्शन)</strong> या <strong>मैनेजर लॉगिन</strong>। डिवाइस को एक नाम दें (उदाहरण के लिए “रिसेप्शन टैबलेट”) और सत्र की अवधि चुनें (3 से 12 महीने)।</li>
+          <li><strong>कोड लें</strong> पर टैप करें। कोड 10 मिनट के लिए मान्य है और एक बार ही चलता है।</li>
+          <li>कंप्यूटर या टैबलेट पर ब्राउज़र में <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> खोलें और कोड दर्ज करें।</li>
+        </ol>
+        <ul>
+          <li><strong>साझा डिवाइस</strong> (अधिकतम 2): पूरी टीम का एजेंडा देखता है, अपॉइंटमेंट जोड़ता है, ऑनलाइन अपॉइंटमेंट का समय बदलता है, अपॉइंटमेंट दूसरे नाई को देता है, भुगतान लेता है और खर्च दर्ज करता है। रिपोर्ट और मैनेजर की सेटिंग्स बंद रहती हैं।</li>
+          <li><strong>मैनेजर लॉगिन</strong> (अधिकतम 3): आपका अपना कंप्यूटर या टैबलेट, रिपोर्ट और सेटिंग्स के साथ।</li>
+          <li>सत्र नाम के अनुसार सूचीबद्ध होते हैं। मैनेजर के रूप में आप किसी भी समय <strong>टीम → वेब साइन-इन</strong> से किसी सत्र को दूर से बंद कर सकते हैं (भूले हुए डिवाइस के लिए उपयोगी)।</li>
+          <li>कंप्यूटर को पुश सूचनाएँ नहीं मिलतीं; उनके लिए ऐप इस्तेमाल करें।</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. खर्च दर्ज करें</summary>
+        <p>सिर्फ़ मैनेजर और साझा डिवाइस खर्च दर्ज कर सकते हैं; नाई नहीं कर सकते।</p>
+        <ul>
+          <li><strong>साझा डिवाइस पर</strong>: निचली पट्टी में <strong>मेन्यू → व्यय → + व्यय जोड़ें</strong> खोलें। <strong>तारीख</strong>, <strong>श्रेणी</strong> (सामान / तय खर्च / उपकरण / अन्य), <strong>व्यय का नाम</strong> और <strong>राशि</strong> भरें, फिर <strong>सहेजें</strong> पर टैप करें। तारीख और राशि ज़रूरी हैं। यही विंडो पिछले 3 महीने सूचीबद्ध करती है; साझा डिवाइस सिर्फ़ साझा डिवाइसों पर दर्ज किए गए खर्च देखता है।</li>
+          <li><strong>मैनेजर</strong>: <strong>रिपोर्ट</strong> टैब में खर्च की सूची खोलने के लिए <strong>व्यय</strong> बॉक्स पर टैप करें। बॉक्स पर <strong>+ खर्च जोड़ें</strong> सीधे नए खर्च पर ले जाता है।</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. सेटिंग्स: क्या कहाँ है?</summary>
+        <ul>
+          <li><strong>Team सेटिंग्स</strong> (टीम टैब में): नाई एक-दूसरे का एजेंडा देख सकते हैं · नाई ग्राहकों के फ़ोन देख सकते हैं (डिफ़ॉल्ट रूप से बंद) · नाई अपनी आय देख सकते हैं · मैं भी नाई का काम करता/करती हूं · दूसरे नाइयों की ऑनलाइन बुकिंग की सूचना दें (डिफ़ॉल्ट रूप से बंद)।</li>
+          <li><strong>कार्य समय</strong> (सेटिंग्स में): हर दिन के घंटे, और छुट्टियों व खास दिनों के लिए <strong>अस्थायी रूप से बंद करें</strong>। उन दिनों ऑनलाइन बुकिंग बंद रहती है; मौजूदा अपॉइंटमेंट रद्द नहीं होते।</li>
+          <li><strong>सेवाएं और कीमतें</strong> (सेटिंग्स में): सेवा का नाम, कीमत और अवधि।</li>
+          <li><strong>ऑनलाइन बुकिंग</strong> (सेटिंग्स में): नाई ग्राहक चुनता है या दुकान तय करती है, कितना पहले बताना ज़रूरी है, और बुकिंग के समय।</li>
+          <li><strong>रिपोर्ट</strong>: हर नाई के लिए, ऑक्यूपेंसी, काम के दिन और घंटे, ऑनलाइन हिस्सा और न आने वाले ग्राहक।</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. किसी नाई को हटाएँ</summary>
+        <ol>
+          <li>मैनेजर के फ़ोन पर <strong>टीम</strong> टैब खोलें।</li>
+          <li><strong>नाई</strong> सूची में नाई की पंक्ति पर टैप करें।</li>
+          <li>उसके पेज पर लाल <strong>निष्क्रिय करें</strong> बटन पर टैप करें। उसके आने वाले अपॉइंटमेंट दूसरे नाई को दे दिए जाते हैं; पुराने अपॉइंटमेंट उसी के पास रहते हैं।</li>
+          <li>निष्क्रिय नाई एजेंडा और ग्राहक पेज से छिप जाता है। उसे हमेशा के लिए हटाने के लिए टीम टैब में <strong>निष्क्रिय नाई</strong> खोलें, नाई चुनें और <strong>हटाएं</strong> पर टैप करें।</li>
+        </ol>
+        <p>अगर कोई नाई अपने फ़ोन से टीम छोड़ देता है, तो वह सूची में <strong>ऐप के बिना</strong> दिखता है और आपके हटाने तक आपके प्लान में अपनी जगह बनाए रखता है।</p>
+      </details>
+
+      <details>
+        <summary>11. प्लान बदलना और सदस्यता खत्म होना</summary>
+        <ul>
+          <li>5 से 10 पर अपग्रेड तुरंत लागू होता है। 10 से 5 पर आने पर बदलाव मौजूदा अवधि के अंत में शुरू होता है, और 5 की सीमा से ऊपर के नाई (मैनेजर कभी नहीं) अपने आप निष्क्रिय कर दिए जाते हैं।</li>
+          <li>अगर सदस्यता खत्म हो जाती है, तो एजेंडा केवल-पढ़ने योग्य हो जाता है और ऑनलाइन लिंक नई बुकिंग लेना बंद कर देता है। हर टैब पर एक लाल बॉक्स दिखता है: <strong>सदस्यता नवीनीकृत करें</strong> · <strong>अकेले नाई के रूप में जारी रखें</strong> · <strong>Team का रिकॉर्ड फ़ाइल के रूप में डाउनलोड करें</strong>। नाई अपने अपॉइंटमेंट देख सकते हैं लेकिन कुछ बदल नहीं सकते।</li>
+          <li><strong>अकेले नाई के रूप में जारी रखें</strong>: आपके अपने अपॉइंटमेंट, सभी ग्राहक और खर्च आपके फ़ोन पर आ जाते हैं। दूसरे नाइयों के अपॉइंटमेंट सिर्फ़ डाउनलोड की गई Excel फ़ाइल में रहते हैं।</li>
+          <li>अगर आप नवीनीकरण करते हैं, तो वहीं से आगे बढ़ते हैं जहाँ रुके थे। अगर नहीं करते, तो Team का रिकॉर्ड 180 दिन बाद हटा दिया जाता है।</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">Team के अक्सर पूछे जाने वाले प्रश्न</div>
+
+      <details>
+        <summary>Team और Pro + Online में क्या अंतर है?</summary>
+        <p>Team एक से ज़्यादा नाई के लिए है: साझा एजेंडा और एक बुकिंग लिंक, जिसमें ग्राहक नाई चुन सकते हैं।</p>
+      </details>
+
+      <details>
+        <summary>क्या नाइयों को भुगतान करना पड़ता है?</summary>
+        <p>नहीं। सदस्यता सिर्फ़ मैनेजर खरीदता है।</p>
+      </details>
+
+      <details>
+        <summary>अगर किसी नाई के पास ऐप नहीं है तो?</summary>
+        <p>उसे नाम से जोड़ें। उसके अपॉइंटमेंट आप या साझा डिवाइस दर्ज करते हैं, और आमंत्रण आप बाद में भेज सकते हैं।</p>
+      </details>
+
+      <details>
+        <summary>आमंत्रण लिंक काम नहीं करता या उसकी अवधि खत्म हो गई है।</summary>
+        <p>इसे नाई की पंक्ति से दोबारा भेजें। यह 7 दिन तक मान्य रहता है और एक बार ही चलता है।</p>
+      </details>
+
+      <details>
+        <summary>ग्राहक को कौन-सा नाई मिलता है?</summary>
+        <p>यह आपकी ऑनलाइन बुकिंग सेटिंग पर निर्भर करता है: या तो ग्राहक चुनता है या दुकान तय करती है।</p>
+      </details>
+
+      <details>
+        <summary>मैं किसी नाई को तुरंत क्यों नहीं हटा सकता/सकती?</summary>
+        <p>पहले <strong>निष्क्रिय करें</strong> पर टैप करें, फिर निष्क्रिय नाइयों की सूची से उसे <strong>हटाएं</strong>।</p>
+      </details>
+
+      <details>
+        <summary>मेरा प्लान भर गया है।</summary>
+        <p>अपना प्लान अपग्रेड करें या ऐसे नाई को हटाएँ जिसकी अब ज़रूरत नहीं। अगर आप मैनेजर हैं और बाल नहीं काटते, तो <strong>“मैं भी नाई का काम करता/करती हूं”</strong> बंद करें।</p>
+      </details>
+
+      <details>
+        <summary>मैंने फ़ोन बदल लिया है।</summary>
+        <p><strong>मैनेजर:</strong> नए फ़ोन पर ऐप इंस्टॉल करें, स्वागत के चरण पूरे करें और वही स्टोर खाता इस्तेमाल करें (आपकी सदस्यता चालू होनी चाहिए)। आपका लिंक और Team आमतौर पर अपने आप वापस आ जाते हैं; अगर नहीं, तो <strong>सेटिंग्स → ऑनलाइन बुकिंग</strong> पर जाएँ और <strong>मेरा लिंक रीस्टोर करें</strong> पर टैप करें, या Google अथवा Apple के साथ जारी रखें। पुराना फ़ोन पहुँच खो देता है।</p>
+        <p>अगर आप Android से iPhone पर (या उलटा) जा रहे हैं, तो सदस्यता प्लेटफ़ॉर्म के बीच स्थानांतरित नहीं हो सकती। <a href="#support-form">हमसे संपर्क करें</a> और हम आपका लिंक ले जाएँगे; नया लिंक न बनाएँ।</p>
+        <p><strong>नाई:</strong> मैनेजर नाई के पेज पर <strong>उनका फ़ोन अलग करें</strong> पर टैप करता है और नया आमंत्रण भेजता है (7 दिन मान्य, एक बार चलता है)। नाई नए फ़ोन पर ऐप इंस्टॉल करता है और लिंक पर टैप करता है।</p>
+      </details>
+
+      <details>
+        <summary>अगर इंटरनेट न हो तो?</summary>
+        <p>एजेंडा अपनी आखिरी ज्ञात स्थिति दिखाता है, और अपॉइंटमेंट जोड़े नहीं जा सकते।</p>
+      </details>
+
+      <details>
+        <summary>मेरा डेटा कितने समय तक रखा जाता है?</summary>
+        <p>अपॉइंटमेंट और खर्च 24 महीने तक; ग्राहक रिकॉर्ड जब तक आपकी सदस्यता है। अगर सदस्यता खत्म हो जाती है, तो डेटा 180 दिन बाद हटा दिया जाता है। हमारी <a href="/barbernote/privacy#team">गोपनीयता नीति</a> देखें।</p>
+      </details>
+
+      <details>
+        <summary>मैं अपना Team डेटा कैसे हटाऊँ?</summary>
+        <p>सिर्फ़ मैनेजर ऐसा कर सकता है: <strong>सेटिंग्स → खाता और डेटा → “मेरा लिंक, Google कनेक्शन और Team डेटा हटाएँ” (iPhone पर: “Apple कनेक्शन”)</strong>। कुछ भी हटाने से पहले आपके रिकॉर्ड फ़ाइल के रूप में डाउनलोड किए जाते हैं। अपॉइंटमेंट, ग्राहक, खर्च और नाइयों के नाम व फ़ोटो हटा दिए जाते हैं, और नाइयों के साइन-इन व वेब सत्र खत्म हो जाते हैं। अपनी सदस्यता स्टोर में अलग से रद्द करें।</p>
+        <p>अगर अब आपके पास ऐप नहीं है, तो हमसे ईमेल या फ़ॉर्म से कहें (देखें <a href="#delete-account">अपना लिंक और खाता हटाएँ</a>)। इस तरीके से कोई बैकअप फ़ाइल नहीं बनती। जिस नाई को अपने डेटा के बारे में सवाल हो, वह दुकान या हमसे पूछ सकता है।</p>
+      </details>
+
+      <details>
+        <summary>क्या दुकान Android और iPhone दोनों मिलाकर इस्तेमाल कर सकती है?</summary>
+        <p>हाँ। अगर मैनेजर प्लेटफ़ॉर्म बदलता है, तो हमसे संपर्क करें और हम आपका लिंक ले जाएँगे।</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>अपना BarberNote लिंक और खाता हटाएँ</h2>
+      <p>अकेले नाई के लिए BarberNote में एजेंडा के लिए कोई खाता नहीं होता: आपके अपॉइंटमेंट, ग्राहक और कैश रिकॉर्ड सिर्फ़ आपके फ़ोन पर रहते हैं (Team प्लान के लिए नीचे <a href="#delete-team">Team</a> देखें)। अगर आप ऑनलाइन बुकिंग इस्तेमाल करते हैं, तो आपका बुकिंग लिंक और उसका आपके Google खाते (Android पर) या Apple खाते (iPhone पर) से जुड़ाव हमारे सर्वर पर रखा जाता है। आप इन्हें कभी भी हटा सकते हैं — ऐप में, या हमसे कहकर।</p>
+
+      <h3>ऐप में हटाएँ</h3>
+      <ol>
+        <li>BarberNote खोलें और <span class="ui">सेटिंग्स → ऑनलाइन बुकिंग</span> पर जाएँ।</li>
+        <li>सबसे नीचे स्क्रॉल करें और <span class="ui">“मेरा लिंक और Google जुड़ाव हटाएँ”</span> पर टैप करें (iPhone पर: <span class="ui">“मेरा लिंक और Apple जुड़ाव हटाएँ”</span>)।</li>
+        <li><span class="ui">हटाएं</span> से पुष्टि करें। आपको “आपका लिंक हटा दिया गया है।” दिखेगा।</li>
+      </ol>
+
+      <h3>ऐप के बिना हटाएँ</h3>
+      <p>अगर अब आपके पास ऐप नहीं है, तो हमें अनुरोध भेजें:</p>
+      <ul>
+        <li><a href="#support-form" data-topic="delete">नीचे दिया फ़ॉर्म</a> इस्तेमाल करें और विषय <span class="ui">“मेरा लिंक / खाता हटाएँ”</span> चुनें, या</li>
+        <li><a class="support-email" href="#">support@elolabs.app</a> पर ईमेल करें।</li>
+      </ul>
+      <p>कृपया अपने लिंक का नाम शामिल करें (उदाहरण के लिए <em>book.elolabs.app/b/your-shop</em>)। यह पक्का करने के लिए कि अनुरोध लिंक के मालिक से आया है, हम आपके बुकिंग पेज पर दिखे दुकान के फ़ोन नंबर पर WhatsApp संदेश भेजेंगे और आपसे पुष्टि करने को कहेंगे। आपकी पुष्टि के 7 दिनों के भीतर हम आपका लिंक हटा देते हैं।</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">हटाने का अनुरोध करें →</a>
+
+      <h3>क्या हटाया जाता है</h3>
+      <ul>
+        <li>आपका बुकिंग लिंक और उस पर सब कुछ: दुकान का नाम, फ़ोन, पता, कार्य समय, सेवाएँ और कीमतें।</li>
+        <li>आपके Google या Apple खाते का जुड़ाव।</li>
+        <li>आपका ऑनलाइन बुकिंग डेटा: व्यस्त समय, ग्राहक मंज़ूरी की सेटिंग्स, सूचना टोकन और सदस्यता पहचानकर्ता।</li>
+        <li>आपके ग्राहकों की ऑनलाइन बुकिंग, उनके नाम और फ़ोन नंबर सहित। ग्राहक अब आपका लिंक या अपनी ऑनलाइन बुकिंग नहीं खोल सकते।</li>
+      </ul>
+
+      <h3>क्या रखा जाता है</h3>
+      <ul>
+        <li><strong>आपके लिंक का नाम</strong> (और पहले के लिंक नाम) एक लॉक की गई सूची में रखा जाता है, बिना किसी व्यक्तिगत डेटा के, ताकि कोई और आपका लिंक न ले सके और आपके ग्राहक न पा सके। इसे दोबारा इस्तेमाल नहीं किया जा सकता — आप भी नहीं कर सकते।</li>
+        <li><strong>आपका एजेंडा</strong> (Team प्लान के बिना अकेले नाई) — अपॉइंटमेंट, ग्राहक, नोट्स, कैश — कभी हमारे सर्वर तक नहीं पहुँचता, इसलिए हमारे पास नहीं है। यह आपके फ़ोन पर तब तक रहता है जब तक आप उसे वहाँ से हटा नहीं देते (सेटिंग्स → “सभी डेटा रीसेट करें”) या ऐप अनइंस्टॉल नहीं कर देते।</li>
+      </ul>
+
+      <h3 id="delete-team">Team</h3>
+      <ul>
+        <li><strong>ऐप में (मैनेजर):</strong> <span class="ui">सेटिंग्स → खाता और डेटा → “मेरा लिंक, Google कनेक्शन और Team डेटा हटाएँ”</span> पर जाएँ (iPhone पर: <span class="ui">“…Apple कनेक्शन…”</span>)। आपके रिकॉर्ड पहले फ़ाइल के रूप में डाउनलोड होते हैं, फिर हटाए जाते हैं।</li>
+        <li><strong>क्या हटाया जाता है:</strong> अपॉइंटमेंट, ग्राहक, खर्च, और नाइयों के नाम व फ़ोटो। नाइयों के साइन-इन और वेब सत्र खत्म हो जाते हैं। लिंक नाम एक लॉक की गई सूची में रहता है और दोबारा इस्तेमाल नहीं हो सकता।</li>
+        <li><strong>ऐप के बिना:</strong> ऊपर का फ़ॉर्म या ईमेल Team के लिए भी काम करता है। हम दुकान के फ़ोन नंबर पर WhatsApp संदेश से स्वामित्व की पुष्टि करते हैं और आपकी पुष्टि के 7 दिनों के भीतर हटा देते हैं। इस तरीके से कोई बैकअप फ़ाइल नहीं बनती।</li>
+        <li><strong>सदस्यता:</strong> इसे स्टोर में अलग से रद्द करें। हटाने से यह रद्द नहीं होती।</li>
+        <li><strong>कौन अनुरोध कर सकता है:</strong> सिर्फ़ मैनेजर हटाने का अनुरोध कर सकता है। नाई अपने डेटा के बारे में दुकान या हमसे संपर्क कर सकता है।</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>आपकी सदस्यता जारी रहती है।</strong> अपना लिंक हटाने से आपकी सदस्यता रद्द नहीं होती। भुगतान रोकने के लिए इसे Google Play या App Store में रद्द करें (ऊपर “अपनी सदस्यता कैसे रद्द करें?” देखें)।</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">हमें संदेश भेजें</div>
+      <p class="form-sub">ऊपर अपना उत्तर नहीं मिला? हम मदद के लिए यहाँ हैं।</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">आपका नाम</label>
+          <input type="text" id="name" name="name" placeholder="राहुल शर्मा" required />
+        </div>
+        <div class="field">
+          <label for="email">ईमेल पता</label>
+          <input type="email" id="email" name="email" placeholder="aap@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">विषय</label>
+          <select id="topic" name="topic">
+            <option value="bug">बग रिपोर्ट</option>
+            <option value="billing">बिलिंग / सदस्यता</option>
+            <option value="feature">सुविधा का अनुरोध</option>
+            <option value="delete">मेरा लिंक / खाता हटाएँ</option>
+            <option value="other">अन्य</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">संदेश</label>
+          <textarea id="message" name="message" placeholder="अपनी समस्या या प्रश्न बताएँ..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">संदेश भेजें →</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ संदेश भेज दिया गया! हम 1–2 कार्य दिवसों में आपको उत्तर देंगे।</div>
+
+      <p class="direct-email">या हमें सीधे ईमेल करें: <a id="support-email-link" href="#">support@elolabs.app</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">गोपनीयता नीति</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"भेजा जा रहा है...","send":"संदेश भेजें →","err":"कुछ गड़बड़ हो गई। कृपया हमें सीधे support@elolabs.app पर ईमेल करें।","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>

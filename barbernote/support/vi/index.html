@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hỗ trợ — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'vi', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">← BarberNote</a>
+    <span class="nav-brand">Hỗ trợ</span>
+    <details class="lang-switch"><summary aria-label="Ngôn ngữ"><span aria-hidden="true">🌐</span> <span lang="vi">Tiếng Việt</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi" aria-current="true">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">Trung tâm trợ giúp</div>
+    <h1>Chúng tôi có thể giúp gì cho bạn?</h1>
+    <p class="sub">Xem phần hỏi đáp bên dưới hoặc gửi tin nhắn cho chúng tôi. Chúng tôi thường phản hồi trong vòng 1–2 ngày làm việc.</p>
+
+    <div class="delete-notice">
+      <span>Bạn muốn xóa link đặt lịch trực tuyến và tài khoản của mình?</span>
+      <a href="#delete-account">Xóa link và tài khoản của bạn ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">Câu hỏi thường gặp</div>
+
+      <details>
+        <summary>BarberNote có thực sự miễn phí không?</summary>
+        <p>Có. Bạn có bản dùng thử miễn phí 150 lịch hẹn, đầy đủ quyền truy cập lịch hẹn, khách hàng, sổ quỹ và báo cáo — không giới hạn thời gian, không cần thẻ tín dụng. Khi dùng hết bản dùng thử, BarberNote Pro gỡ bỏ giới hạn lịch hẹn. Giao diện, ngôn ngữ và sao lưu vẫn miễn phí cho mọi người. Đặt lịch trực tuyến, tức link đặt lịch riêng của bạn, nằm trong gói đăng ký Pro + Online.</p>
+      </details>
+
+      <details>
+        <summary>Dữ liệu của tôi có riêng tư và an toàn không?</summary>
+        <p>Với một thợ làm một mình (không dùng gói Team), lịch hẹn của bạn — lịch hẹn, khách hàng, ghi chú và sổ quỹ — chỉ được lưu trên thiết bị của bạn. Chúng tôi không bao giờ nhận được và không chia sẻ với bất kỳ ai, và các tính năng này hoạt động ngoại tuyến. Gói Team lưu hồ sơ chung của tiệm trên máy chủ của chúng tôi.</p>
+        <p>Nếu bạn dùng đặt lịch trực tuyến, chỉ những gì link đặt lịch cần mới được lưu trên máy chủ của chúng tôi: thông tin và dịch vụ của tiệm, các khung giờ bận trong lịch hẹn của bạn (chỉ có giờ, không có tên) và các lịch khách đặt qua link của bạn. Xem <a href="/barbernote/privacy">Chính sách quyền riêng tư</a> của chúng tôi để biết chi tiết.</p>
+      </details>
+
+      <details>
+        <summary>Tôi có cần kết nối internet để dùng BarberNote không?</summary>
+        <p>Không cần cho phần lịch hẹn, nếu bạn làm một mình (gói Team cần kết nối). Lịch hẹn, khách hàng, sổ quỹ và báo cáo của bạn được lưu trên thiết bị và hoạt động ngoại tuyến.</p>
+        <p>Bạn cần kết nối internet để mua hoặc khôi phục gói đăng ký, và cho đặt lịch trực tuyến: link đặt lịch của bạn chạy trên máy chủ của chúng tôi, và ứng dụng cần kết nối để nhận lịch đặt trực tuyến mới và cập nhật các khung giờ trống của bạn. Nếu ứng dụng không kết nối được với máy chủ, lịch hẹn hiển thị “Mất kết nối: lịch đặt trực tuyến không được cập nhật”.</p>
+      </details>
+
+      <details>
+        <summary>Làm thế nào để khôi phục giao dịch mua?</summary>
+        <p>Nếu bạn đã cài lại ứng dụng hoặc đổi thiết bị, hãy mở màn hình gói đăng ký và nhấn “Khôi phục giao dịch mua”. Gói đăng ký được khôi phục qua cửa hàng bạn đã mua — Tài khoản Apple trên iPhone, hoặc tài khoản Google Play trên Android. Lưu ý rằng gói đăng ký mua trên nền tảng này không thể chuyển sang nền tảng kia. Nếu bạn dùng đặt lịch trực tuyến, xem mục “Tôi đổi điện thoại hoặc cài lại ứng dụng” bên dưới.</p>
+      </details>
+
+      <details>
+        <summary>Làm thế nào để hủy gói đăng ký?</summary>
+        <p>Các gói đăng ký (Pro, Pro + Online và Team) do cửa hàng nơi bạn mua quản lý. Bạn vẫn dùng được đến hết kỳ thanh toán.</p>
+        <ul>
+          <li><strong>Android:</strong> mở Google Play → nhấn vào ảnh hồ sơ của bạn → Thanh toán và gói đăng ký → Gói đăng ký → BarberNote → Hủy gói đăng ký.</li>
+          <li><strong>iPhone:</strong> mở Cài đặt → nhấn vào tên của bạn → Gói đăng ký → BarberNote → Hủy gói đăng ký.</li>
+        </ul>
+        <p>Gỡ cài đặt ứng dụng hoặc xóa link đặt lịch không hủy gói đăng ký của bạn.</p>
+      </details>
+
+      <details>
+        <summary>Làm thế nào để sao lưu dữ liệu?</summary>
+        <p>Vào Cài đặt → Sao lưu → Tạo bản sao lưu. Dữ liệu của tiệm được lưu thành tệp JSON và bảng chia sẻ của thiết bị mở ra, để bạn gửi cho chính mình qua WhatsApp, lưu vào kho đám mây hoặc giữ trong bộ nhớ máy. Các bước giống nhau trên iPhone và Android. Cài đặt cũng hiển thị ngày sao lưu gần nhất, và lịch hẹn sẽ nhắc bạn nếu đã quá một tháng.</p>
+      </details>
+
+      <details>
+        <summary>Làm thế nào để khôi phục dữ liệu từ bản sao lưu?</summary>
+        <p>Vào Cài đặt → Sao lưu → Khôi phục từ bản sao lưu, rồi chọn tệp sao lưu trên thiết bị. Trước khi có bất kỳ thay đổi nào, BarberNote cho bạn xem ngày của tệp và số khách hàng, lịch hẹn, khoản chi phí mà tệp chứa. Dữ liệu hiện tại của bạn sẽ được thay bằng bản sao lưu, vì vậy hãy tạo bản sao lưu mới trước nếu bạn chưa chắc. Gói Pro của bạn không bị ảnh hưởng khi khôi phục.</p>
+      </details>
+
+      <details>
+        <summary>Tôi có thể đặt lịch hẹn cách nhau 15 phút không?</summary>
+        <p>Có. Vào Cài đặt → Khoảng cách lịch hẹn và chọn 15 hoặc 30 phút — tùy cái nào hợp với tiệm của bạn. Thời lượng mỗi lịch hẹn theo các dịch vụ của bạn, nên việc dài hơn sẽ chiếm đúng khoảng trống trong lịch.</p>
+      </details>
+
+      <details>
+        <summary>Ứng dụng đang sai ngôn ngữ. Làm thế nào để đổi?</summary>
+        <p>Vào Cài đặt → Ngôn ngữ và chọn ngôn ngữ bạn muốn. BarberNote hỗ trợ 20 ngôn ngữ: Türkçe, English, Español, Français, Português, Italiano, Polski, Bahasa Indonesia, العربية, Tiếng Việt, ไทย, हिन्दी, Русский, Български, Magyar, Deutsch, Nederlands, Svenska, Ελληνικά và Română. Trang đặt lịch trực tuyến của bạn cũng có sẵn bằng 20 ngôn ngữ đó.</p>
+      </details>
+
+      <details>
+        <summary>Thông báo hằng tuần và hằng tháng là gì?</summary>
+        <p>Nếu bạn cho phép thông báo, BarberNote gửi cho bạn bản tóm tắt ngắn vào mỗi thứ Hai và ngày đầu tiên mỗi tháng — cho biết số lịch hẹn đã hoàn thành, thu nhập, tiền boa, chi phí và lợi nhuận ròng của kỳ đó.</p>
+      </details>
+
+      <div class="faq-title sub-title">Đặt lịch trực tuyến</div>
+
+      <details>
+        <summary>Đặt lịch trực tuyến là gì?</summary>
+        <p>Với gói đăng ký Pro + Online, bạn có link đặt lịch riêng (ví dụ book.elolabs.app/b/your-shop). Chia sẻ trên Instagram, WhatsApp hoặc dưới dạng mã QR. Khách mở link trong trình duyệt, xem các khung giờ trống của bạn theo từng ngày trong giờ làm việc, rồi đặt lịch — không cần cài ứng dụng, không cần tạo tài khoản. Lịch đặt rơi thẳng vào lịch hẹn của bạn và bạn nhận được thông báo. Không có hoa hồng hay phí cho mỗi lượt đặt.</p>
+        <p>Đặt lịch trực tuyến hoạt động trên cả iPhone và Android. Để thiết lập, vào Cài đặt → Đặt lịch trực tuyến.</p>
+      </details>
+
+      <details>
+        <summary>Tôi có thể duyệt lịch đặt của một số khách trước khi xác nhận không?</summary>
+        <p>Có. Mặc định mọi khách đều được đặt lịch ngay. Mở thẻ của khách và tắt “Được đặt lịch ngay”: lịch đặt trực tuyến của khách đó sẽ chờ bạn duyệt trong lịch hẹn. Nếu bạn không trả lời, yêu cầu hết hạn trước giờ hẹn 30 phút (hoặc sau 24 giờ, tùy mốc nào đến trước).</p>
+      </details>
+
+      <details>
+        <summary>Link của tôi sẽ ra sao nếu gói đăng ký hết hạn?</summary>
+        <p>Trang của bạn vẫn hoạt động nhưng ngừng nhận lịch đặt mới: khách thấy “Hiện chưa thể đặt lịch trực tuyến” cùng các nút Gọi và WhatsApp của bạn. Các lịch đặt hiện có không bị hủy. Link của bạn được giữ lại cho bạn và hoạt động trở lại ngay khi bạn đăng ký lại. Phần còn lại của BarberNote vẫn hoạt động như trước.</p>
+      </details>
+
+      <details>
+        <summary>Tôi đổi điện thoại hoặc cài lại ứng dụng. Làm thế nào để lấy lại link?</summary>
+        <p>Hãy cài BarberNote và đảm bảo tài khoản cửa hàng trên điện thoại là tài khoản bạn đã dùng để đăng ký.</p>
+        <ul>
+          <li><strong>Tự động:</strong> khi gói Pro + Online còn hiệu lực, BarberNote tìm link của bạn qua gói đăng ký và chuyển sang điện thoại mới — thường bạn không phải làm gì. Bạn sẽ thấy “Link của bạn đã được chuyển sang điện thoại này.” trên màn hình Đặt lịch trực tuyến.</li>
+          <li><strong>Bằng tài khoản Google:</strong> nếu link không tự quay lại, vào Cài đặt → Đặt lịch trực tuyến và nhấn “Tiếp tục với Google”. Chọn tài khoản Google bạn đã dùng khi tạo link. Nếu thấy “Không có link nào gắn với tài khoản này”, hãy chọn tài khoản Google khác trên điện thoại.</li>
+          <li><strong>Trên iPhone,</strong> hãy tiếp tục với Apple, dùng Tài khoản Apple bạn đã dùng để tạo link.</li>
+          <li><strong>Nếu không tìm thấy gói đăng ký,</strong> nhấn “Khôi phục link của tôi” trên màn hình Đặt lịch trực tuyến (hoặc “Khôi phục giao dịch mua” trên màn hình gói đăng ký).</li>
+        </ul>
+        <p>Link của bạn chuyển sang điện thoại mới; điện thoại cũ không còn quản lý được link đó. Việc chuyển link giữa iPhone và Android không được hỗ trợ tự động — <a href="#support-form">hãy liên hệ chúng tôi</a> và chúng tôi sẽ giúp.</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">Team</div>
+      <p class="faq-intro">Team dành cho tiệm có nhiều hơn một thợ: một lịch hẹn chung, một link đặt lịch trực tuyến và lịch riêng cho từng thợ. Team cần kết nối internet.</p>
+
+      <details>
+        <summary>1. Chọn gói và mua</summary>
+        <ol>
+          <li>Nhấn <strong>Cài đặt</strong> ở thanh dưới cùng, rồi nhấn dòng <strong>Team</strong>.</li>
+          <li>Chọn tab <strong>Team</strong> ở trên cùng.</li>
+          <li>Chọn <strong>Tháng</strong> hoặc <strong>Năm</strong>.</li>
+          <li>Chọn gói: <strong>Team 5 + Online</strong> (tối đa 5 thợ, tính cả quản lý) hoặc <strong>Team 10 + Online</strong> (tối đa 10 thợ).</li>
+          <li>Nhấn <strong>Tiếp tục</strong> và xác nhận trên màn hình thanh toán của cửa hàng.</li>
+        </ol>
+        <p><strong>Lưu ý:</strong> khoản thanh toán được trừ vào tài khoản cửa hàng đang chọn trên điện thoại (Google Play hoặc App Store). Gói đăng ký tự động gia hạn; bạn hủy trên màn hình gói đăng ký của cửa hàng.</p>
+      </details>
+
+      <details>
+        <summary>2. Thiết lập link đặt lịch trực tuyến</summary>
+        <ol>
+          <li>Khi mua xong, ứng dụng tự mở màn hình Đặt lịch trực tuyến.</li>
+          <li>Nhấn <strong>Tiếp tục với Google</strong> (trên iPhone là <strong>Tiếp tục với Apple</strong>) và chọn tài khoản của bạn. Link gắn với tài khoản này, nên vẫn là của bạn nếu bạn đổi điện thoại.</li>
+          <li>Nhập tên link (ví dụ <em>classic-cuts</em>) rồi lưu. Địa chỉ của bạn sẽ có dạng <em>book.elolabs.app/b/classic-cuts</em>.</li>
+        </ol>
+        <p>Nếu bạn đã có link, bước này được bỏ qua và link của bạn giữ nguyên.</p>
+      </details>
+
+      <details>
+        <summary>3. Chuyển tiệm của bạn sang Team</summary>
+        <ol>
+          <li>Khi link đã thiết lập, màn hình <strong>“Tiệm của bạn đang chuyển sang Team”</strong> tự mở. Khách hàng, lịch hẹn và chi phí của bạn được chuyển vào lịch hẹn chung; dữ liệu trên điện thoại của bạn không bị xóa.</li>
+          <li>Nhấn <strong>Bắt đầu chuyển</strong>.</li>
+          <li>Trước tiên một tệp sao lưu được tạo: trong bảng chia sẻ, chọn Drive (hoặc Gmail) và lưu cho chính bạn.</li>
+          <li>Chờ đến khi màn hình <strong>“Đang chuyển dữ liệu của bạn vào nhóm”</strong> hoàn tất. Đừng đóng ứng dụng.</li>
+        </ol>
+        <p>Nếu màn hình không mở, hoặc việc chuyển dừng giữa chừng, không sao cả: bạn có thể tiếp tục từ chỗ đã dừng qua khung màu cam <strong>Team 5 + Online · Hoàn tất việc chuyển</strong> ở đầu Cài đặt, hoặc qua dải <strong>“Đã tạm dừng chuyển sang Team · Tiếp tục”</strong> trong Lịch hẹn.</p>
+      </details>
+
+      <details>
+        <summary>4. Màn hình Nhóm và danh sách Bắt đầu</summary>
+        <ol>
+          <li>Thanh dưới cùng giờ là <strong>Lịch hẹn · Khách hàng · Nhóm · Báo cáo · Cài đặt</strong>. Mở tab <strong>Nhóm</strong>.</li>
+          <li>Một bộ đếm như <strong>“1 / 5 thợ”</strong> xuất hiện ở trên cùng (số thợ đã thêm / giới hạn của gói).</li>
+          <li>Khung <strong>Bắt đầu</strong> có bốn mục: <strong>Kiểm tra link trực tuyến</strong> · <strong>Thêm thợ của bạn</strong> · <strong>Kiểm tra giờ làm</strong> · <strong>Kiểm tra dịch vụ</strong>.</li>
+          <li>Nhấn vào một mục sẽ mở màn hình tương ứng. Khi xong việc, mục đó có dấu tích xanh; khi cả bốn mục xong, danh sách biến mất.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. Thêm và mời thợ</summary>
+        <p>Có thể thêm một thợ dù họ chưa có ứng dụng: nhập tên trước và gửi lời mời sau.</p>
+        <ol>
+          <li>Mở tab <strong>Nhóm</strong> và nhấn <strong>Thêm thợ</strong>.</li>
+          <li>Nhập <strong>Tên thợ</strong> và nhấn <strong>Thêm</strong>. Thợ xuất hiện trong danh sách và bộ đếm tăng lên (ví dụ 2 / 5).</li>
+          <li>Nhấn vào dòng của thợ trong danh sách <strong>Thợ</strong>. Trên trang của thợ bạn sẽ thấy: <strong>Tên</strong> và <strong>Ảnh</strong> (ảnh hiển thị khi khách chọn thợ) · <strong>Gửi lời mời</strong> · <strong>Nhận đặt lịch trực tuyến</strong> (khi tắt, thợ không xuất hiện trên trang của khách) · <strong>Dùng giờ của tiệm</strong> (tắt đi để cho thợ ngày và giờ riêng; thợ không thể làm ngoài giờ của tiệm) · <strong>Giờ nghỉ cố định</strong> · <strong>Ngắt điện thoại của thợ</strong> và <strong>Ngừng</strong> (màu đỏ).</li>
+          <li>Nhấn <strong>Gửi lời mời</strong>. Một tin nhắn soạn sẵn mở ra, kèm link cửa hàng iPhone và Android và hướng dẫn nhấn vào link mời sau khi cài đặt. Gửi bằng WhatsApp hoặc ứng dụng khác.</li>
+        </ol>
+        <ul>
+          <li>Link mời có hiệu lực 7 ngày, dùng được một lần và không cần mật khẩu.</li>
+          <li><strong>Lưu ý:</strong> nếu gửi qua email, hãy kiểm tra thư đã thực sự rời khỏi Hộp thư đi. WhatsApp an toàn hơn.</li>
+          <li>Danh sách hiển thị trạng thái của từng thợ: <strong>Đã gửi lời mời</strong>, <strong>Đã tham gia</strong> hoặc <strong>Không dùng ứng dụng</strong>. Nếu lời mời hết hạn, hãy gửi lại từ cùng chỗ đó.</li>
+          <li><strong>Tôi cũng làm thợ:</strong> nếu bạn, người quản lý, cũng nhận lịch hẹn, bạn dùng một chỗ thợ. Nếu bạn chỉ là chủ hoặc quản lý tiệm, hãy tắt <strong>“Tôi cũng làm thợ”</strong> trong cài đặt Team; khi đó bạn có thể thêm 5 thợ ở gói 5 thợ. (Nếu bạn có lịch hẹn sắp tới, bạn sẽ được yêu cầu chuyển chúng trước.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Thợ làm gì (trên điện thoại của mình)</summary>
+        <ol>
+          <li>Thợ cài BarberNote trên điện thoại và nhấn vào link trong tin nhắn.</li>
+          <li>Màn hình tham gia mở ra: nếu tên đúng, thợ nhấn <strong>Tham gia</strong>; nếu lời mời đến nhầm người, nhấn <strong>“Tôi không phải …”</strong>.</li>
+          <li>Thợ cho phép thông báo để biết về các lịch hẹn mới.</li>
+          <li>Thanh dưới cùng của thợ là <strong>Lịch hẹn · Khách hàng · Báo cáo của tôi · Cài đặt</strong>. Trong Lịch hẹn, công tắc <strong>Tôi | Nhóm</strong> chỉ hiển thị lịch hẹn của riêng thợ hoặc của mọi người.</li>
+          <li>Để rời đi, thợ vào <strong>Cài đặt → Rời nhóm</strong>.</li>
+        </ol>
+        <ul>
+          <li>Mỗi thợ chỉ đăng nhập trên một điện thoại.</li>
+          <li>Thợ không bắt buộc phải dùng ứng dụng. Bạn có thể theo dõi lịch hẹn của họ trên thiết bị dùng chung ở quầy lễ tân, và khi khách đến, hướng khách đến thợ không dùng ứng dụng.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Đăng nhập từ máy tính hoặc máy tính bảng</summary>
+        <p>Máy tính bảng ở quầy lễ tân hoặc máy tính của tiệm không cần ứng dụng: bạn đăng nhập từ trình duyệt.</p>
+        <ol>
+          <li>Trên điện thoại của quản lý, mở tab <strong>Nhóm</strong>, rồi <strong>Đăng nhập web</strong> → <strong>Máy tính và máy tính bảng</strong>.</li>
+          <li>Chọn loại: <strong>Thiết bị dùng chung (lễ tân)</strong> hoặc <strong>Đăng nhập quản lý</strong>. Đặt tên cho thiết bị (ví dụ “Máy tính bảng lễ tân”) và chọn thời hạn phiên (3 đến 12 tháng).</li>
+          <li>Nhấn <strong>Lấy mã</strong>. Mã có hiệu lực 10 phút và dùng được một lần.</li>
+          <li>Trên máy tính hoặc máy tính bảng, mở <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> trong trình duyệt và nhập mã.</li>
+        </ol>
+        <ul>
+          <li><strong>Thiết bị dùng chung</strong> (tối đa 2): xem lịch hẹn của cả nhóm, thêm lịch hẹn, đổi giờ các lịch hẹn trực tuyến, chuyển lịch hẹn sang thợ khác, thu tiền và ghi chi phí. Báo cáo và cài đặt của quản lý bị đóng.</li>
+          <li><strong>Đăng nhập quản lý</strong> (tối đa 3): máy tính hoặc máy tính bảng của riêng bạn, có báo cáo và cài đặt.</li>
+          <li>Các phiên được liệt kê theo tên. Với tư cách quản lý, bạn có thể đóng từ xa một phiên bất cứ lúc nào tại <strong>Nhóm → Đăng nhập web</strong> (hữu ích khi quên thiết bị).</li>
+          <li>Máy tính không nhận thông báo đẩy; hãy dùng ứng dụng cho việc đó.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Ghi chi phí</summary>
+        <p>Chỉ quản lý và thiết bị dùng chung mới ghi được chi phí; thợ thì không.</p>
+        <ul>
+          <li><strong>Trên thiết bị dùng chung</strong>: ở thanh dưới cùng, mở <strong>Menu → Chi phí → + Thêm chi phí</strong>. Điền <strong>Ngày</strong>, <strong>Danh mục</strong> (Vật tư / Cố định / Thiết bị / Khác), <strong>Tên chi phí</strong> và <strong>Số tiền</strong>, rồi nhấn <strong>Lưu</strong>. Ngày và số tiền là bắt buộc. Cửa sổ này liệt kê 3 tháng gần nhất; thiết bị dùng chung chỉ thấy các chi phí nhập trên thiết bị dùng chung.</li>
+          <li><strong>Quản lý</strong>: trong tab <strong>Báo cáo</strong>, nhấn khung <strong>Chi phí</strong> để mở danh sách chi phí. <strong>+ Thêm chi phí</strong> trên khung đó đi thẳng đến chi phí mới.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Cài đặt: cái gì ở đâu?</summary>
+        <ul>
+          <li><strong>Cài đặt Team</strong> (trong tab Nhóm): Thợ xem được lịch của nhau · Thợ xem được số điện thoại khách (mặc định tắt) · Thợ xem được doanh thu của mình · Tôi cũng làm thợ · Báo cho tôi các lịch hẹn trực tuyến của thợ khác (mặc định tắt).</li>
+          <li><strong>Giờ làm việc</strong> (trong Cài đặt): giờ của từng ngày, và <strong>Tạm đóng</strong> cho ngày lễ và ngày đặc biệt. Đặt lịch trực tuyến đóng vào những ngày đó; các lịch hẹn hiện có không bị hủy.</li>
+          <li><strong>Dịch vụ và giá</strong> (trong Cài đặt): tên dịch vụ, giá và thời lượng.</li>
+          <li><strong>Đặt lịch trực tuyến</strong> (trong Cài đặt): khách tự chọn thợ hay tiệm phân thợ, cần báo trước bao lâu và các giờ đặt lịch.</li>
+          <li><strong>Báo cáo</strong>: với từng thợ, tỷ lệ lấp đầy, số ngày và giờ làm, tỷ lệ đặt trực tuyến và số lần khách không đến.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Xóa một thợ</summary>
+        <ol>
+          <li>Trên điện thoại của quản lý, mở tab <strong>Nhóm</strong>.</li>
+          <li>Nhấn vào dòng của thợ trong danh sách <strong>Thợ</strong>.</li>
+          <li>Trên trang của thợ, nhấn nút <strong>Ngừng</strong> màu đỏ. Các lịch hẹn sắp tới của thợ được chuyển cho thợ khác; các lịch hẹn đã qua vẫn thuộc về thợ đó.</li>
+          <li>Thợ ngừng hoạt động bị ẩn khỏi lịch hẹn và trang của khách. Để xóa hẳn, mở <strong>Thợ ngừng hoạt động</strong> trong tab Nhóm, chọn thợ và nhấn <strong>Xóa</strong>.</li>
+        </ol>
+        <p>Nếu thợ tự rời nhóm từ điện thoại của mình, thợ đó hiển thị là <strong>Không dùng ứng dụng</strong> trong danh sách và vẫn giữ chỗ trong gói của bạn cho đến khi bạn xóa.</p>
+      </details>
+
+      <details>
+        <summary>11. Đổi gói và khi gói đăng ký hết hạn</summary>
+        <ul>
+          <li>Nâng từ 5 lên 10 có hiệu lực ngay. Khi hạ từ 10 xuống 5, thay đổi bắt đầu vào cuối kỳ hiện tại, và các thợ vượt giới hạn 5 (không bao giờ là quản lý) sẽ tự động bị ngừng hoạt động.</li>
+          <li>Nếu gói đăng ký hết hạn, lịch hẹn chuyển sang chỉ đọc và link trực tuyến ngừng nhận lịch đặt mới. Một khung màu đỏ xuất hiện trên mọi tab: <strong>Gia hạn gói</strong> · <strong>Tiếp tục với tư cách thợ đơn lẻ</strong> · <strong>Tải hồ sơ Team dưới dạng tệp</strong>. Thợ xem được lịch hẹn của mình nhưng không thể thay đổi gì.</li>
+          <li><strong>Tiếp tục với tư cách thợ đơn lẻ</strong>: lịch hẹn của riêng bạn, toàn bộ khách hàng và chi phí về điện thoại của bạn. Lịch hẹn của các thợ khác chỉ còn trong tệp Excel đã tải.</li>
+          <li>Nếu bạn gia hạn, bạn tiếp tục từ chỗ đã dừng. Nếu không, hồ sơ Team bị xóa sau 180 ngày.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">Hỏi đáp về Team</div>
+
+      <details>
+        <summary>Team khác gì Pro + Online?</summary>
+        <p>Team dành cho nhiều hơn một thợ: một lịch hẹn chung và một link đặt lịch để khách có thể chọn thợ.</p>
+      </details>
+
+      <details>
+        <summary>Các thợ có phải trả tiền không?</summary>
+        <p>Không. Chỉ quản lý mua gói đăng ký.</p>
+      </details>
+
+      <details>
+        <summary>Nếu thợ không có ứng dụng thì sao?</summary>
+        <p>Thêm thợ bằng tên. Bạn hoặc thiết bị dùng chung nhập lịch hẹn của thợ, và bạn có thể gửi lời mời sau.</p>
+      </details>
+
+      <details>
+        <summary>Link mời không dùng được hoặc đã hết hạn.</summary>
+        <p>Gửi lại từ dòng của thợ. Link có hiệu lực 7 ngày và dùng được một lần.</p>
+      </details>
+
+      <details>
+        <summary>Khách sẽ được thợ nào?</summary>
+        <p>Tùy vào cài đặt Đặt lịch trực tuyến của bạn: khách tự chọn hoặc tiệm phân thợ.</p>
+      </details>
+
+      <details>
+        <summary>Tại sao tôi không thể xóa ngay một thợ?</summary>
+        <p>Nhấn <strong>Ngừng</strong> trước, rồi <strong>Xóa</strong> thợ từ danh sách thợ ngừng hoạt động.</p>
+      </details>
+
+      <details>
+        <summary>Gói của tôi đã đầy.</summary>
+        <p>Nâng cấp gói hoặc xóa một thợ không còn cần nữa. Nếu bạn là quản lý và không cắt tóc, hãy tắt <strong>“Tôi cũng làm thợ”</strong>.</p>
+      </details>
+
+      <details>
+        <summary>Tôi đổi điện thoại.</summary>
+        <p><strong>Quản lý:</strong> cài ứng dụng trên điện thoại mới, hoàn tất các bước chào mừng và dùng cùng tài khoản cửa hàng (gói đăng ký phải còn hiệu lực). Link và Team của bạn thường tự quay lại; nếu không, vào <strong>Cài đặt → Đặt lịch trực tuyến</strong> và nhấn <strong>Khôi phục link của tôi</strong>, hoặc tiếp tục với Google hoặc Apple. Điện thoại cũ mất quyền truy cập.</p>
+        <p>Nếu bạn chuyển từ Android sang iPhone (hoặc ngược lại), gói đăng ký không thể chuyển giữa các nền tảng. <a href="#support-form">Hãy liên hệ chúng tôi</a> và chúng tôi sẽ chuyển link của bạn; đừng tạo link mới.</p>
+        <p><strong>Thợ:</strong> quản lý nhấn <strong>Ngắt điện thoại của thợ</strong> trên trang của thợ và gửi lời mời mới (có hiệu lực 7 ngày, dùng được một lần). Thợ cài ứng dụng trên điện thoại mới và nhấn vào link.</p>
+      </details>
+
+      <details>
+        <summary>Nếu không có internet thì sao?</summary>
+        <p>Lịch hẹn hiển thị trạng thái đã biết gần nhất, và không thể thêm lịch hẹn.</p>
+      </details>
+
+      <details>
+        <summary>Dữ liệu của tôi được giữ bao lâu?</summary>
+        <p>Lịch hẹn và chi phí trong 24 tháng; hồ sơ khách hàng chừng nào bạn còn đăng ký. Nếu gói đăng ký hết hạn, dữ liệu bị xóa sau 180 ngày. Xem <a href="/barbernote/privacy#team">Chính sách quyền riêng tư</a> của chúng tôi.</p>
+      </details>
+
+      <details>
+        <summary>Làm thế nào để xóa dữ liệu Team của tôi?</summary>
+        <p>Chỉ quản lý mới làm được: <strong>Cài đặt → Tài khoản và dữ liệu → “Xóa liên kết, kết nối Google và dữ liệu Team của tôi” (trên iPhone: “kết nối Apple”)</strong>. Hồ sơ của bạn được tải xuống thành tệp trước khi xóa bất cứ thứ gì. Lịch hẹn, khách hàng, chi phí cùng tên và ảnh của thợ bị xóa, và các phiên đăng nhập cùng phiên web của thợ kết thúc. Hãy hủy gói đăng ký riêng trong cửa hàng.</p>
+        <p>Nếu bạn không còn ứng dụng, hãy yêu cầu chúng tôi qua email hoặc biểu mẫu (xem <a href="#delete-account">Xóa link và tài khoản của bạn</a>). Cách này không tạo tệp sao lưu. Thợ có câu hỏi về dữ liệu của mình có thể hỏi tiệm hoặc chúng tôi.</p>
+      </details>
+
+      <details>
+        <summary>Tiệm có thể dùng lẫn Android và iPhone không?</summary>
+        <p>Có. Nếu quản lý đổi nền tảng, hãy liên hệ chúng tôi và chúng tôi sẽ chuyển link của bạn.</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>Xóa link và tài khoản BarberNote của bạn</h2>
+      <p>Với thợ làm một mình, BarberNote không có tài khoản cho lịch hẹn: lịch hẹn, khách hàng và sổ quỹ của bạn chỉ nằm trên điện thoại (với gói Team, xem <a href="#delete-team">Team</a> bên dưới). Nếu bạn dùng đặt lịch trực tuyến, link đặt lịch và liên kết của nó với tài khoản Google (trên Android) hoặc Tài khoản Apple (trên iPhone) được lưu trên máy chủ của chúng tôi. Bạn có thể xóa chúng bất cứ lúc nào — trong ứng dụng, hoặc bằng cách yêu cầu chúng tôi.</p>
+
+      <h3>Xóa trong ứng dụng</h3>
+      <ol>
+        <li>Mở BarberNote và vào <span class="ui">Cài đặt → Đặt lịch trực tuyến</span>.</li>
+        <li>Cuộn xuống cuối và nhấn <span class="ui">“Xóa link và liên kết Google của tôi”</span> (trên iPhone: <span class="ui">“Xóa link và liên kết Apple của tôi”</span>).</li>
+        <li>Xác nhận bằng <span class="ui">Xóa</span>. Bạn sẽ thấy “Đã xóa link của bạn.”</li>
+      </ol>
+
+      <h3>Xóa khi không có ứng dụng</h3>
+      <p>Nếu bạn không còn ứng dụng, hãy gửi yêu cầu cho chúng tôi:</p>
+      <ul>
+        <li>dùng <a href="#support-form" data-topic="delete">biểu mẫu bên dưới</a> và chọn chủ đề <span class="ui">“Xóa link / tài khoản của tôi”</span>, hoặc</li>
+        <li>gửi email đến <a class="support-email" href="#">support@elolabs.app</a>.</li>
+      </ul>
+      <p>Vui lòng ghi kèm tên link của bạn (ví dụ <em>book.elolabs.app/b/your-shop</em>). Để chắc chắn yêu cầu đến từ chủ link, chúng tôi sẽ gửi tin nhắn WhatsApp đến số điện thoại của tiệm hiển thị trên trang đặt lịch của bạn và nhờ bạn xác nhận. Chúng tôi xóa link của bạn trong vòng 7 ngày sau khi bạn xác nhận.</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">Yêu cầu xóa →</a>
+
+      <h3>Những gì bị xóa</h3>
+      <ul>
+        <li>Link đặt lịch của bạn và mọi thứ trên đó: tên tiệm, số điện thoại, địa chỉ, giờ làm việc, dịch vụ và giá.</li>
+        <li>Kết nối tài khoản Google hoặc Apple của bạn.</li>
+        <li>Dữ liệu đặt lịch trực tuyến của bạn: khung giờ bận, cài đặt duyệt khách, mã thông báo và mã định danh gói đăng ký.</li>
+        <li>Các lịch đặt trực tuyến của khách, gồm cả tên và số điện thoại của họ. Khách không thể mở link của bạn hay các lịch đặt trực tuyến của mình nữa.</li>
+      </ul>
+
+      <h3>Những gì được giữ lại</h3>
+      <ul>
+        <li><strong>Tên link của bạn</strong> (và mọi tên link trước đây) được giữ trong một danh sách bị khóa, không có bất kỳ dữ liệu cá nhân nào, để không ai khác lấy được link của bạn và nhận khách của bạn. Tên đó không thể dùng lại — kể cả bạn.</li>
+        <li><strong>Lịch hẹn của bạn</strong> (thợ đơn lẻ không dùng gói Team) — lịch hẹn, khách hàng, ghi chú, sổ quỹ — không bao giờ đến máy chủ của chúng tôi, nên chúng tôi không giữ. Dữ liệu ở lại trên điện thoại của bạn cho đến khi bạn xóa tại đó (Cài đặt → “Đặt lại toàn bộ dữ liệu”) hoặc gỡ ứng dụng.</li>
+      </ul>
+
+      <h3 id="delete-team">Team</h3>
+      <ul>
+        <li><strong>Trong ứng dụng (quản lý):</strong> vào <span class="ui">Cài đặt → Tài khoản và dữ liệu → “Xóa liên kết, kết nối Google và dữ liệu Team của tôi”</span> (trên iPhone: <span class="ui">“…kết nối Apple…”</span>). Hồ sơ của bạn được tải xuống thành tệp trước, rồi mới bị xóa.</li>
+        <li><strong>Những gì bị xóa:</strong> lịch hẹn, khách hàng, chi phí, cùng tên và ảnh của thợ. Các phiên đăng nhập và phiên web của thợ kết thúc. Tên link ở lại trong danh sách bị khóa và không thể dùng lại.</li>
+        <li><strong>Khi không có ứng dụng:</strong> biểu mẫu hoặc email ở trên cũng dùng được cho Team. Chúng tôi xác nhận quyền sở hữu bằng tin nhắn WhatsApp đến số điện thoại của tiệm và xóa trong vòng 7 ngày sau khi bạn xác nhận. Cách này không tạo tệp sao lưu.</li>
+        <li><strong>Gói đăng ký:</strong> hãy hủy riêng trong cửa hàng. Việc xóa không hủy gói.</li>
+        <li><strong>Ai có thể yêu cầu:</strong> chỉ quản lý mới có thể yêu cầu xóa. Thợ có thể liên hệ tiệm hoặc chúng tôi về dữ liệu của mình.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>Gói đăng ký của bạn vẫn tiếp tục.</strong> Xóa link không hủy gói đăng ký. Để ngừng thanh toán, hãy hủy trong Google Play hoặc App Store (xem “Làm thế nào để hủy gói đăng ký?” ở trên).</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">Gửi tin nhắn cho chúng tôi</div>
+      <p class="form-sub">Không tìm thấy câu trả lời ở trên? Chúng tôi luôn sẵn sàng giúp.</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">Tên của bạn</label>
+          <input type="text" id="name" name="name" placeholder="Nguyễn Văn An" required />
+        </div>
+        <div class="field">
+          <label for="email">Địa chỉ email</label>
+          <input type="email" id="email" name="email" placeholder="ban@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">Chủ đề</label>
+          <select id="topic" name="topic">
+            <option value="bug">Báo lỗi</option>
+            <option value="billing">Thanh toán / Gói đăng ký</option>
+            <option value="feature">Đề xuất tính năng</option>
+            <option value="delete">Xóa link / tài khoản của tôi</option>
+            <option value="other">Khác</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Tin nhắn</label>
+          <textarea id="message" name="message" placeholder="Mô tả vấn đề hoặc câu hỏi của bạn..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Gửi tin nhắn →</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ Đã gửi tin nhắn! Chúng tôi sẽ phản hồi trong vòng 1–2 ngày làm việc.</div>
+
+      <p class="direct-email">Hoặc gửi email trực tiếp cho chúng tôi tại <a id="support-email-link" href="#">support@elolabs.app</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">Chính sách quyền riêng tư</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"Đang gửi...","send":"Gửi tin nhắn →","err":"Đã xảy ra lỗi. Vui lòng gửi email trực tiếp cho chúng tôi tại support@elolabs.app","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistență — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'ro', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">← BarberNote</a>
+    <span class="nav-brand">Asistență</span>
+    <details class="lang-switch"><summary aria-label="Limbă"><span aria-hidden="true">🌐</span> <span lang="ro">Română</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro" aria-current="true">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">Centru de ajutor</div>
+    <h1>Cum vă putem ajuta?</h1>
+    <p class="sub">Parcurgeți întrebările frecvente de mai jos sau trimiteți-ne un mesaj. De obicei răspundem în 1–2 zile lucrătoare.</p>
+
+    <div class="delete-notice">
+      <span>Doriți să ștergeți linkul de programări online și contul?</span>
+      <a href="#delete-account">Ștergeți linkul și contul ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">Întrebări frecvente</div>
+
+      <details>
+        <summary>Este BarberNote cu adevărat gratuit?</summary>
+        <p>Da. Aveți o perioadă de probă gratuită de 150 de programări, cu acces complet la agendă, clienți, casă și rapoarte — fără limită de timp și fără card bancar. După ce ați folosit perioada de probă, BarberNote Pro elimină limita de programări. Temele, limbile și copia de siguranță rămân gratuite pentru toți. Programările online, linkul dumneavoastră personal de rezervări, fac parte din abonamentul Pro + Online.</p>
+      </details>
+
+      <details>
+        <summary>Sunt datele mele private și în siguranță?</summary>
+        <p>Pentru un singur frizer (fără plan Team), agenda dumneavoastră — programări, clienți, notițe și înregistrări de casă — este stocată doar pe dispozitivul dumneavoastră. Nu o primim niciodată și nu o dăm nimănui; aceste funcții merg și fără internet. Planurile Team păstrează pe serverele noastre înregistrările comune ale salonului.</p>
+        <p>Dacă folosiți Programările online, pe serverul nostru se stochează doar ce are nevoie linkul dumneavoastră de rezervări: datele și serviciile salonului, intervalele ocupate din agendă (doar orele, fără nume) și rezervările făcute de clienți prin link. Consultați <a href="/barbernote/privacy">Politica de confidențialitate</a> pentru detalii.</p>
+      </details>
+
+      <details>
+        <summary>Am nevoie de conexiune la internet pentru a folosi BarberNote?</summary>
+        <p>Nu pentru agendă, dacă lucrați singur (planurile Team necesită conexiune). Programările, clienții, înregistrările de casă și rapoartele dumneavoastră sunt stocate pe dispozitiv și funcționează offline.</p>
+        <p>Aveți nevoie de conexiune la internet pentru a cumpăra sau a restaura un abonament și pentru Programările online: linkul dumneavoastră de rezervări rulează pe serverul nostru, iar aplicația are nevoie de conexiune pentru a primi noile programări online și pentru a vă ține la zi orele libere. Dacă aplicația nu poate ajunge la serverul nostru, agenda afișează „Fără conexiune: programările online nu se actualizează”.</p>
+      </details>
+
+      <details>
+        <summary>Cum restaurez o achiziție?</summary>
+        <p>Dacă ați reinstalat aplicația sau ați schimbat dispozitivul, deschideți ecranul abonamentului și atingeți „Restaurați achizițiile”. Abonamentul se restaurează prin magazinul din care l-ați cumpărat — contul Apple pe iPhone sau contul Google Play pe Android. Rețineți că un abonament cumpărat pe o platformă nu poate fi transferat pe cealaltă. Dacă folosiți Programările online, vedeți mai jos „Mi-am schimbat telefonul sau am reinstalat aplicația”.</p>
+      </details>
+
+      <details>
+        <summary>Cum îmi anulez abonamentul?</summary>
+        <p>Abonamentele (Pro, Pro + Online și Team) sunt gestionate de magazinul din care le-ați cumpărat. Păstrați accesul până la sfârșitul perioadei de facturare.</p>
+        <ul>
+          <li><strong>Android:</strong> deschideți Google Play → atingeți fotografia de profil → Plăți și abonamente → Abonamente → BarberNote → Anulați abonamentul.</li>
+          <li><strong>iPhone:</strong> deschideți Setări → atingeți numele dumneavoastră → Abonamente → BarberNote → Anulați abonamentul.</li>
+        </ul>
+        <p>Dezinstalarea aplicației sau ștergerea linkului de rezervări nu anulează abonamentul.</p>
+      </details>
+
+      <details>
+        <summary>Cum fac o copie de siguranță a datelor mele?</summary>
+        <p>Mergeți la Setări → Copie de siguranță → Creați o copie. Datele salonului se salvează ca fișier JSON și se deschide meniul de partajare al dispozitivului, astfel încât să vi-l trimiteți pe WhatsApp, să-l salvați în cloud sau să-l păstrați local. Pașii sunt aceiași pe iPhone și Android. Setările afișează și data ultimei copii, iar agenda vă reamintește dacă a trecut o lună.</p>
+      </details>
+
+      <details>
+        <summary>Cum îmi restaurez datele dintr-o copie de siguranță?</summary>
+        <p>Mergeți la Setări → Copie de siguranță → Restaurați din copie, apoi alegeți fișierul de pe dispozitiv. Înainte de orice modificare, BarberNote vă arată data fișierului și câți clienți, câte programări și câte cheltuieli conține. Datele curente sunt înlocuite de copie, așa că faceți mai întâi o copie nouă dacă nu sunteți sigur. Abonamentul Pro nu este afectat de restaurare.</p>
+      </details>
+
+      <details>
+        <summary>Pot face programări la fiecare 15 minute?</summary>
+        <p>Da. Mergeți la Setări → Interval programări și alegeți 15 sau 30 de minute — cum se potrivește salonului dumneavoastră. Durata fiecărei programări urmează serviciile dumneavoastră, așa că lucrările mai lungi ocupă spațiul potrivit în agendă.</p>
+      </details>
+
+      <details>
+        <summary>Aplicația este în limba greșită. Cum o schimb?</summary>
+        <p>Mergeți la Setări → Limbă și alegeți limba preferată. BarberNote acceptă 20 de limbi: Türkçe, English, Español, Français, Português, Italiano, Polski, Bahasa Indonesia, العربية, Tiếng Việt, ไทย, हिन्दी, Русский, Български, Magyar, Deutsch, Nederlands, Svenska, Ελληνικά și Română. Pagina dumneavoastră de programări online este disponibilă în aceleași 20 de limbi.</p>
+      </details>
+
+      <details>
+        <summary>Ce sunt notificările săptămânale și lunare?</summary>
+        <p>Dacă permiteți notificările, BarberNote vă trimite un scurt rezumat în fiecare luni și în prima zi a fiecărei luni — cu numărul de programări finalizate, venitul, bacșișurile, cheltuielile și profitul net al perioadei.</p>
+      </details>
+
+      <div class="faq-title sub-title">Programări online</div>
+
+      <details>
+        <summary>Ce sunt Programările online?</summary>
+        <p>Cu abonamentul Pro + Online primiți propriul link de rezervări (de exemplu book.elolabs.app/b/your-shop). Distribuiți-l pe Instagram, WhatsApp sau ca cod QR. Clienții îl deschid în browser, văd orele libere zi de zi, în programul dumneavoastră de lucru, și rezervă — fără aplicație de instalat și fără cont. Rezervarea ajunge în agendă și primiți o notificare. Nu există comision sau taxă per rezervare.</p>
+        <p>Programările online funcționează atât pe iPhone, cât și pe Android. Pentru configurare, mergeți la Setări → Programări online.</p>
+      </details>
+
+      <details>
+        <summary>Pot aproba rezervările unor clienți înainte de confirmare?</summary>
+        <p>Da. Implicit, fiecare client poate face programare imediat. Deschideți fișa unui client și dezactivați „Programare imediată”: programările online ale acelui client așteaptă atunci aprobarea dumneavoastră în agendă. Dacă nu răspundeți, cererea expiră cu 30 de minute înainte de programare (sau după 24 de ore, ce survine mai întâi).</p>
+      </details>
+
+      <details>
+        <summary>Ce se întâmplă cu linkul meu dacă abonamentul se încheie?</summary>
+        <p>Pagina rămâne online, dar nu mai primește rezervări noi: clienții văd „Programările online nu sunt disponibile momentan” cu butoanele dumneavoastră Sunați și WhatsApp. Rezervările existente nu sunt anulate. Linkul rămâne rezervat pentru dumneavoastră și funcționează din nou imediat ce vă reabonați. Restul BarberNote continuă să funcționeze ca până acum.</p>
+      </details>
+
+      <details>
+        <summary>Mi-am schimbat telefonul sau am reinstalat aplicația. Cum îmi recuperez linkul?</summary>
+        <p>Instalați BarberNote și asigurați-vă că pe telefon este contul de magazin cu care v-ați abonat.</p>
+        <ul>
+          <li><strong>Automat:</strong> cât timp abonamentul Pro + Online este activ, BarberNote vă găsește linkul prin abonament și îl mută pe noul telefon — de obicei fără să faceți nimic. Veți vedea „Linkul a fost mutat pe acest telefon.” pe ecranul Programări online.</li>
+          <li><strong>Cu contul Google:</strong> dacă linkul nu revine singur, mergeți la Setări → Programări online și atingeți „Continuați cu Google”. Alegeți contul Google folosit când ați creat linkul. Dacă vedeți „Niciun link nu este legat de acest cont”, alegeți alt cont Google de pe telefon.</li>
+          <li><strong>Pe iPhone,</strong> continuați în schimb cu Apple, folosind contul Apple cu care ați creat linkul.</li>
+          <li><strong>Dacă abonamentul nu este găsit,</strong> atingeți „Restaurați linkul meu” pe ecranul Programări online (sau „Restaurați achizițiile” pe ecranul abonamentului).</li>
+        </ul>
+        <p>Linkul se mută pe noul telefon; vechiul telefon nu îl mai poate gestiona. Mutarea unui link între iPhone și Android nu este acceptată automat — <a href="#support-form">contactați-ne</a> și vă ajutăm.</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">Echipă</div>
+      <p class="faq-intro">Team este pentru saloane cu mai mulți frizeri: o agendă comună, un singur link de programări online și un calendar separat pentru fiecare frizer. Team necesită conexiune la internet.</p>
+
+      <details>
+        <summary>1. Alegeți un plan și cumpărați-l</summary>
+        <ol>
+          <li>Atingeți <strong>Setări</strong> în bara de jos, apoi rândul <strong>Echipă</strong>.</li>
+          <li>Selectați fila <strong>Echipă</strong> din partea de sus.</li>
+          <li>Alegeți <strong>Lunar</strong> sau <strong>Anual</strong>.</li>
+          <li>Alegeți un plan: <strong>Team 5 + Online</strong> (până la 5 frizeri, inclusiv managerul) sau <strong>Team 10 + Online</strong> (până la 10 frizeri).</li>
+          <li>Atingeți <strong>Continuați</strong> și confirmați pe ecranul de plată al magazinului.</li>
+        </ol>
+        <p><strong>Notă:</strong> plata este percepută din contul de magazin selectat pe telefon (Google Play sau App Store). Abonamentul se reînnoiește automat; îl anulați pe ecranul de abonamente al magazinului.</p>
+      </details>
+
+      <details>
+        <summary>2. Configurați linkul de programări online</summary>
+        <ol>
+          <li>Când achiziția se încheie, aplicația deschide singură ecranul Programări online.</li>
+          <li>Atingeți <strong>Continuați cu Google</strong> (pe iPhone, <strong>Continuați cu Apple</strong>) și alegeți contul. Linkul este legat de acest cont, deci rămâne al dumneavoastră dacă schimbați telefonul.</li>
+          <li>Scrieți un nume pentru link (de exemplu <em>classic-cuts</em>) și salvați. Adresa dumneavoastră va arăta astfel: <em>book.elolabs.app/b/classic-cuts</em>.</li>
+        </ol>
+        <p>Dacă aveți deja un link, acest pas este sărit, iar linkul rămâne același.</p>
+      </details>
+
+      <details>
+        <summary>3. Mutați salonul în Team</summary>
+        <ol>
+          <li>Imediat ce linkul este configurat, se deschide singur ecranul <strong>„Salonul dumneavoastră trece la Team”</strong>. Clienții, programările și cheltuielile se mută în agenda comună; înregistrările de pe telefon nu se șterg.</li>
+          <li>Atingeți <strong>Începeți mutarea</strong>.</li>
+          <li>Mai întâi se creează un fișier de copie de siguranță: în meniul de partajare alegeți Drive (sau Gmail) și salvați-l pentru dumneavoastră.</li>
+          <li>Așteptați până se încheie ecranul <strong>„Datele dumneavoastră se mută în echipă”</strong>. Nu închideți aplicația.</li>
+        </ol>
+        <p>Dacă ecranul nu se deschide sau mutarea se oprește la jumătate, nu e nicio problemă: puteți continua de unde ați rămas din caseta portocalie <strong>Team 5 + Online · Finalizați mutarea</strong> din partea de sus a Setărilor sau din banda <strong>„Trecerea la Team e în pauză · Continuați”</strong> din Agendă.</p>
+      </details>
+
+      <details>
+        <summary>4. Ecranul Echipă și lista Primii pași</summary>
+        <ol>
+          <li>Bara de jos este acum <strong>Agendă · Clienți · Echipă · Rapoarte · Setări</strong>. Deschideți fila <strong>Echipă</strong>.</li>
+          <li>În partea de sus apare un contor, de exemplu <strong>„1 / 5 frizeri”</strong> (frizeri adăugați / limita planului).</li>
+          <li>Caseta <strong>Primii pași</strong> are patru elemente: <strong>Verificați linkul online</strong> · <strong>Adăugați frizerii</strong> · <strong>Verificați programul</strong> · <strong>Verificați serviciile</strong>.</li>
+          <li>Atingerea unui element deschide ecranul corespunzător. Când sarcina e gata, primește o bifă verde; când toate patru sunt gata, lista dispare.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. Adăugați și invitați frizeri</summary>
+        <p>Un frizer poate fi adăugat fără să aibă aplicația: introduceți mai întâi numele și trimiteți invitația mai târziu.</p>
+        <ol>
+          <li>Deschideți fila <strong>Echipă</strong> și atingeți <strong>Adăugați frizer</strong>.</li>
+          <li>Scrieți <strong>Numele frizerului</strong> și atingeți <strong>Adăugați</strong>. Frizerul apare în listă, iar contorul crește (de exemplu 2 / 5).</li>
+          <li>Atingeți rândul frizerului din lista <strong>Frizeri</strong>. Pe pagina lui găsiți: <strong>Nume</strong> și <strong>Fotografie</strong> (fotografia se afișează când clienții aleg un frizer) · <strong>Trimiteți invitația</strong> · <strong>Primește programări online</strong> (dezactivat, frizerul nu apare pe pagina clientului) · <strong>Folosiți programul salonului</strong> (dezactivați pentru a-i da zile și ore separate; nu poate depăși programul salonului) · <strong>Pauză regulată</strong> · <strong>Deconectați-i telefonul</strong> și <strong>Dezactivați</strong> (roșu).</li>
+          <li>Atingeți <strong>Trimiteți invitația</strong>. Se deschide un mesaj gata făcut, cu linkurile magazinelor pentru iPhone și Android și instrucțiunea de a atinge linkul invitației după instalare. Trimiteți-l prin WhatsApp sau altă aplicație.</li>
+        </ol>
+        <ul>
+          <li>Un link de invitație este valabil 7 zile, funcționează o singură dată și nu cere parolă.</li>
+          <li><strong>Notă:</strong> dacă îl trimiteți prin e-mail, verificați că mesajul a plecat cu adevărat din Mesaje trimise. WhatsApp este mai sigur.</li>
+          <li>Lista arată starea fiecărui frizer: <strong>Invitație trimisă</strong>, <strong>S-a alăturat</strong> sau <strong>Fără aplicație</strong>. Dacă o invitație a expirat, trimiteți-o din nou din același loc.</li>
+          <li><strong>Lucrez și ca frizer:</strong> dacă dumneavoastră, ca manager, luați și programări, ocupați un loc de frizer. Dacă doar dețineți sau conduceți salonul, dezactivați <strong>„Lucrez și ca frizer”</strong> în setările Team; atunci puteți adăuga 5 frizeri în planul pentru 5 frizeri. (Dacă aveți programări viitoare, vi se cere să le transferați mai întâi.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Ce face frizerul (pe propriul telefon)</summary>
+        <ol>
+          <li>Frizerul instalează BarberNote pe telefon și atinge linkul din mesaj.</li>
+          <li>Se deschide ecranul de alăturare: dacă numele este corect, atinge <strong>Alăturați-vă</strong>; dacă invitația a ajuns la persoana greșită, <strong>„Nu sunt …”</strong>.</li>
+          <li>Permite notificările, ca să afle de programările noi.</li>
+          <li>Bara lui de jos este <strong>Agendă · Clienți · Raportul meu · Setări</strong>. În Agendă, comutatorul <strong>Eu | Echipă</strong> arată doar programările lui sau ale tuturor.</li>
+          <li>Pentru a pleca, merge la <strong>Setări → Părăsiți echipa</strong>.</li>
+        </ol>
+        <ul>
+          <li>Fiecare frizer este conectat pe un singur telefon.</li>
+          <li>Frizerii nu sunt obligați să folosească aplicația. Le puteți urmări programările pe dispozitivul comun de la recepție, iar când sosește clientul, îl trimiteți la frizerul care nu folosește aplicația.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Autentificare de pe computer sau tabletă</summary>
+        <p>O tabletă de la recepție sau computerul salonului nu au nevoie de aplicație: vă autentificați din browser.</p>
+        <ol>
+          <li>Pe telefonul managerului, deschideți fila <strong>Echipă</strong>, apoi <strong>Autentificare web</strong> → <strong>Computer și tabletă</strong>.</li>
+          <li>Alegeți tipul: <strong>Dispozitiv comun (recepție)</strong> sau <strong>Autentificare manager</strong>. Dați dispozitivului un nume (de exemplu „Tableta de la recepție”) și alegeți durata sesiunii (3 până la 12 luni).</li>
+          <li>Atingeți <strong>Obțineți codul</strong>. Codul este valabil 10 minute și funcționează o singură dată.</li>
+          <li>Pe computer sau tabletă, deschideți în browser <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> și introduceți codul.</li>
+        </ol>
+        <ul>
+          <li><strong>Dispozitiv comun</strong> (până la 2): vede agenda întregii echipe, adaugă programări, schimbă ora programărilor online, mută o programare la alt frizer, încasează plăți și înregistrează cheltuieli. Rapoartele și setările de manager sunt închise.</li>
+          <li><strong>Autentificare manager</strong> (până la 3): computerul sau tableta dumneavoastră, cu rapoarte și setări.</li>
+          <li>Sesiunile sunt listate după nume. Ca manager, puteți închide oricând una de la distanță din <strong>Echipă → Autentificare web</strong> (util pentru un dispozitiv uitat).</li>
+          <li>Computerul nu primește notificări push; folosiți aplicația pentru ele.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Înregistrați cheltuieli</summary>
+        <p>Doar managerul și dispozitivul comun pot înregistra cheltuieli; frizerii nu.</p>
+        <ul>
+          <li><strong>Pe dispozitivul comun</strong>: în bara de jos, deschideți <strong>Meniu → Cheltuieli → + Adăugați cheltuială</strong>. Completați <strong>Dată</strong>, <strong>Categorie</strong> (Consumabile / Fixe / Echipamente / Altele), <strong>Denumirea cheltuielii</strong> și <strong>Sumă</strong>, apoi atingeți <strong>Salvați</strong>. Data și suma sunt obligatorii. Aceeași fereastră listează ultimele 3 luni; dispozitivul comun vede doar cheltuielile introduse pe dispozitive comune.</li>
+          <li><strong>Manager</strong>: în fila <strong>Rapoarte</strong>, atingeți caseta <strong>Cheltuieli</strong> pentru a deschide lista de cheltuieli. <strong>+ Adăugați cheltuială</strong> de pe casetă duce direct la o cheltuială nouă.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Setări: ce se află unde?</summary>
+        <ul>
+          <li><strong>Setări Team</strong> (în fila Echipă): Frizerii își văd agendele · Frizerii văd telefoanele clienților (dezactivat implicit) · Frizerii își văd veniturile · Lucrez și ca frizer · Anunțați-mă despre programările online ale altor frizeri (dezactivat implicit).</li>
+          <li><strong>Program de lucru</strong> (în Setări): orele pentru fiecare zi și <strong>Închidere temporară</strong> pentru vacanțe și zile speciale. În acele zile, Programările online sunt închise; programările existente nu sunt anulate.</li>
+          <li><strong>Servicii și prețuri</strong> (în Setări): numele, prețul și durata serviciului.</li>
+          <li><strong>Programări online</strong> (în Setări): dacă clientul alege frizerul sau salonul alocă unul, cât de devreme trebuie făcută rezervarea și orele de programare.</li>
+          <li><strong>Rapoarte</strong>: pentru fiecare frizer, gradul de ocupare, zilele și orele lucrate, ponderea online și neprezentările.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Eliminarea unui frizer</summary>
+        <ol>
+          <li>Pe telefonul managerului, deschideți fila <strong>Echipă</strong>.</li>
+          <li>Atingeți rândul frizerului din lista <strong>Frizeri</strong>.</li>
+          <li>Pe pagina lui, atingeți butonul roșu <strong>Dezactivați</strong>. Programările lui viitoare sunt transferate altui frizer; cele trecute rămân la el.</li>
+          <li>Un frizer inactiv este ascuns din agendă și de pe pagina clientului. Pentru a-l șterge definitiv, deschideți <strong>Frizeri inactivi</strong> în fila Echipă, selectați frizerul și atingeți <strong>Ștergeți</strong>.</li>
+        </ol>
+        <p>Dacă un frizer părăsește echipa de pe propriul telefon, apare în listă ca <strong>Fără aplicație</strong> și își păstrează locul în plan până îl eliminați.</p>
+      </details>
+
+      <details>
+        <summary>11. Schimbarea planului și încheierea abonamentului</summary>
+        <ul>
+          <li>Trecerea de la 5 la 10 se aplică imediat. Când coborâți de la 10 la 5, schimbarea începe la sfârșitul perioadei curente, iar frizerii peste limita de 5 (niciodată managerul) devin automat inactivi.</li>
+          <li>Dacă abonamentul se încheie, agenda devine doar pentru citire, iar linkul online nu mai primește rezervări noi. Pe fiecare filă apare o casetă roșie: <strong>Reînnoiți abonamentul</strong> · <strong>Continuați ca bărbier individual</strong> · <strong>Descărcați înregistrările Team ca fișier</strong>. Frizerii își văd programările, dar nu pot schimba nimic.</li>
+          <li><strong>Continuați ca bărbier individual</strong>: programările dumneavoastră, toți clienții și cheltuielile ajung pe telefon. Programările celorlalți frizeri rămân doar în fișierul Excel descărcat.</li>
+          <li>Dacă reînnoiți, continuați de unde ați rămas. Dacă nu, înregistrările Team sunt șterse după 180 de zile.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">Întrebări frecvente despre Team</div>
+
+      <details>
+        <summary>Care este diferența dintre Team și Pro + Online?</summary>
+        <p>Team este pentru mai mulți frizeri: o agendă comună și un link de rezervări în care clienții pot alege un frizer.</p>
+      </details>
+
+      <details>
+        <summary>Plătesc frizerii?</summary>
+        <p>Nu. Doar managerul cumpără abonamentul.</p>
+      </details>
+
+      <details>
+        <summary>Ce fac dacă un frizer nu are aplicația?</summary>
+        <p>Adăugați-l cu numele. Dumneavoastră sau dispozitivul comun introduceți programările lui, iar invitația o puteți trimite mai târziu.</p>
+      </details>
+
+      <details>
+        <summary>Linkul de invitație nu funcționează sau a expirat.</summary>
+        <p>Trimiteți-l din nou din rândul frizerului. Este valabil 7 zile și funcționează o singură dată.</p>
+      </details>
+
+      <details>
+        <summary>Ce frizer primește clientul?</summary>
+        <p>Depinde de setarea Programări online: fie alege clientul, fie alocă salonul.</p>
+      </details>
+
+      <details>
+        <summary>De ce nu pot șterge imediat un frizer?</summary>
+        <p>Atingeți mai întâi <strong>Dezactivați</strong>, apoi <strong>ștergeți</strong>-l din lista frizerilor inactivi.</p>
+      </details>
+
+      <details>
+        <summary>Planul meu este plin.</summary>
+        <p>Treceți la un plan mai mare sau eliminați un frizer de care nu mai aveți nevoie. Dacă sunteți managerul și nu tundeți, dezactivați <strong>„Lucrez și ca frizer”</strong>.</p>
+      </details>
+
+      <details>
+        <summary>Mi-am schimbat telefonul.</summary>
+        <p><strong>Manager:</strong> instalați aplicația pe noul telefon, parcurgeți pașii de bun venit și folosiți același cont de magazin (abonamentul trebuie să fie activ). Linkul și Team revin de obicei automat; dacă nu, mergeți la <strong>Setări → Programări online</strong> și atingeți <strong>Restaurați linkul meu</strong> sau continuați cu Google ori Apple. Vechiul telefon pierde accesul.</p>
+        <p>Dacă treceți de pe Android pe iPhone (sau invers), un abonament nu poate fi transferat între platforme. <a href="#support-form">Contactați-ne</a> și vă mutăm linkul; nu creați unul nou.</p>
+        <p><strong>Frizer:</strong> managerul atinge <strong>Deconectați-i telefonul</strong> pe pagina frizerului și trimite o invitație nouă (valabilă 7 zile, funcționează o singură dată). Frizerul instalează aplicația pe noul telefon și atinge linkul.</p>
+      </details>
+
+      <details>
+        <summary>Ce se întâmplă dacă nu există internet?</summary>
+        <p>Agenda afișează ultima stare cunoscută și nu se pot adăuga programări.</p>
+      </details>
+
+      <details>
+        <summary>Cât timp sunt păstrate datele mele?</summary>
+        <p>Programările și cheltuielile 24 de luni; datele clienților cât timp sunteți abonat. Dacă abonamentul se încheie, datele sunt șterse după 180 de zile. Consultați <a href="/barbernote/privacy#team">Politica de confidențialitate</a>.</p>
+      </details>
+
+      <details>
+        <summary>Cum îmi șterg datele Team?</summary>
+        <p>Poate face acest lucru doar managerul: <strong>Setări → Cont și date → „Șterge linkul meu, conexiunea Google și datele Team” (pe iPhone: „conexiunea Apple”)</strong>. Înregistrările dumneavoastră sunt descărcate ca fișier înainte de orice ștergere. Se șterg programările, clienții, cheltuielile, numele și fotografiile frizerilor, iar autentificările și sesiunile web ale frizerilor se încheie. Anulați abonamentul separat, în magazin.</p>
+        <p>Dacă nu mai aveți aplicația, cereți-ne prin e-mail sau formular (vedeți <a href="#delete-account">Ștergeți linkul și contul</a>). În acest fel nu se creează fișier de copie. Un frizer care are o întrebare despre propriile date poate întreba salonul sau pe noi.</p>
+      </details>
+
+      <details>
+        <summary>Poate salonul să combine Android și iPhone?</summary>
+        <p>Da. Dacă managerul schimbă platforma, contactați-ne și vă mutăm linkul.</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>Ștergeți linkul și contul BarberNote</h2>
+      <p>Pentru un singur frizer, BarberNote nu are conturi pentru agendă: programările, clienții și înregistrările de casă se află doar pe telefonul dumneavoastră (pentru planurile Team, vedeți mai jos <a href="#delete-team">Echipă</a>). Dacă folosiți Programările online, linkul de rezervări și legătura lui cu contul Google (pe Android) sau contul Apple (pe iPhone) sunt stocate pe serverul nostru. Le puteți șterge oricând — în aplicație sau cerându-ne nouă.</p>
+
+      <h3>Ștergere în aplicație</h3>
+      <ol>
+        <li>Deschideți BarberNote și mergeți la <span class="ui">Setări → Programări online</span>.</li>
+        <li>Derulați până jos și atingeți <span class="ui">„Ștergeți linkul și conexiunea Google”</span> (pe iPhone: <span class="ui">„Ștergeți linkul și conexiunea Apple”</span>).</li>
+        <li>Confirmați cu <span class="ui">Ștergeți</span>. Veți vedea „Linkul a fost șters.”</li>
+      </ol>
+
+      <h3>Ștergere fără aplicație</h3>
+      <p>Dacă nu mai aveți aplicația, trimiteți-ne o cerere:</p>
+      <ul>
+        <li>folosiți <a href="#support-form" data-topic="delete">formularul de mai jos</a> și alegeți subiectul <span class="ui">„Ștergeți linkul / contul meu”</span>, sau</li>
+        <li>scrieți-ne la <a class="support-email" href="#">support@elolabs.app</a>.</li>
+      </ul>
+      <p>Includeți numele linkului (de exemplu <em>book.elolabs.app/b/your-shop</em>). Pentru a ne asigura că cererea vine de la proprietarul linkului, vom trimite un mesaj WhatsApp la numărul de telefon al salonului afișat pe pagina de rezervări și vă vom cere confirmarea. Ștergem linkul în 7 zile după ce confirmați.</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">Solicitați ștergerea →</a>
+
+      <h3>Ce se șterge</h3>
+      <ul>
+        <li>Linkul de rezervări și tot ce conține: numele salonului, telefonul, adresa, programul, serviciile și prețurile.</li>
+        <li>Conexiunea cu contul Google sau Apple.</li>
+        <li>Datele de programări online: orele ocupate, setările de aprobare a clienților, tokenul de notificări și identificatorii abonamentului.</li>
+        <li>Programările online ale clienților, inclusiv numele și numerele lor de telefon. Clienții nu mai pot deschide linkul dumneavoastră sau programările lor online.</li>
+      </ul>
+
+      <h3>Ce se păstrează</h3>
+      <ul>
+        <li><strong>Numele linkului</strong> (și orice nume anterioare) este păstrat pe o listă blocată, fără date personale, astfel încât nimeni altcineva să nu vă poată prelua linkul și primi clienții. Nu poate fi refolosit — nici de dumneavoastră.</li>
+        <li><strong>Agenda dumneavoastră</strong> (frizeri individuali fără plan Team) — programări, clienți, notițe, casă — nu ajunge niciodată pe serverul nostru, deci nu o deținem. Rămâne pe telefon până o ștergeți acolo (Setări → „Ștergeți toate datele”) sau dezinstalați aplicația.</li>
+      </ul>
+
+      <h3 id="delete-team">Echipă</h3>
+      <ul>
+        <li><strong>În aplicație (manager):</strong> mergeți la <span class="ui">Setări → Cont și date → „Șterge linkul meu, conexiunea Google și datele Team”</span> (pe iPhone: <span class="ui">„…conexiunea Apple…”</span>). Înregistrările sunt descărcate mai întâi ca fișier, apoi șterse.</li>
+        <li><strong>Ce se șterge:</strong> programările, clienții, cheltuielile, numele și fotografiile frizerilor. Autentificările și sesiunile web ale frizerilor se încheie. Numele linkului rămâne pe o listă blocată și nu poate fi refolosit.</li>
+        <li><strong>Fără aplicație:</strong> formularul sau e-mailul de mai sus funcționează și pentru Team. Confirmăm proprietatea printr-un mesaj WhatsApp la numărul de telefon al salonului și ștergem în 7 zile după ce confirmați. În acest fel nu se creează fișier de copie.</li>
+        <li><strong>Abonament:</strong> anulați-l separat, în magazin. Ștergerea nu îl anulează.</li>
+        <li><strong>Cine poate cere:</strong> doar managerul poate cere ștergerea. Un frizer poate contacta salonul sau pe noi în legătură cu propriile date.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>Abonamentul continuă.</strong> Ștergerea linkului nu vă anulează abonamentul. Pentru a nu mai plăti, anulați-l în Google Play sau App Store (vedeți mai sus „Cum îmi anulez abonamentul?”).</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">Trimiteți-ne un mesaj</div>
+      <p class="form-sub">Nu găsiți răspunsul mai sus? Suntem aici să vă ajutăm.</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">Numele dumneavoastră</label>
+          <input type="text" id="name" name="name" placeholder="Ion Popescu" required />
+        </div>
+        <div class="field">
+          <label for="email">Adresa de e-mail</label>
+          <input type="email" id="email" name="email" placeholder="dvs@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">Subiect</label>
+          <select id="topic" name="topic">
+            <option value="bug">Raportare eroare</option>
+            <option value="billing">Facturare / Abonament</option>
+            <option value="feature">Solicitare funcție</option>
+            <option value="delete">Ștergeți linkul / contul meu</option>
+            <option value="other">Altele</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Mesaj</label>
+          <textarea id="message" name="message" placeholder="Descrieți problema sau întrebarea..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Trimiteți mesajul →</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ Mesaj trimis! Vă răspundem în 1–2 zile lucrătoare.</div>
+
+      <p class="direct-email">Sau scrieți-ne direct la <a id="support-email-link" href="#">support@elolabs.app</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">Politica de confidențialitate</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"Se trimite...","send":"Trimiteți mesajul →","err":"Ceva nu a mers bine. Scrieți-ne direct la support@elolabs.app","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>

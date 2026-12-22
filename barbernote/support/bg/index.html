@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Поддръжка — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'bg', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">← BarberNote</a>
+    <span class="nav-brand">Поддръжка</span>
+    <details class="lang-switch"><summary aria-label="Език"><span aria-hidden="true">🌐</span> <span lang="bg">Български</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg" aria-current="true">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">Помощен център</div>
+    <h1>Как можем да ви помогнем?</h1>
+    <p class="sub">Прегледайте често задаваните въпроси по-долу или ни изпратете съобщение. Обикновено отговаряме до 1–2 работни дни.</p>
+
+    <div class="delete-notice">
+      <span>Искате ли да изтриете линка си за онлайн резервации и профила си?</span>
+      <a href="#delete-account">Изтрийте линка и профила си ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">Често задавани въпроси</div>
+
+      <details>
+        <summary>BarberNote наистина ли е безплатен?</summary>
+        <p>Да. Имате безплатен пробен период за 150 часа с пълен достъп до дневника, клиентите, касата и отчетите — без срок и без кредитна карта. След като използвате пробния период, BarberNote Pro премахва ограничението за часове. Темите, езиците и резервното копие остават безплатни за всички. Онлайн резервациите, вашият личен линк за резервации, са част от абонамента Pro + Online.</p>
+      </details>
+
+      <details>
+        <summary>Данните ми поверителни и защитени ли са?</summary>
+        <p>За самостоятелен бръснар (без план Team) дневникът ви — часове, клиенти, бележки и касови записи — се съхранява само на вашето устройство. Ние никога не го получаваме и не го споделяме с никого, а тези функции работят без интернет. Плановете Team съхраняват споделените записи на салона на нашите сървъри.</p>
+        <p>Ако използвате онлайн резервации, на нашия сървър се съхранява само това, което е нужно на линка ви за резервации: данните и услугите на салона ви, заетите часове във вашия дневник (само часове, без имена) и резервациите, които клиентите правят през линка ви. За подробности вижте нашата <a href="/barbernote/privacy">Политика за поверителност</a>.</p>
+      </details>
+
+      <details>
+        <summary>Нужна ли ми е интернет връзка, за да използвам BarberNote?</summary>
+        <p>Не за дневника, ако работите сами (плановете Team изискват връзка). Часовете, клиентите, касовите записи и отчетите ви се съхраняват на устройството и работят без интернет.</p>
+        <p>Интернет връзка ви трябва, за да купите или възстановите абонамент, и за онлайн резервациите: линкът ви за резервации работи на нашия сървър, а приложението се нуждае от връзка, за да получава нови онлайн резервации и да поддържа актуални свободните ви часове. Ако приложението не може да достигне сървъра ни, дневникът показва „Няма връзка: онлайн резервациите не се обновяват“.</p>
+      </details>
+
+      <details>
+        <summary>Как да възстановя покупка?</summary>
+        <p>Ако сте преинсталирали приложението или сте сменили устройството, отворете екрана за абонамента и докоснете „Възстанови покупки“. Абонаментът ви се възстановява през магазина, от който сте го купили — профила ви в Apple на iPhone или профила ви в Google Play на Android. Имайте предвид, че абонамент, купен на една платформа, не може да се прехвърли на другата. Ако използвате онлайн резервации, вижте по-долу „Смених телефона си или преинсталирах приложението“.</p>
+      </details>
+
+      <details>
+        <summary>Как да откажа абонамента си?</summary>
+        <p>Абонаментите (Pro, Pro + Online и Team) се управляват от магазина, от който сте ги купили. Достъпът ви остава до края на платения период.</p>
+        <ul>
+          <li><strong>Android:</strong> отворете Google Play → докоснете снимката на профила си → Плащания и абонаменти → Абонаменти → BarberNote → Отказване от абонамента.</li>
+          <li><strong>iPhone:</strong> отворете Настройки → докоснете името си → Абонаменти → BarberNote → Отмяна на абонамента.</li>
+        </ul>
+        <p>Деинсталирането на приложението или изтриването на линка ви за резервации не отказва абонамента ви.</p>
+      </details>
+
+      <details>
+        <summary>Как да направя резервно копие на данните си?</summary>
+        <p>Отидете в Настройки → Резервно копие → Създай копие. Данните на салона ви се записват като JSON файл и се отваря менюто за споделяне на устройството, за да можете да го изпратите на себе си във WhatsApp, да го запазите в облака си или да го пазите в локалната памет. Стъпките са еднакви на iPhone и Android. Настройки показва и датата на последното ви копие, а дневникът ви напомня, ако е минал месец.</p>
+      </details>
+
+      <details>
+        <summary>Как да възстановя данните си от резервно копие?</summary>
+        <p>Отидете в Настройки → Резервно копие → Възстанови от копие, след което изберете файла с копието от устройството си. Преди да се промени каквото и да е, BarberNote ви показва датата на файла и колко клиенти, часове и записи за разходи съдържа. Текущите ви записи се заменят с копието, затова ако не сте сигурни, първо направете ново копие. Възстановяването не засяга абонамента ви Pro.</p>
+      </details>
+
+      <details>
+        <summary>Мога ли да записвам часове на всеки 15 минути?</summary>
+        <p>Да. Отидете в Настройки → Интервал между часовете и изберете 15 или 30 минути — което е по-подходящо за салона ви. Продължителността на всеки час следва услугите ви, така че по-дългите услуги заемат нужното място в дневника.</p>
+      </details>
+
+      <details>
+        <summary>Приложението е на грешен език. Как да го сменя?</summary>
+        <p>Отидете в Настройки → Език и изберете предпочитания език. BarberNote поддържа 20 езика: Türkçe, English, Español, Français, Português, Italiano, Polski, Bahasa Indonesia, العربية, Tiếng Việt, ไทย, हिन्दी, Русский, Български, Magyar, Deutsch, Nederlands, Svenska, Ελληνικά и Română. Страницата ви за онлайн резервации е достъпна на същите 20 езика.</p>
+      </details>
+
+      <details>
+        <summary>Какви са седмичните и месечните известия?</summary>
+        <p>Ако разрешите известията, BarberNote ви изпраща кратка справка всеки понеделник и в първия ден на всеки месец — с броя завършени часове, приходите, бакшишите, разходите и нетната печалба за периода.</p>
+      </details>
+
+      <div class="faq-title sub-title">Онлайн резервации</div>
+
+      <details>
+        <summary>Какво са онлайн резервациите?</summary>
+        <p>С абонамента Pro + Online получавате собствен линк за резервации (например book.elolabs.app/b/your-shop). Споделете го в Instagram, WhatsApp или като QR код. Клиентите го отварят в браузъра, виждат свободните ви часове ден по ден в рамките на работното ви време и резервират — без да инсталират приложение и без да създават профил. Резервацията попада във вашия дневник и получавате известие. Няма комисиона или такса за резервация.</p>
+        <p>Онлайн резервациите работят както на iPhone, така и на Android. За да ги настроите, отидете в Настройки → Онлайн резервации.</p>
+      </details>
+
+      <details>
+        <summary>Мога ли да одобрявам резервациите на някои клиенти, преди да бъдат потвърдени?</summary>
+        <p>Да. По подразбиране всеки клиент може да резервира веднага. Отворете картата на клиент и изключете „Може да запазва веднага“: онлайн резервациите на този клиент тогава чакат вашето одобрение в дневника. Ако не отговорите, заявката изтича 30 минути преди часа (или след 24 часа, което настъпи по-рано).</p>
+      </details>
+
+      <details>
+        <summary>Какво става с линка ми, ако абонаментът ми изтече?</summary>
+        <p>Страницата ви остава активна, но спира да приема нови резервации: клиентите виждат „Онлайн резервациите в момента не са налични“ с вашите бутони за обаждане и WhatsApp. Съществуващите резервации не се отменят. Линкът ви остава запазен за вас и проработва отново веднага щом се абонирате повторно. Останалата част от BarberNote продължава да работи както преди.</p>
+      </details>
+
+      <details>
+        <summary>Смених телефона си или преинсталирах приложението. Как да си върна линка?</summary>
+        <p>Инсталирайте BarberNote и се уверете, че профилът в магазина на телефона ви е този, с който сте се абонирали.</p>
+        <ul>
+          <li><strong>Автоматично:</strong> докато абонаментът ви Pro + Online е активен, BarberNote намира линка ви чрез абонамента и го премества на новия телефон — обикновено без да правите нищо. Ще видите „Линкът ви е преместен на този телефон.“ на екрана Онлайн резервации.</li>
+          <li><strong>С вашия профил в Google:</strong> ако линкът не се върне сам, отидете в Настройки → Онлайн резервации и докоснете „Продължете с Google“. Изберете профила в Google, който сте използвали при създаването на линка. Ако видите „Към този профил не е свързан линк“, изберете друг профил в Google на телефона си.</li>
+          <li><strong>На iPhone</strong> продължете вместо това с Apple, като използвате профила в Apple, с който сте създали линка.</li>
+          <li><strong>Ако абонаментът ви не бъде намерен,</strong> докоснете „Възстанови моя линк“ на екрана Онлайн резервации (или „Възстанови покупки“ на екрана за абонамента).</li>
+        </ul>
+        <p>Линкът ви се премества на новия телефон; старият телефон вече не може да го управлява. Преместването на линк между iPhone и Android не се поддържа автоматично — <a href="#support-form">свържете се с нас</a> и ще ви помогнем.</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">Team</div>
+      <p class="faq-intro">Team е за салони с повече от един бръснар: споделен дневник, един линк за онлайн резервации и отделен календар за всеки бръснар. Team изисква интернет връзка.</p>
+
+      <details>
+        <summary>1. Изберете план и го купете</summary>
+        <ol>
+          <li>Докоснете <strong>Настройки</strong> в долната лента, после реда <strong>Team</strong>.</li>
+          <li>Изберете раздела <strong>Team</strong> горе.</li>
+          <li>Изберете <strong>Месец</strong> или <strong>Година</strong>.</li>
+          <li>Изберете план: <strong>Team 5 + Online</strong> (до 5 бръснари, включително управителя) или <strong>Team 10 + Online</strong> (до 10 бръснари).</li>
+          <li>Докоснете <strong>Продължи</strong> и потвърдете на екрана за плащане на магазина.</li>
+        </ol>
+        <p><strong>Забележка:</strong> плащането се удържа от профила в магазина, избран на телефона ви (Google Play или App Store). Абонаментът се подновява автоматично; отказвате го от екрана за абонаменти на магазина.</p>
+      </details>
+
+      <details>
+        <summary>2. Настройте линка си за онлайн резервации</summary>
+        <ol>
+          <li>Когато покупката приключи, приложението само отваря екрана Онлайн резервации.</li>
+          <li>Докоснете <strong>Продължете с Google</strong> (на iPhone — <strong>Продължете с Apple</strong>) и изберете профила си. Линкът е свързан с този профил, затова остава ваш, ако смените телефона.</li>
+          <li>Въведете име на линка (например <em>classic-cuts</em>) и запазете. Адресът ви ще изглежда така: <em>book.elolabs.app/b/classic-cuts</em>.</li>
+        </ol>
+        <p>Ако вече имате линк, тази стъпка се пропуска и линкът ви остава същият.</p>
+      </details>
+
+      <details>
+        <summary>3. Преместете салона си към Team</summary>
+        <ol>
+          <li>Когато линкът е настроен, екранът <strong>„Салонът Ви преминава към Team“</strong> се отваря сам. Клиентите, часовете и разходите ви се преместват в споделения дневник; записите на телефона ви не се изтриват.</li>
+          <li>Докоснете <strong>Започни прехвърлянето</strong>.</li>
+          <li>Първо се създава файл с резервно копие: в менюто за споделяне изберете Drive (или Gmail) и го запазете за себе си.</li>
+          <li>Изчакайте екранът <strong>„Данните Ви се прехвърлят в екипа“</strong> да приключи. Не затваряйте приложението.</li>
+        </ol>
+        <p>Ако екранът не се отвори или прехвърлянето спре по средата, няма проблем: можете да продължите от там, докъдето сте стигнали, от оранжевата кутия <strong>Team 5 + Online · Довърши прехвърлянето</strong> най-горе в Настройки или от лентата <strong>„Прехвърлянето към Team е на пауза · Продължи“</strong> в Дневника.</p>
+      </details>
+
+      <details>
+        <summary>4. Екранът Екип и списъкът Първи стъпки</summary>
+        <ol>
+          <li>Долната лента вече е <strong>Дневник · Клиенти · Екип · Отчети · Настройки</strong>. Отворете раздела <strong>Екип</strong>.</li>
+          <li>Горе се появява брояч като <strong>„1 / 5 бръснари“</strong> (добавени бръснари / лимит на плана).</li>
+          <li>Кутията <strong>Първи стъпки</strong> има четири точки: <strong>Проверете онлайн връзката си</strong> · <strong>Добавете бръснарите си</strong> · <strong>Проверете часовете</strong> · <strong>Проверете услугите</strong>.</li>
+          <li>Докосването на точка отваря съответния екран. Когато работата е свършена, получава зелена отметка; щом и четирите са готови, списъкът изчезва.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. Добавяне и канене на бръснари</summary>
+        <p>Бръснар може да бъде добавен, без да има приложението: първо въведете името му и изпратете поканата по-късно.</p>
+        <ol>
+          <li>Отворете раздела <strong>Екип</strong> и докоснете <strong>Добави бръснар</strong>.</li>
+          <li>Въведете <strong>Име на бръснаря</strong> и докоснете <strong>Добави</strong>. Бръснарят се появява в списъка и броячът се увеличава (например 2 / 5).</li>
+          <li>Докоснете реда на бръснаря в списъка <strong>Бръснари</strong>. На страницата му ще намерите: <strong>Име</strong> и <strong>Снимка</strong> (снимката се показва, когато клиентите избират бръснар) · <strong>Изпрати покана</strong> · <strong>Приема онлайн резервации</strong> (когато е изключено, бръснарят не се показва на страницата за клиенти) · <strong>Ползвай часовете на салона</strong> (изключете, за да зададете на бръснаря отделни дни и часове; той не може да излиза извън работното време на салона) · <strong>Редовна почивка</strong> · <strong>Откачи телефона му</strong> и <strong>Деактивирай</strong> (червено).</li>
+          <li>Докоснете <strong>Изпрати покана</strong>. Отваря се готово съобщение с линковете към магазините за iPhone и Android и указание да докоснат линка за покана след инсталирането. Изпратете го през WhatsApp или друго приложение.</li>
+        </ol>
+        <ul>
+          <li>Линкът за покана важи 7 дни, работи веднъж и не изисква парола.</li>
+          <li><strong>Забележка:</strong> ако го изпращате по имейл, проверете дали съобщението наистина е излязло от „Изходящи“. WhatsApp е по-сигурен.</li>
+          <li>Списъкът показва състоянието на всеки бръснар: <strong>Изпратена покана</strong>, <strong>Присъединил се</strong> или <strong>Без приложение</strong>. Ако поканата е изтекла, изпратете я отново от същото място.</li>
+          <li><strong>Работя и като бръснар:</strong> ако вие, управителят, също приемате клиенти, заемате едно място за бръснар. Ако сте само собственик или управлявате салона, изключете <strong>„Работя и като бръснар“</strong> в настройките на Team; тогава можете да добавите 5 бръснари в плана за 5 бръснари. (Ако имате предстоящи часове, първо ще бъдете помолени да ги прехвърлите.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Какво прави бръснарят (на своя телефон)</summary>
+        <ol>
+          <li>Бръснарят инсталира BarberNote на телефона си и докосва линка в съобщението.</li>
+          <li>Отваря се екранът за присъединяване: ако името е вярно, докосва <strong>Присъедини се</strong>; ако поканата е стигнала до грешен човек — <strong>„Не съм …“</strong>.</li>
+          <li>Разрешава известията, за да научава за нови часове.</li>
+          <li>Долната му лента е <strong>Дневник · Клиенти · Моят отчет · Настройки</strong>. В Дневника превключвателят <strong>Аз | Екип</strong> показва само неговите часове или тези на всички.</li>
+          <li>За да напусне, отива в <strong>Настройки → Напускане на екипа</strong>.</li>
+        </ol>
+        <ul>
+          <li>Всеки бръснар е влязъл само на един телефон.</li>
+          <li>Бръснарите не са длъжни да използват приложението. Можете да следите часовете им на споделеното устройство на рецепцията, а когато клиентът пристигне, да го насочите към бръснаря, който не използва приложението.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Вход от компютър или таблет</summary>
+        <p>Таблет на рецепцията или компютърът на салона не се нуждаят от приложението: влизате през браузъра.</p>
+        <ol>
+          <li>На телефона на управителя отворете раздела <strong>Екип</strong>, после <strong>Вход през уеб</strong> → <strong>Компютър и таблет</strong>.</li>
+          <li>Изберете типа: <strong>Споделено устройство (рецепция)</strong> или <strong>Вход за управител</strong>. Дайте име на устройството (например „Таблет на рецепцията“) и изберете продължителността на сесията (от 3 до 12 месеца).</li>
+          <li>Докоснете <strong>Вземи код</strong>. Кодът важи 10 минути и работи веднъж.</li>
+          <li>На компютъра или таблета отворете <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> в браузъра и въведете кода.</li>
+        </ol>
+        <ul>
+          <li><strong>Споделено устройство</strong> (до 2): вижда дневника на целия екип, добавя часове, променя часа на онлайн резервации, премества час при друг бръснар, приема плащане и записва разходи. Отчетите и настройките на управителя са затворени.</li>
+          <li><strong>Вход за управител</strong> (до 3): вашият собствен компютър или таблет, с отчети и настройки.</li>
+          <li>Сесиите са изброени по име. Като управител можете по всяко време да затворите сесия от разстояние от <strong>Екип → Вход през уеб</strong> (полезно за забравено устройство).</li>
+          <li>Компютърът не получава push известия; за тях използвайте приложението.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Записвайте разходи</summary>
+        <p>Само управителят и споделеното устройство могат да записват разходи; бръснарите не могат.</p>
+        <ul>
+          <li><strong>На споделеното устройство</strong>: в долната лента отворете <strong>Меню → Разходи → + Добави разход</strong>. Попълнете <strong>Дата</strong>, <strong>Категория</strong> (Консумативи / Постоянни / Оборудване / Други), <strong>Име на разход</strong> и <strong>Сума</strong>, после докоснете <strong>Запази</strong>. Датата и сумата са задължителни. Същият прозорец показва последните 3 месеца; споделеното устройство вижда само разходите, въведени на споделени устройства.</li>
+          <li><strong>Управител</strong>: в раздела <strong>Отчети</strong> докоснете кутията <strong>Разходи</strong>, за да отворите списъка с разходи. <strong>+ Добави разход</strong> на кутията води направо към нов разход.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Настройки: какво къде е?</summary>
+        <ul>
+          <li><strong>Настройки на Team</strong> (в раздела Екип): Бръснарите виждат дневниците си · Бръснарите виждат телефоните на клиентите (изключено по подразбиране) · Бръснарите виждат собствения си приход · Работя и като бръснар · Известявай ме за онлайн резервациите на другите бръснари (изключено по подразбиране).</li>
+          <li><strong>Работно време</strong> (в Настройки): часове за всеки ден и <strong>Временно затваряне</strong> за празници и специални дни. В тези дни онлайн резервациите са затворени; съществуващите часове не се отменят.</li>
+          <li><strong>Услуги и цени</strong> (в Настройки): име на услугата, цена и продължителност.</li>
+          <li><strong>Онлайн резервации</strong> (в Настройки): дали клиентът избира бръснаря, или салонът го определя, с какво предизвестие се резервира и часовете за резервации.</li>
+          <li><strong>Отчети</strong>: за всеки бръснар — заетост, отработени дни и часове, дял на онлайн резервациите и неявявания.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Премахване на бръснар</summary>
+        <ol>
+          <li>На телефона на управителя отворете раздела <strong>Екип</strong>.</li>
+          <li>Докоснете реда на бръснаря в списъка <strong>Бръснари</strong>.</li>
+          <li>На страницата му докоснете червения бутон <strong>Деактивирай</strong>. Предстоящите му часове се прехвърлят на друг бръснар; минали часове остават при него.</li>
+          <li>Неактивният бръснар е скрит от дневника и страницата за клиенти. За да го изтриете завинаги, отворете <strong>Неактивни бръснари</strong> в раздела Екип, изберете бръснаря и докоснете <strong>Изтрий</strong>.</li>
+        </ol>
+        <p>Ако бръснар напусне екипа от собствения си телефон, в списъка се показва като <strong>Без приложение</strong> и запазва мястото си във вашия план, докато не го премахнете.</p>
+      </details>
+
+      <details>
+        <summary>11. Смяна на план и край на абонамента</summary>
+        <ul>
+          <li>Надграждането от 5 на 10 влиза в сила веднага. Когато слизате от 10 на 5, промяната започва в края на текущия период, а бръснарите над лимита от 5 (никога управителят) автоматично стават неактивни.</li>
+          <li>Ако абонаментът изтече, дневникът става само за четене и онлайн линкът спира да приема нови резервации. На всеки раздел се появява червена кутия: <strong>Подновете абонамента</strong> · <strong>Продължете като самостоятелен бръснар</strong> · <strong>Изтеглете записите от Team като файл</strong>. Бръснарите виждат часовете си, но не могат да променят нищо.</li>
+          <li><strong>Продължете като самостоятелен бръснар</strong>: вашите собствени часове, всички клиенти и разходите идват на телефона ви. Часовете на другите бръснари остават само в изтегления Excel файл.</li>
+          <li>Ако подновите, продължавате от там, докъдето сте стигнали. Ако не, записите от Team се изтриват след 180 дни.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">Често задавани въпроси за Team</div>
+
+      <details>
+        <summary>Каква е разликата между Team и Pro + Online?</summary>
+        <p>Team е за повече от един бръснар: споделен дневник и един линк за резервации, в който клиентите могат да избират бръснар.</p>
+      </details>
+
+      <details>
+        <summary>Бръснарите плащат ли?</summary>
+        <p>Не. Само управителят купува абонамента.</p>
+      </details>
+
+      <details>
+        <summary>Ами ако бръснар няма приложението?</summary>
+        <p>Добавете го по име. Вие или споделеното устройство въвеждате часовете му, а поканата можете да изпратите по-късно.</p>
+      </details>
+
+      <details>
+        <summary>Линкът за покана не работи или е изтекъл.</summary>
+        <p>Изпратете го отново от реда на бръснаря. Важи 7 дни и работи веднъж.</p>
+      </details>
+
+      <details>
+        <summary>Кой бръснар получава клиентът?</summary>
+        <p>Зависи от настройката ви за Онлайн резервации: или клиентът избира, или салонът определя.</p>
+      </details>
+
+      <details>
+        <summary>Защо не мога да изтрия бръснар веднага?</summary>
+        <p>Първо докоснете <strong>Деактивирай</strong>, после го <strong>Изтрий</strong> от списъка с неактивни бръснари.</p>
+      </details>
+
+      <details>
+        <summary>Планът ми е пълен.</summary>
+        <p>Надградете плана си или премахнете бръснар, от когото вече нямате нужда. Ако сте управител и не подстригвате, изключете <strong>„Работя и като бръснар“</strong>.</p>
+      </details>
+
+      <details>
+        <summary>Смених телефона си.</summary>
+        <p><strong>Управител:</strong> инсталирайте приложението на новия телефон, завършете стъпките за добре дошли и използвайте същия профил в магазина (абонаментът ви трябва да е активен). Линкът ви и Team обикновено се връщат автоматично; ако не, отидете в <strong>Настройки → Онлайн резервации</strong> и докоснете <strong>Възстанови моя линк</strong> или продължете с Google или Apple. Старият телефон губи достъп.</p>
+        <p>Ако преминавате от Android към iPhone (или обратно), абонамент не може да се прехвърля между платформи. <a href="#support-form">Свържете се с нас</a> и ще преместим линка ви; не създавайте нов.</p>
+        <p><strong>Бръснар:</strong> управителят докосва <strong>Откачи телефона му</strong> на страницата на бръснаря и изпраща нова покана (важи 7 дни, работи веднъж). Бръснарят инсталира приложението на новия телефон и докосва линка.</p>
+      </details>
+
+      <details>
+        <summary>Ами ако няма интернет?</summary>
+        <p>Дневникът показва последното известно състояние и не могат да се добавят часове.</p>
+      </details>
+
+      <details>
+        <summary>Колко дълго се пазят данните ми?</summary>
+        <p>Часовете и разходите — 24 месеца; записите за клиенти — докато сте абонирани. Ако абонаментът изтече, данните се изтриват след 180 дни. Вижте нашата <a href="/barbernote/privacy#team">Политика за поверителност</a>.</p>
+      </details>
+
+      <details>
+        <summary>Как да изтрия данните си от Team?</summary>
+        <p>Само управителят може: <strong>Настройки → Акаунт и данни → „Изтрий моя линк, връзката с Google и данните ми в Team“ (на iPhone: „връзката с Apple“)</strong>. Записите ви се изтеглят като файл, преди да бъде изтрито каквото и да е. Часовете, клиентите, разходите, както и имената и снимките на бръснарите се изтриват, а входовете и уеб сесиите на бръснарите приключват. Откажете абонамента си отделно в магазина.</p>
+        <p>Ако вече нямате приложението, поискайте от нас по имейл или формата (вижте <a href="#delete-account">Изтрийте линка и профила си</a>). По този начин не се създава файл с резервно копие. Бръснар, който има въпрос за собствените си данни, може да попита салона или нас.</p>
+      </details>
+
+      <details>
+        <summary>Може ли салонът да комбинира Android и iPhone?</summary>
+        <p>Да. Ако управителят смени платформата, свържете се с нас и ще преместим линка ви.</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>Изтрийте линка и профила си в BarberNote</h2>
+      <p>За самостоятелен бръснар BarberNote няма профили за дневника: часовете, клиентите и касовите ви записи са само на телефона ви (за плановете Team вижте <a href="#delete-team">Team</a> по-долу). Ако използвате онлайн резервации, линкът ви за резервации и връзката му с вашия профил в Google (на Android) или профил в Apple (на iPhone) се съхраняват на нашия сървър. Можете да ги изтриете по всяко време — в приложението или като поискате от нас.</p>
+
+      <h3>Изтриване в приложението</h3>
+      <ol>
+        <li>Отворете BarberNote и отидете в <span class="ui">Настройки → Онлайн резервации</span>.</li>
+        <li>Превъртете до дъното и докоснете <span class="ui">„Изтрий линка и връзката с Google“</span> (на iPhone: <span class="ui">„Изтрий линка и връзката с Apple“</span>).</li>
+        <li>Потвърдете с <span class="ui">Изтрий</span>. Ще видите „Линкът ви е изтрит.“</li>
+      </ol>
+
+      <h3>Изтриване без приложението</h3>
+      <p>Ако вече нямате приложението, изпратете ни заявка:</p>
+      <ul>
+        <li>използвайте <a href="#support-form" data-topic="delete">формата по-долу</a> и изберете темата <span class="ui">„Изтрий моя линк / профил“</span>, или</li>
+        <li>пишете на <a class="support-email" href="#">support@elolabs.app</a>.</li>
+      </ul>
+      <p>Моля, посочете името на линка си (например <em>book.elolabs.app/b/your-shop</em>). За да се уверим, че заявката идва от собственика на линка, ще изпратим съобщение във WhatsApp на телефонния номер на салона, показан на страницата ви за резервации, и ще ви помолим да потвърдите. Изтриваме линка ви до 7 дни след вашето потвърждение.</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">Заяви изтриване →</a>
+
+      <h3>Какво се изтрива</h3>
+      <ul>
+        <li>Вашият линк за резервации и всичко по него: име на салона, телефон, адрес, работно време, услуги и цени.</li>
+        <li>Връзката с вашия профил в Google или Apple.</li>
+        <li>Вашите данни за онлайн резервации: заети часове, настройки за одобрение на клиенти, токен за известия и идентификатори на абонамента.</li>
+        <li>Онлайн резервациите на клиентите ви, включително имената и телефонните им номера. Клиентите вече не могат да отварят линка ви или своите онлайн резервации.</li>
+      </ul>
+
+      <h3>Какво се запазва</h3>
+      <ul>
+        <li><strong>Името на линка ви</strong> (и всички предишни имена) се пази в заключен списък, без каквито и да било лични данни, за да не може никой друг да вземе линка ви и да получава клиентите ви. То не може да се използва отново — дори от вас.</li>
+        <li><strong>Вашият дневник</strong> (самостоятелни бръснари без план Team) — часове, клиенти, бележки, каса — никога не достига до нашия сървър, затова не го държим. Остава на телефона ви, докато го изтриете там (Настройки → „Нулирай всички данни“) или деинсталирате приложението.</li>
+      </ul>
+
+      <h3 id="delete-team">Team</h3>
+      <ul>
+        <li><strong>В приложението (управител):</strong> отидете в <span class="ui">Настройки → Акаунт и данни → „Изтрий моя линк, връзката с Google и данните ми в Team“</span> (на iPhone: <span class="ui">„…връзката с Apple…“</span>). Записите ви първо се изтеглят като файл, после се изтриват.</li>
+        <li><strong>Какво се изтрива:</strong> часове, клиенти, разходи, както и имена и снимки на бръснарите. Входовете и уеб сесиите на бръснарите приключват. Името на линка остава в заключен списък и не може да се използва отново.</li>
+        <li><strong>Без приложението:</strong> формата или имейлът по-горе важат и за Team. Потвърждаваме собствеността със съобщение във WhatsApp на телефонния номер на салона и изтриваме до 7 дни след вашето потвърждение. По този начин не се създава файл с резервно копие.</li>
+        <li><strong>Абонамент:</strong> откажете го отделно в магазина. Изтриването не го отказва.</li>
+        <li><strong>Кой може да поиска:</strong> само управителят може да поиска изтриване. Бръснар може да се обърне към салона или към нас относно собствените си данни.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>Абонаментът ви продължава.</strong> Изтриването на линка не отказва абонамента ви. За да спрете да плащате, откажете го в Google Play или App Store (вижте „Как да откажа абонамента си?“ по-горе).</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">Изпратете ни съобщение</div>
+      <p class="form-sub">Не намирате отговора по-горе? Тук сме, за да помогнем.</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">Вашето име</label>
+          <input type="text" id="name" name="name" placeholder="Иван Иванов" required />
+        </div>
+        <div class="field">
+          <label for="email">Имейл адрес</label>
+          <input type="email" id="email" name="email" placeholder="vie@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">Тема</label>
+          <select id="topic" name="topic">
+            <option value="bug">Съобщение за грешка</option>
+            <option value="billing">Фактуриране / Абонамент</option>
+            <option value="feature">Предложение за функция</option>
+            <option value="delete">Изтрий моя линк / профил</option>
+            <option value="other">Друго</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Съобщение</label>
+          <textarea id="message" name="message" placeholder="Опишете проблема или въпроса си..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Изпрати съобщение →</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ Съобщението е изпратено! Ще ви отговорим до 1–2 работни дни.</div>
+
+      <p class="direct-email">Или пишете директно на <a id="support-email-link" href="#">support@elolabs.app</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">Политика за поверителност</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"Изпращане...","send":"Изпрати съобщение →","err":"Нещо се обърка. Моля, пишете директно на support@elolabs.app","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>

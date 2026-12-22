@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayuda — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'es', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">← BarberNote</a>
+    <span class="nav-brand">Ayuda</span>
+    <details class="lang-switch"><summary aria-label="Idioma"><span aria-hidden="true">🌐</span> <span lang="es">Español</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es" aria-current="true">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">Centro de ayuda</div>
+    <h1>¿En qué podemos ayudarle?</h1>
+    <p class="sub">Consulte las preguntas frecuentes de abajo o envíenos un mensaje. Normalmente respondemos en 1–2 días laborables.</p>
+
+    <div class="delete-notice">
+      <span>¿Quiere eliminar su enlace de reservas online y su cuenta?</span>
+      <a href="#delete-account">Elimine su enlace y su cuenta ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">Preguntas frecuentes</div>
+
+      <details>
+        <summary>¿BarberNote es realmente gratis?</summary>
+        <p>Sí. Dispone de una prueba gratuita de 150 citas con acceso completo a la agenda, los clientes, la caja y los informes, sin límite de tiempo y sin tarjeta de crédito. Cuando haya usado la prueba, BarberNote Pro elimina el límite de citas. Los temas, los idiomas y la copia de seguridad siguen siendo gratis para todos. Las reservas online, su enlace personal de reservas, forman parte de la suscripción Pro + Online.</p>
+      </details>
+
+      <details>
+        <summary>¿Mis datos son privados y seguros?</summary>
+        <p>Para un barbero que trabaja solo (sin plan Team), su agenda —citas, clientes, notas y registros de caja— se guarda únicamente en su dispositivo. Nunca la recibimos ni la compartimos con nadie, y estas funciones trabajan sin conexión. Los planes Team guardan los registros compartidos del salón en nuestros servidores.</p>
+        <p>Si usa las reservas online, en nuestro servidor solo se guarda lo que necesita su enlace de reservas: los datos y servicios de su salón, las horas ocupadas de su agenda (solo las horas, sin nombres) y las reservas que los clientes hacen a través de su enlace. Consulte nuestra <a href="/barbernote/privacy">Política de privacidad</a> para ver los detalles.</p>
+      </details>
+
+      <details>
+        <summary>¿Necesito conexión a internet para usar BarberNote?</summary>
+        <p>No para la agenda, si trabaja solo (los planes Team sí necesitan conexión). Sus citas, clientes, registros de caja e informes se guardan en su dispositivo y funcionan sin conexión.</p>
+        <p>Necesita conexión a internet para comprar o restaurar una suscripción y para las reservas online: su enlace de reservas funciona en nuestro servidor y la app necesita conexión para recibir nuevas reservas online y mantener al día sus horas libres. Si la app no puede conectar con nuestro servidor, la agenda muestra «Sin conexión: las reservas online no se actualizan».</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo restauro una compra?</summary>
+        <p>Si ha reinstalado la app o ha cambiado de dispositivo, abra la pantalla de suscripción y toque «Restaurar compras». Su suscripción se restaura a través de la tienda en la que la compró: su cuenta de Apple en el iPhone o su cuenta de Google Play en Android. Tenga en cuenta que una suscripción comprada en una plataforma no se puede transferir a la otra. Si usa las reservas online, consulte más abajo «He cambiado de teléfono o he reinstalado la app».</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo cancelo mi suscripción?</summary>
+        <p>Las suscripciones (Pro, Pro + Online y Team) las gestiona la tienda en la que las compró. Mantendrá el acceso hasta el final de su periodo de facturación.</p>
+        <ul>
+          <li><strong>Android:</strong> abra Google Play → toque su foto de perfil → Pagos y suscripciones → Suscripciones → BarberNote → Cancelar suscripción.</li>
+          <li><strong>iPhone:</strong> abra Ajustes → toque su nombre → Suscripciones → BarberNote → Cancelar suscripción.</li>
+        </ul>
+        <p>Desinstalar la app o eliminar su enlace de reservas no cancela su suscripción.</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo hago una copia de seguridad de mis datos?</summary>
+        <p>Vaya a Ajustes → Copia de seguridad → Crear copia. Los datos de su salón se guardan como archivo JSON y se abre el menú de compartir de su dispositivo, para que pueda enviárselo a sí mismo por WhatsApp, guardarlo en su nube o conservarlo en el almacenamiento local. Los pasos son los mismos en iPhone y en Android. Ajustes también muestra la fecha de su última copia, y la agenda se lo recuerda si ha pasado un mes.</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo restauro mis datos desde una copia de seguridad?</summary>
+        <p>Vaya a Ajustes → Copia de seguridad → Restaurar desde copia y elija el archivo de la copia en su dispositivo. Antes de cambiar nada, BarberNote le muestra la fecha del archivo y cuántos clientes, citas y registros de gastos contiene. Sus registros actuales se sustituyen por los de la copia; si no está seguro, haga primero una copia nueva. Su suscripción Pro no se ve afectada por la restauración.</p>
+      </details>
+
+      <details>
+        <summary>¿Puedo dar citas cada 15 minutos?</summary>
+        <p>Sí. Vaya a Ajustes → Intervalo de citas y elija 15 o 30 minutos, lo que mejor le convenga a su salón. La duración de cada cita depende de sus servicios, así que los trabajos más largos ocupan el espacio justo en su agenda.</p>
+      </details>
+
+      <details>
+        <summary>La app está en el idioma equivocado. ¿Cómo lo cambio?</summary>
+        <p>Vaya a Ajustes → Idioma y elija su idioma. BarberNote admite 20 idiomas: Türkçe, English, Español, Français, Português, Italiano, Polski, Bahasa Indonesia, العربية, Tiếng Việt, ไทย, हिन्दी, Русский, Български, Magyar, Deutsch, Nederlands, Svenska, Ελληνικά y Română. Su página de reservas online está disponible en los mismos 20 idiomas.</p>
+      </details>
+
+      <details>
+        <summary>¿Qué son las notificaciones semanales y mensuales?</summary>
+        <p>Si permite las notificaciones, BarberNote le envía un breve resumen cada lunes y el primer día de cada mes, con el número de citas completadas, sus ingresos, propinas, gastos y beneficio neto de ese periodo.</p>
+      </details>
+
+      <div class="faq-title sub-title">Reservas online</div>
+
+      <details>
+        <summary>¿Qué son las reservas online?</summary>
+        <p>Con la suscripción Pro + Online obtiene su propio enlace de reservas (por ejemplo, book.elolabs.app/b/your-shop). Compártalo en Instagram, WhatsApp o como código QR. Los clientes lo abren en su navegador, ven sus horas libres, día a día y dentro de su horario de trabajo, y reservan, sin instalar ninguna app ni crear una cuenta. La reserva llega a su agenda y usted recibe una notificación. No hay comisión ni coste por reserva.</p>
+        <p>Las reservas online funcionan tanto en iPhone como en Android. Para configurarlas, vaya a Ajustes → Reservas online.</p>
+      </details>
+
+      <details>
+        <summary>¿Puedo aprobar las reservas de algunos clientes antes de que se confirmen?</summary>
+        <p>Sí. De forma predeterminada, todos los clientes pueden reservar al instante. Abra la ficha de un cliente y desactive «Puede reservar al instante»: las reservas online de ese cliente esperarán su aprobación en la agenda. Si no responde, la solicitud caduca 30 minutos antes de la cita (o a las 24 horas, lo que ocurra primero).</p>
+      </details>
+
+      <details>
+        <summary>¿Qué pasa con mi enlace si termina mi suscripción?</summary>
+        <p>Su página sigue activa, pero deja de aceptar nuevas reservas: los clientes ven «Las reservas online no están disponibles en este momento» con sus botones de Llamar y WhatsApp. Las reservas existentes no se cancelan. Su enlace queda reservado para usted y vuelve a funcionar en cuanto se suscriba de nuevo. El resto de BarberNote sigue funcionando como antes.</p>
+      </details>
+
+      <details>
+        <summary>He cambiado de teléfono o he reinstalado la app. ¿Cómo recupero mi enlace?</summary>
+        <p>Instale BarberNote y asegúrese de que la cuenta de la tienda de su teléfono es aquella con la que se suscribió.</p>
+        <ul>
+          <li><strong>Automáticamente:</strong> mientras su suscripción Pro + Online esté activa, BarberNote encuentra su enlace a través de su suscripción y lo traslada al nuevo teléfono, normalmente sin que usted haga nada. Verá «Su enlace se ha trasladado a este teléfono.» en la pantalla de Reservas online.</li>
+          <li><strong>Con su cuenta de Google:</strong> si su enlace no vuelve por sí solo, vaya a Ajustes → Reservas online y toque «Continuar con Google». Elija la cuenta de Google que usó al crear su enlace. Si ve «No hay ningún enlace vinculado a esta cuenta», elija otra cuenta de Google de su teléfono.</li>
+          <li><strong>En iPhone,</strong> continúe en su lugar con Apple, usando la cuenta de Apple con la que creó su enlace.</li>
+          <li><strong>Si no se encuentra su suscripción,</strong> toque «Restaurar mi enlace» en la pantalla de Reservas online (o «Restaurar compras» en la pantalla de suscripción).</li>
+        </ul>
+        <p>Su enlace se traslada al nuevo teléfono; el teléfono antiguo ya no puede gestionarlo. El traslado de un enlace entre iPhone y Android no es automático: <a href="#support-form">contacte con nosotros</a> y le ayudaremos.</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">Team</div>
+      <p class="faq-intro">Team es para salones con más de un barbero: una agenda compartida, un enlace de reservas online y un calendario independiente para cada barbero. Team necesita conexión a internet.</p>
+
+      <details>
+        <summary>1. Elija un plan y cómprelo</summary>
+        <ol>
+          <li>Toque <strong>Ajustes</strong> en la barra inferior y después la fila <strong>Team</strong>.</li>
+          <li>Seleccione la pestaña <strong>Team</strong> de arriba.</li>
+          <li>Elija <strong>Mensual</strong> o <strong>Anual</strong>.</li>
+          <li>Elija un plan: <strong>Team 5 + Online</strong> (hasta 5 barberos, incluido el encargado) o <strong>Team 10 + Online</strong> (hasta 10 barberos).</li>
+          <li>Toque <strong>Continuar</strong> y confirme en la pantalla de pago de la tienda.</li>
+        </ol>
+        <p><strong>Nota:</strong> el pago lo cobra la cuenta de la tienda seleccionada en su teléfono (Google Play o App Store). La suscripción se renueva automáticamente; se cancela en la pantalla de suscripciones de la tienda.</p>
+      </details>
+
+      <details>
+        <summary>2. Configure su enlace de reservas online</summary>
+        <ol>
+          <li>Cuando termina la compra, la app abre sola la pantalla de Reservas online.</li>
+          <li>Toque <strong>Continuar con Google</strong> (en iPhone, <strong>Continuar con Apple</strong>) y elija su cuenta. El enlace queda vinculado a esta cuenta, así que sigue siendo suyo si cambia de teléfono.</li>
+          <li>Escriba un nombre para el enlace (por ejemplo <em>classic-cuts</em>) y guarde. Su dirección será parecida a <em>book.elolabs.app/b/classic-cuts</em>.</li>
+        </ol>
+        <p>Si ya tiene un enlace, este paso se omite y su enlace sigue igual.</p>
+      </details>
+
+      <details>
+        <summary>3. Pase su salón a Team</summary>
+        <ol>
+          <li>Cuando el enlace está configurado, se abre sola la pantalla <strong>«Su salón pasa a Team»</strong>. Sus clientes, citas y gastos pasan a la agenda compartida; los registros de su teléfono no se eliminan.</li>
+          <li>Toque <strong>Empezar el traslado</strong>.</li>
+          <li>Primero se crea un archivo de copia de seguridad: en el menú de compartir, elija Drive (o Gmail) y guárdelo para usted.</li>
+          <li>Espere a que termine la pantalla <strong>«Pasando sus datos al equipo»</strong>. No cierre la app.</li>
+        </ol>
+        <p>Si la pantalla no se abre, o el traslado se detiene a medias, no pasa nada: puede continuar donde lo dejó desde el cuadro naranja <strong>Team 5 + Online · Terminar el traslado</strong> de la parte superior de Ajustes, o desde la franja <strong>«El paso a Team está en pausa · Continuar»</strong> de la Agenda.</p>
+      </details>
+
+      <details>
+        <summary>4. La pantalla Team y la lista de Primeros pasos</summary>
+        <ol>
+          <li>La barra inferior pasa a ser <strong>Agenda · Clientes · Equipo · Informes · Ajustes</strong>. Abra la pestaña <strong>Equipo</strong>.</li>
+          <li>Arriba aparece un contador como <strong>«1 / 5 barberos»</strong> (barberos añadidos / límite del plan).</li>
+          <li>El cuadro <strong>Primeros pasos</strong> tiene cuatro elementos: <strong>Revise su enlace online</strong> · <strong>Añada a sus barberos</strong> · <strong>Revise sus horarios</strong> · <strong>Revise sus servicios</strong>.</li>
+          <li>Al tocar un elemento se abre la pantalla correspondiente. Cuando la tarea está hecha, recibe una marca verde; cuando los cuatro están hechos, la lista desaparece.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. Añada e invite a barberos</summary>
+        <p>Se puede añadir a un barbero aunque no tenga la app: escriba primero su nombre y envíe la invitación más tarde.</p>
+        <ol>
+          <li>Abra la pestaña <strong>Equipo</strong> y toque <strong>Añadir barbero</strong>.</li>
+          <li>Escriba el <strong>Nombre del barbero</strong> y toque <strong>Añadir</strong>. El barbero aparece en la lista y el contador sube (por ejemplo, 2 / 5).</li>
+          <li>Toque la fila del barbero en la lista <strong>Barberos</strong>. En su página encontrará: <strong>Nombre</strong> y <strong>Foto</strong> (la foto se muestra cuando los clientes eligen barbero) · <strong>Enviar invitación</strong> · <strong>Acepta reservas online</strong> (si está desactivado, el barbero no aparece en la página del cliente) · <strong>Usar el horario del salón</strong> (desactívelo para dar al barbero días y horarios distintos; no puede salirse del horario del salón) · <strong>Descanso habitual</strong> · <strong>Desvincular su teléfono</strong> y <strong>Desactivar</strong> (en rojo).</li>
+          <li>Toque <strong>Enviar invitación</strong>. Se abre un mensaje ya redactado, con los enlaces de las tiendas de iPhone y Android y la indicación de tocar el enlace de invitación después de instalar. Envíelo por WhatsApp u otra app.</li>
+        </ol>
+        <ul>
+          <li>Un enlace de invitación es válido durante 7 días, funciona una sola vez y no necesita contraseña.</li>
+          <li><strong>Nota:</strong> si lo envía por correo electrónico, compruebe que el mensaje ha salido realmente de su bandeja de salida. WhatsApp es más seguro.</li>
+          <li>La lista muestra el estado de cada barbero: <strong>Invitación enviada</strong>, <strong>Se unió</strong> o <strong>Sin app</strong>. Si una invitación ha caducado, vuelva a enviarla desde el mismo sitio.</li>
+          <li><strong>Yo también trabajo como barbero:</strong> si usted, como encargado, también atiende citas, ocupa una plaza de barbero. Si solo es propietario o gestiona el salón, desactive <strong>«Yo también trabajo como barbero»</strong> en los ajustes de Team; así podrá añadir 5 barberos en el plan de 5 barberos. (Si tiene citas próximas, se le pedirá que las traspase primero.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Qué hace el barbero (en su propio teléfono)</summary>
+        <ol>
+          <li>El barbero instala BarberNote en su teléfono y toca el enlace del mensaje.</li>
+          <li>Se abre la pantalla de unirse: si el nombre es correcto, toca <strong>Unirse</strong>; si la invitación ha llegado a otra persona, <strong>«No soy …»</strong>.</li>
+          <li>Permite las notificaciones para enterarse de las citas nuevas.</li>
+          <li>Su barra inferior es <strong>Agenda · Clientes · Mi informe · Ajustes</strong>. En la Agenda, el selector <strong>Yo | Equipo</strong> muestra solo sus propias citas o las de todos.</li>
+          <li>Para salir, va a <strong>Ajustes → Salir del equipo</strong>.</li>
+        </ol>
+        <ul>
+          <li>Cada barbero tiene la sesión iniciada en un solo teléfono.</li>
+          <li>Los barberos no tienen que usar la app. Puede seguir sus citas en el dispositivo compartido de recepción y, cuando llegue el cliente, enviarlo al barbero que no usa la app.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Inicie sesión desde un ordenador o una tableta</summary>
+        <p>Una tableta de recepción o el ordenador del salón no necesitan la app: se inicia sesión desde el navegador.</p>
+        <ol>
+          <li>En el teléfono del encargado, abra la pestaña <strong>Equipo</strong> y después <strong>Accesos web</strong> → <strong>Ordenador y tableta</strong>.</li>
+          <li>Elija el tipo: <strong>Dispositivo compartido (recepción)</strong> o <strong>Acceso de encargado</strong>. Dé un nombre al dispositivo (por ejemplo, «Tableta de recepción») y elija la duración de la sesión (de 3 a 12 meses).</li>
+          <li>Toque <strong>Obtener código</strong>. El código es válido durante 10 minutos y funciona una sola vez.</li>
+          <li>En el ordenador o la tableta, abra <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> en el navegador e introduzca el código.</li>
+        </ol>
+        <ul>
+          <li><strong>Dispositivo compartido</strong> (hasta 2): ve la agenda de todo el equipo, añade citas, cambia la hora de las citas online, pasa una cita a otro barbero, cobra y registra gastos. Los informes y los ajustes del encargado están cerrados.</li>
+          <li><strong>Acceso de encargado</strong> (hasta 3): su propio ordenador o tableta, con informes y ajustes.</li>
+          <li>Las sesiones se muestran por nombre. Como encargado, puede cerrar una a distancia en cualquier momento desde <strong>Equipo → Accesos web</strong> (útil para un dispositivo olvidado).</li>
+          <li>El ordenador no recibe notificaciones push; use la app para eso.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Registre gastos</summary>
+        <p>Solo el encargado y el dispositivo compartido pueden registrar gastos; los barberos no.</p>
+        <ul>
+          <li><strong>En el dispositivo compartido</strong>: en la barra inferior, abra <strong>Menú → Gastos → + Añadir gasto</strong>. Rellene <strong>Fecha</strong>, <strong>Categoría</strong> (Material / Fijos / Equipamiento / Otros), <strong>Nombre del gasto</strong> e <strong>Importe</strong> y toque <strong>Guardar</strong>. La fecha y el importe son obligatorios. La misma ventana lista los últimos 3 meses; el dispositivo compartido solo ve los gastos introducidos en dispositivos compartidos.</li>
+          <li><strong>Encargado</strong>: en la pestaña <strong>Informes</strong>, toque el cuadro <strong>Gastos</strong> para abrir la lista de gastos. <strong>+ Añadir gasto</strong> en el cuadro lleva directamente a un gasto nuevo.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Ajustes: ¿qué hay dónde?</summary>
+        <ul>
+          <li><strong>Ajustes de Team</strong> (en la pestaña Equipo): Los barberos ven la agenda de los demás · Los barberos ven los teléfonos de los clientes (desactivado de forma predeterminada) · Los barberos ven sus propios ingresos · Yo también trabajo como barbero · Avisarme de las citas online de otros barberos (desactivado de forma predeterminada).</li>
+          <li><strong>Horario</strong> (en Ajustes): las horas de cada día y <strong>Cerrar temporalmente</strong> para festivos y días especiales. Las reservas online están cerradas esos días; las citas existentes no se cancelan.</li>
+          <li><strong>Servicios y precios</strong> (en Ajustes): nombre del servicio, precio y duración.</li>
+          <li><strong>Reservas online</strong> (en Ajustes): si el cliente elige al barbero o lo asigna el salón, con cuánta antelación hay que reservar y los horarios de reserva.</li>
+          <li><strong>Informes</strong>: para cada barbero, ocupación, días y horas trabajados, porcentaje online y ausencias.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Dar de baja a un barbero</summary>
+        <ol>
+          <li>En el teléfono del encargado, abra la pestaña <strong>Equipo</strong>.</li>
+          <li>Toque la fila del barbero en la lista <strong>Barberos</strong>.</li>
+          <li>En su página, toque el botón rojo <strong>Desactivar</strong>. Sus próximas citas se traspasan a otro barbero; las citas pasadas se quedan con él.</li>
+          <li>Un barbero inactivo se oculta de la agenda y de la página del cliente. Para eliminarlo definitivamente, abra <strong>Barberos inactivos</strong> en la pestaña Equipo, seleccione al barbero y toque <strong>Eliminar</strong>.</li>
+        </ol>
+        <p>Si un barbero sale del equipo desde su propio teléfono, aparece como <strong>Sin app</strong> en la lista y conserva su plaza en su plan hasta que usted lo dé de baja.</p>
+      </details>
+
+      <details>
+        <summary>11. Cambio de plan y fin de la suscripción</summary>
+        <ul>
+          <li>El paso de 5 a 10 se aplica de inmediato. Cuando baja de 10 a 5, el cambio empieza al final del periodo actual, y los barberos que superen el límite de 5 (nunca el encargado) pasan a inactivos automáticamente.</li>
+          <li>Si la suscripción termina, la agenda pasa a ser de solo lectura y el enlace online deja de aceptar nuevas reservas. En todas las pestañas aparece un cuadro rojo: <strong>Renovar suscripción</strong> · <strong>Continuar como barbero individual</strong> · <strong>Descargar los registros de Team como archivo</strong>. Los barberos pueden ver sus citas pero no cambiar nada.</li>
+          <li><strong>Continuar como barbero individual</strong>: sus propias citas, todos los clientes y los gastos pasan a su teléfono. Las citas de los demás barberos quedan solo en el archivo de Excel descargado.</li>
+          <li>Si renueva, continúa donde lo dejó. Si no, los registros de Team se eliminan a los 180 días.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">Preguntas frecuentes sobre Team</div>
+
+      <details>
+        <summary>¿Cuál es la diferencia entre Team y Pro + Online?</summary>
+        <p>Team es para más de un barbero: una agenda compartida y un enlace de reservas donde los clientes pueden elegir barbero.</p>
+      </details>
+
+      <details>
+        <summary>¿Pagan los barberos?</summary>
+        <p>No. Solo el encargado compra la suscripción.</p>
+      </details>
+
+      <details>
+        <summary>¿Y si un barbero no tiene la app?</summary>
+        <p>Añádalo por su nombre. Usted o el dispositivo compartido introducen sus citas, y puede enviar la invitación más tarde.</p>
+      </details>
+
+      <details>
+        <summary>El enlace de invitación no funciona o ha caducado.</summary>
+        <p>Vuelva a enviarlo desde la fila del barbero. Es válido durante 7 días y funciona una sola vez.</p>
+      </details>
+
+      <details>
+        <summary>¿Qué barbero recibe el cliente?</summary>
+        <p>Depende de su ajuste de Reservas online: o elige el cliente o lo asigna el salón.</p>
+      </details>
+
+      <details>
+        <summary>¿Por qué no puedo eliminar a un barbero de inmediato?</summary>
+        <p>Toque primero <strong>Desactivar</strong> y después <strong>Eliminar</strong> en la lista de barberos inactivos.</p>
+      </details>
+
+      <details>
+        <summary>Mi plan está lleno.</summary>
+        <p>Mejore su plan o dé de baja a un barbero que ya no necesite. Si es el encargado y no corta el pelo, desactive <strong>«Yo también trabajo como barbero»</strong>.</p>
+      </details>
+
+      <details>
+        <summary>He cambiado de teléfono.</summary>
+        <p><strong>Encargado:</strong> instale la app en el nuevo teléfono, termine los pasos de bienvenida y use la misma cuenta de la tienda (su suscripción debe estar activa). Su enlace y Team suelen volver automáticamente; si no, vaya a <strong>Ajustes → Reservas online</strong> y toque <strong>Restaurar mi enlace</strong>, o continúe con Google o Apple. El teléfono antiguo pierde el acceso.</p>
+        <p>Si cambia de Android a iPhone (o al revés), una suscripción no se puede transferir entre plataformas. <a href="#support-form">Contacte con nosotros</a> y trasladaremos su enlace; no cree uno nuevo.</p>
+        <p><strong>Barbero:</strong> el encargado toca <strong>Desvincular su teléfono</strong> en la página del barbero y envía una invitación nueva (válida 7 días, funciona una sola vez). El barbero instala la app en el nuevo teléfono y toca el enlace.</p>
+      </details>
+
+      <details>
+        <summary>¿Y si no hay internet?</summary>
+        <p>La agenda muestra su último estado conocido y no se pueden añadir citas.</p>
+      </details>
+
+      <details>
+        <summary>¿Cuánto tiempo se conservan mis datos?</summary>
+        <p>Las citas y los gastos, 24 meses; los registros de clientes, mientras esté suscrito. Si la suscripción termina, los datos se eliminan a los 180 días. Consulte nuestra <a href="/barbernote/privacy#team">Política de privacidad</a>.</p>
+      </details>
+
+      <details>
+        <summary>¿Cómo elimino mis datos de Team?</summary>
+        <p>Solo puede hacerlo el encargado: <strong>Ajustes → Cuenta y datos → «Eliminar mi enlace, mi conexión con Google y mis datos de Team» (en iPhone: «mi conexión con Apple»)</strong>. Sus registros se descargan como archivo antes de eliminar nada. Se eliminan las citas, los clientes, los gastos y los nombres y fotos de los barberos, y terminan los accesos y las sesiones web de los barberos. Cancele su suscripción por separado en la tienda.</p>
+        <p>Si ya no tiene la app, pídanoslo por correo electrónico o formulario (consulte <a href="#delete-account">Elimine su enlace y su cuenta</a>). De este modo no se crea ningún archivo de copia. Un barbero que tenga una pregunta sobre sus propios datos puede preguntar al salón o a nosotros.</p>
+      </details>
+
+      <details>
+        <summary>¿Puede el salón combinar Android y iPhone?</summary>
+        <p>Sí. Si el encargado cambia de plataforma, contacte con nosotros y trasladaremos su enlace.</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>Elimine su enlace y su cuenta de BarberNote</h2>
+      <p>Para un barbero que trabaja solo, BarberNote no tiene cuentas para la agenda: sus citas, clientes y registros de caja viven solo en su teléfono (para los planes Team, consulte <a href="#delete-team">Team</a> más abajo). Si usa las reservas online, su enlace de reservas y su conexión con su cuenta de Google (en Android) o de Apple (en iPhone) se guardan en nuestro servidor. Puede eliminarlos en cualquier momento, en la app o pidiéndonoslo.</p>
+
+      <h3>Eliminar en la app</h3>
+      <ol>
+        <li>Abra BarberNote y vaya a <span class="ui">Ajustes → Reservas online</span>.</li>
+        <li>Desplácese hasta el final y toque <span class="ui">«Eliminar mi enlace y la conexión con Google»</span> (en iPhone: <span class="ui">«Eliminar mi enlace y la conexión con Apple»</span>).</li>
+        <li>Confirme con <span class="ui">Eliminar</span>. Verá «Su enlace se ha eliminado.»</li>
+      </ol>
+
+      <h3>Eliminar sin la app</h3>
+      <p>Si ya no tiene la app, envíenos una solicitud:</p>
+      <ul>
+        <li>use el <a href="#support-form" data-topic="delete">formulario de abajo</a> y elija el tema <span class="ui">«Eliminar mi enlace / cuenta»</span>, o</li>
+        <li>escriba a <a class="support-email" href="#">support@elolabs.app</a>.</li>
+      </ul>
+      <p>Indique el nombre de su enlace (por ejemplo, <em>book.elolabs.app/b/your-shop</em>). Para asegurarnos de que la solicitud procede del propietario del enlace, enviaremos un mensaje de WhatsApp al teléfono del salón que aparece en su página de reservas y le pediremos que lo confirme. Eliminamos su enlace en un plazo de 7 días tras su confirmación.</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">Solicitar la eliminación →</a>
+
+      <h3>Qué se elimina</h3>
+      <ul>
+        <li>Su enlace de reservas y todo lo que contiene: nombre del salón, teléfono, dirección, horario, servicios y precios.</li>
+        <li>La conexión con su cuenta de Google o de Apple.</li>
+        <li>Sus datos de reservas online: horas ocupadas, ajustes de aprobación de clientes, token de notificaciones e identificadores de suscripción.</li>
+        <li>Las reservas online de sus clientes, incluidos sus nombres y teléfonos. Los clientes ya no pueden abrir su enlace ni sus reservas online.</li>
+      </ul>
+
+      <h3>Qué se conserva</h3>
+      <ul>
+        <li><strong>El nombre de su enlace</strong> (y los nombres de enlace anteriores) se conserva en una lista bloqueada, sin ningún dato personal, para que nadie más pueda quedarse con su enlace y recibir a sus clientes. No se puede volver a usar, ni siquiera usted.</li>
+        <li><strong>Su agenda</strong> (barberos individuales sin plan Team): citas, clientes, notas, caja, nunca llega a nuestro servidor, por lo que no la tenemos. Se queda en su teléfono hasta que la elimine allí (Ajustes → «Eliminar todos los datos») o desinstale la app.</li>
+      </ul>
+
+      <h3 id="delete-team">Team</h3>
+      <ul>
+        <li><strong>En la app (encargado):</strong> vaya a <span class="ui">Ajustes → Cuenta y datos → «Eliminar mi enlace, mi conexión con Google y mis datos de Team»</span> (en iPhone: <span class="ui">«…mi conexión con Apple…»</span>). Sus registros se descargan primero como archivo y después se eliminan.</li>
+        <li><strong>Qué se elimina:</strong> citas, clientes, gastos, y nombres y fotos de los barberos. Terminan los accesos y las sesiones web de los barberos. El nombre del enlace queda en una lista bloqueada y no se puede volver a usar.</li>
+        <li><strong>Sin la app:</strong> el formulario o el correo de arriba también sirven para Team. Confirmamos la titularidad con un mensaje de WhatsApp al teléfono del salón y eliminamos en un plazo de 7 días tras su confirmación. De este modo no se crea ningún archivo de copia.</li>
+        <li><strong>Suscripción:</strong> cancélela por separado en la tienda. Eliminar no la cancela.</li>
+        <li><strong>Quién puede solicitarlo:</strong> solo el encargado puede solicitar la eliminación. Un barbero puede dirigirse al salón o a nosotros por sus propios datos.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>Su suscripción continúa.</strong> Eliminar su enlace no cancela su suscripción. Para dejar de pagar, cancélela en Google Play o en la App Store (consulte «¿Cómo cancelo mi suscripción?» más arriba).</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">Envíenos un mensaje</div>
+      <p class="form-sub">¿No encuentra su respuesta arriba? Estamos aquí para ayudarle.</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">Su nombre</label>
+          <input type="text" id="name" name="name" placeholder="Juan Pérez" required />
+        </div>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="usted@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">Tema</label>
+          <select id="topic" name="topic">
+            <option value="bug">Informe de error</option>
+            <option value="billing">Facturación / Suscripción</option>
+            <option value="feature">Sugerencia de función</option>
+            <option value="delete">Eliminar mi enlace / cuenta</option>
+            <option value="other">Otro</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Mensaje</label>
+          <textarea id="message" name="message" placeholder="Describa su problema o pregunta..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Enviar mensaje →</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ ¡Mensaje enviado! Le responderemos en 1–2 días laborables.</div>
+
+      <p class="direct-email">O escríbanos directamente a <a id="support-email-link" href="#">support@elolabs.app</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">Política de privacidad</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"Enviando...","send":"Enviar mensaje →","err":"Algo ha salido mal. Escríbanos directamente a support@elolabs.app","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>

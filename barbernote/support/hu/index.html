@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Támogatás — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'hu', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">← BarberNote</a>
+    <span class="nav-brand">Támogatás</span>
+    <details class="lang-switch"><summary aria-label="Nyelv"><span aria-hidden="true">🌐</span> <span lang="hu">Magyar</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu" aria-current="true">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">Súgóközpont</div>
+    <h1>Miben segíthetünk?</h1>
+    <p class="sub">Tekintse át az alábbi gyakori kérdéseket, vagy küldjön nekünk üzenetet. Általában 1–2 munkanapon belül válaszolunk.</p>
+
+    <div class="delete-notice">
+      <span>Törölni szeretné online foglalási linkjét és fiókját?</span>
+      <a href="#delete-account">Törölje linkjét és fiókját ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">Gyakran ismételt kérdések</div>
+
+      <details>
+        <summary>A BarberNote tényleg ingyenes?</summary>
+        <p>Igen. 150 időpontos ingyenes próbaidőszakot kap, teljes hozzáféréssel a naptárhoz, az ügyfelekhez, a kasszához és a jelentésekhez — időkorlát és bankkártya nélkül. Amint felhasználta a próbaidőszakot, a BarberNote Pro megszünteti az időpontkorlátot. A témák, a nyelvek és a biztonsági mentés mindenki számára ingyenesek maradnak. Az online foglalás, vagyis az Ön saját foglalási linkje, a Pro + Online előfizetés része.</p>
+      </details>
+
+      <details>
+        <summary>Az adataim privátak és biztonságosak?</summary>
+        <p>Egyéni borbély esetén (Team csomag nélkül) a naptára — időpontok, ügyfelek, jegyzetek és kasszabejegyzések — csak az Ön eszközén tárolódik. Mi sosem kapjuk meg, és senkivel sem osztjuk meg, ezek a funkciók pedig offline is működnek. A Team csomagok az üzlet közös adatait a szervereinken tárolják.</p>
+        <p>Ha az online foglalást használja, a szerverünkön csak az tárolódik, amire a foglalási linkjének szüksége van: az üzlet adatai és szolgáltatásai, a naptár foglalt időpontjai (csak időpontok, nevek nélkül) és az ügyfelek által a linkjén keresztül leadott foglalások. A részleteket az <a href="/barbernote/privacy">Adatvédelmi irányelvekben</a> találja.</p>
+      </details>
+
+      <details>
+        <summary>Kell internetkapcsolat a BarberNote használatához?</summary>
+        <p>A naptárhoz nem, ha egyedül dolgozik (a Team csomagokhoz kell kapcsolat). Az időpontok, ügyfelek, kasszabejegyzések és jelentések az eszközén tárolódnak, és offline is működnek.</p>
+        <p>Internetkapcsolat kell az előfizetés megvásárlásához vagy visszaállításához, valamint az online foglaláshoz: a foglalási linkje a szerverünkön fut, és az alkalmazásnak kapcsolat kell az új online foglalások fogadásához és a szabad időpontok frissen tartásához. Ha az alkalmazás nem éri el a szerverünket, a naptárban ez jelenik meg: „Nincs kapcsolat: az online foglalások nem frissülnek”.</p>
+      </details>
+
+      <details>
+        <summary>Hogyan állíthatom vissza a vásárlást?</summary>
+        <p>Ha újratelepítette az alkalmazást, vagy eszközt váltott, nyissa meg az előfizetési képernyőt, és koppintson a „Vásárlások visszaállítása” gombra. Az előfizetés abból az áruházból áll vissza, ahol megvásárolta — iPhone-on az Apple-fiókjából, Androidon a Google Play-fiókjából. Vegye figyelembe, hogy az egyik platformon vásárolt előfizetés nem vihető át a másikra. Ha az online foglalást használja, lásd lejjebb: „Telefont cseréltem, vagy újratelepítettem az alkalmazást”.</p>
+      </details>
+
+      <details>
+        <summary>Hogyan mondhatom le az előfizetésemet?</summary>
+        <p>Az előfizetéseket (Pro, Pro + Online és Team) az az áruház kezeli, ahol megvásárolta őket. A hozzáférése a számlázási időszak végéig megmarad.</p>
+        <ul>
+          <li><strong>Android:</strong> nyissa meg a Google Playt → koppintson a profilképére → Fizetések és előfizetések → Előfizetések → BarberNote → Előfizetés lemondása.</li>
+          <li><strong>iPhone:</strong> nyissa meg a Beállításokat → koppintson a nevére → Előfizetések → BarberNote → Előfizetés lemondása.</li>
+        </ul>
+        <p>Az alkalmazás eltávolítása vagy a foglalási link törlése nem mondja le az előfizetést.</p>
+      </details>
+
+      <details>
+        <summary>Hogyan készítsek biztonsági mentést az adataimról?</summary>
+        <p>Lépjen a Beállítások → Biztonsági mentés → Mentés készítése menüpontra. Az üzlet adatai JSON-fájlként mentődnek, és megnyílik az eszköz megosztási lapja, így elküldheti magának WhatsAppon, mentheti a felhőtárhelyére, vagy megtarthatja a helyi tárhelyen. A lépések iPhone-on és Androidon ugyanazok. A Beállítások az utolsó mentés dátumát is mutatja, és a naptár figyelmeztet, ha eltelt egy hónap.</p>
+      </details>
+
+      <details>
+        <summary>Hogyan állíthatom vissza az adataimat mentésből?</summary>
+        <p>Lépjen a Beállítások → Biztonsági mentés → Visszaállítás mentésből menüpontra, majd válassza ki a mentésfájlt az eszközén. Mielőtt bármi megváltozna, a BarberNote megmutatja a fájl dátumát, valamint hogy hány ügyfelet, időpontot és kiadást tartalmaz. A jelenlegi adatait a mentés váltja fel, ezért ha bizonytalan, előbb készítsen friss mentést. A visszaállítás nem érinti a Pro előfizetését.</p>
+      </details>
+
+      <details>
+        <summary>Foglalhatok időpontokat 15 percenként?</summary>
+        <p>Igen. Lépjen a Beállítások → Időpontköz menüpontra, és válasszon 15 vagy 30 percet — amelyik az üzletének megfelel. Az egyes időpontok hossza a szolgáltatásokból adódik, így a hosszabb munkák a naptárban a megfelelő helyet foglalják el.</p>
+      </details>
+
+      <details>
+        <summary>Az alkalmazás rossz nyelven van. Hogyan változtathatom meg?</summary>
+        <p>Lépjen a Beállítások → Nyelv menüpontra, és válassza ki a kívánt nyelvet. A BarberNote 20 nyelvet támogat: Türkçe, English, Español, Français, Português, Italiano, Polski, Bahasa Indonesia, العربية, Tiếng Việt, ไทย, हिन्दी, Русский, Български, Magyar, Deutsch, Nederlands, Svenska, Ελληνικά és Română. Az online foglalási oldala ugyanezen a 20 nyelven érhető el.</p>
+      </details>
+
+      <details>
+        <summary>Mik azok a heti és havi értesítések?</summary>
+        <p>Ha engedélyezi az értesítéseket, a BarberNote minden hétfőn és minden hónap első napján rövid összefoglalót küld — az adott időszakban teljesített időpontok számával, a bevételével, a borravalóval, a kiadásaival és a nettó nyereséggel.</p>
+      </details>
+
+      <div class="faq-title sub-title">Online foglalás</div>
+
+      <details>
+        <summary>Mi az az online foglalás?</summary>
+        <p>A Pro + Online előfizetéssel saját foglalási linket kap (például book.elolabs.app/b/your-shop). Ossza meg Instagramon, WhatsAppon vagy QR-kódként. Az ügyfelek böngészőben nyitják meg, napról napra látják a szabad időpontokat a munkaidején belül, és foglalnak — alkalmazás telepítése és fiók létrehozása nélkül. A foglalás bekerül a naptárába, és értesítést kap. Foglalásonként nincs jutalék vagy díj.</p>
+        <p>Az online foglalás iPhone-on és Androidon is működik. A beállításához lépjen a Beállítások → Online foglalás menüpontra.</p>
+      </details>
+
+      <details>
+        <summary>Jóváhagyhatom egyes ügyfelek foglalásait a megerősítés előtt?</summary>
+        <p>Igen. Alapértelmezés szerint minden ügyfél azonnal foglalhat. Nyissa meg az ügyfél kártyáját, és kapcsolja ki az „Azonnal foglalhat” beállítást: az ügyfél online foglalásai ekkor a naptárban várják az Ön jóváhagyását. Ha nem válaszol, a kérés az időpont előtt 30 perccel (vagy 24 óra elteltével, amelyik előbb bekövetkezik) lejár.</p>
+      </details>
+
+      <details>
+        <summary>Mi történik a linkemmel, ha lejár az előfizetésem?</summary>
+        <p>Az oldala elérhető marad, de nem fogad új foglalásokat: az ügyfelek ezt látják: „Az online foglalás jelenleg nem elérhető”, a Hívás és WhatsApp gombokkal. A meglévő foglalások nem törlődnek. A linkje Önnek fenntartva marad, és az újbóli előfizetéskor azonnal újra működik. A BarberNote többi része a megszokott módon működik tovább.</p>
+      </details>
+
+      <details>
+        <summary>Telefont cseréltem, vagy újratelepítettem az alkalmazást. Hogyan kapom vissza a linkemet?</summary>
+        <p>Telepítse a BarberNote-ot, és győződjön meg róla, hogy a telefon áruházfiókja az, amellyel előfizetett.</p>
+        <ul>
+          <li><strong>Automatikusan:</strong> amíg a Pro + Online előfizetése aktív, a BarberNote az előfizetésen keresztül megtalálja a linkjét, és átteszi az új telefonra — általában Önnek semmit sem kell tennie. Az Online foglalás képernyőn ezt fogja látni: „A linkjét áthelyeztük erre a telefonra.”</li>
+          <li><strong>A Google-fiókjával:</strong> ha a link nem tér vissza magától, lépjen a Beállítások → Online foglalás menüpontra, és koppintson a „Folytatás Google-fiókkal” gombra. Válassza ki azt a Google-fiókot, amellyel a linket létrehozta. Ha ezt látja: „Ehhez a fiókhoz nem tartozik link”, válasszon másik Google-fiókot a telefonján.</li>
+          <li><strong>iPhone-on</strong> ehelyett az Apple-lel folytassa, azzal az Apple-fiókkal, amellyel a linket létrehozta.</li>
+          <li><strong>Ha az előfizetése nem található,</strong> koppintson a „Linkem visszaállítása” gombra az Online foglalás képernyőn (vagy a „Vásárlások visszaállítása” gombra az előfizetési képernyőn).</li>
+        </ul>
+        <p>A linkje az új telefonra költözik; a régi telefon már nem kezelheti. A link iPhone és Android közötti áthelyezése nem támogatott automatikusan — <a href="#support-form">lépjen velünk kapcsolatba</a>, és segítünk.</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">Team</div>
+      <p class="faq-intro">A Team a több borbélyt foglalkoztató üzleteknek szól: közös naptár, egy online foglalási link és külön naptár minden borbélynak. A Team internetkapcsolatot igényel.</p>
+
+      <details>
+        <summary>1. Válasszon csomagot, és vásárolja meg</summary>
+        <ol>
+          <li>Koppintson az alsó sáv <strong>Beállítások</strong> elemére, majd a <strong>Team</strong> sorra.</li>
+          <li>Válassza felül a <strong>Team</strong> fület.</li>
+          <li>Válassza a <strong>Havi</strong> vagy az <strong>Éves</strong> lehetőséget.</li>
+          <li>Válasszon csomagot: <strong>Team 5 + Online</strong> (legfeljebb 5 borbély, a vezetőt is beleértve) vagy <strong>Team 10 + Online</strong> (legfeljebb 10 borbély).</li>
+          <li>Koppintson a <strong>Folytatás</strong> gombra, és erősítse meg az áruház fizetési képernyőjén.</li>
+        </ol>
+        <p><strong>Megjegyzés:</strong> a fizetést a telefonon kiválasztott áruházfiók (Google Play vagy App Store) terheli. Az előfizetés automatikusan megújul; az áruház előfizetési képernyőjén mondhatja le.</p>
+      </details>
+
+      <details>
+        <summary>2. Állítsa be az online foglalási linkjét</summary>
+        <ol>
+          <li>A vásárlás végeztével az alkalmazás magától megnyitja az Online foglalás képernyőt.</li>
+          <li>Koppintson a <strong>Folytatás Google-fiókkal</strong> (iPhone-on <strong>Folytatás Apple-fiókkal</strong>) gombra, és válassza ki a fiókját. A link ehhez a fiókhoz kötődik, ezért telefonváltáskor is az Öné marad.</li>
+          <li>Írjon be egy linknevet (például <em>classic-cuts</em>), és mentse el. A címe így fog kinézni: <em>book.elolabs.app/b/classic-cuts</em>.</li>
+        </ol>
+        <p>Ha már van linkje, ez a lépés kimarad, és a linkje ugyanaz marad.</p>
+      </details>
+
+      <details>
+        <summary>3. Vigye át az üzletét a Team csomagra</summary>
+        <ol>
+          <li>Ha a link be van állítva, magától megnyílik az <strong>„Az üzlete átáll a Team csomagra”</strong> képernyő. Az ügyfelek, időpontok és kiadások átkerülnek a közös naptárba; a telefonján lévő adatok nem törlődnek.</li>
+          <li>Koppintson az <strong>Áthelyezés indítása</strong> gombra.</li>
+          <li>Először egy mentésfájl készül: a megosztási lapon válassza a Drive-ot (vagy a Gmailt), és mentse el magának.</li>
+          <li>Várja meg, amíg az <strong>„Adatai átkerülnek a csapatba”</strong> képernyő befejeződik. Ne zárja be az alkalmazást.</li>
+        </ol>
+        <p>Ha a képernyő nem nyílik meg, vagy az áthelyezés félúton megáll, nem baj: ott folytathatja, ahol abbahagyta, a Beállítások tetején lévő narancssárga <strong>Team 5 + Online · Áthelyezés befejezése</strong> dobozból, vagy a Naptár <strong>„A Team-re váltás szünetel · Folytatás”</strong> sávjából.</p>
+      </details>
+
+      <details>
+        <summary>4. A Csapat képernyő és a Kezdő lépések lista</summary>
+        <ol>
+          <li>Az alsó sáv ezután <strong>Naptár · Ügyfelek · Csapat · Jelentések · Beállítások</strong>. Nyissa meg a <strong>Csapat</strong> fület.</li>
+          <li>Felül egy számláló jelenik meg, például <strong>„1 / 5 borbély”</strong> (hozzáadott borbélyok / a csomag korlátja).</li>
+          <li>A <strong>Kezdő lépések</strong> doboz négy elemet tartalmaz: <strong>Ellenőrizze online linkjét</strong> · <strong>Adja hozzá borbélyait</strong> · <strong>Ellenőrizze a munkaidőt</strong> · <strong>Ellenőrizze a szolgáltatásokat</strong>.</li>
+          <li>Egy elemre koppintva megnyílik a megfelelő képernyő. Ha a feladat kész, zöld pipát kap; ha mind a négy kész, a lista eltűnik.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. Adjon hozzá és hívjon meg borbélyokat</summary>
+        <p>Borbélyt az alkalmazás nélkül is hozzá lehet adni: először adja meg a nevét, a meghívót pedig küldje el később.</p>
+        <ol>
+          <li>Nyissa meg a <strong>Csapat</strong> fület, és koppintson a <strong>Borbély hozzáadása</strong> gombra.</li>
+          <li>Írja be a <strong>Borbély neve</strong> mezőbe a nevet, és koppintson a <strong>Hozzáadás</strong> gombra. A borbély megjelenik a listában, és a számláló nő (például 2 / 5).</li>
+          <li>Koppintson a borbély sorára a <strong>Borbélyok</strong> listában. Az oldalán ezeket találja: <strong>Név</strong> és <strong>Fotó</strong> (a fotó akkor jelenik meg, amikor az ügyfelek borbélyt választanak) · <strong>Meghívó küldése</strong> · <strong>Fogad online foglalást</strong> (kikapcsolva a borbély nem jelenik meg az ügyfeleknek szóló oldalon) · <strong>Az üzlet munkaidejének használata</strong> (kapcsolja ki, ha külön napokat és órákat ad a borbélynak; az üzlet munkaidején kívül nem dolgozhat) · <strong>Rendszeres szünet</strong> · <strong>Telefonja leválasztása</strong> és <strong>Inaktiválás</strong> (piros).</li>
+          <li>Koppintson a <strong>Meghívó küldése</strong> gombra. Megnyílik egy kész üzenet az iPhone és Android áruház linkjeivel, valamint azzal az utasítással, hogy telepítés után koppintson a meghívó linkre. Küldje el WhatsAppon vagy más alkalmazással.</li>
+        </ol>
+        <ul>
+          <li>A meghívó link 7 napig érvényes, egyszer használható, és nem kér jelszót.</li>
+          <li><strong>Megjegyzés:</strong> ha e-mailben küldi, ellenőrizze, hogy az üzenet tényleg elhagyta-e a Kimenő levelek mappát. A WhatsApp biztonságosabb.</li>
+          <li>A lista minden borbély állapotát mutatja: <strong>Meghívó elküldve</strong>, <strong>Csatlakozott</strong> vagy <strong>Alkalmazás nélkül</strong>. Ha egy meghívó lejárt, küldje el újra ugyanonnan.</li>
+          <li><strong>Én is borbélyként dolgozom:</strong> ha Ön, a vezető, szintén fogad időpontokat, egy borbélyhelyet foglal el. Ha csak tulajdonos vagy vezeti az üzletet, kapcsolja ki az <strong>„Én is borbélyként dolgozom”</strong> beállítást a Team beállításaiban; ekkor az 5 borbélyos csomagban 5 borbélyt vehet fel. (Ha vannak közelgő időpontjai, először ezek átadására kéri a rendszer.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Mit csinál a borbély (a saját telefonján)</summary>
+        <ol>
+          <li>A borbély telepíti a BarberNote-ot a telefonjára, és rákoppint az üzenetben lévő linkre.</li>
+          <li>Megnyílik a csatlakozási képernyő: ha a név helyes, a <strong>Csatlakozás</strong> gombra koppint; ha a meghívó rossz személyhez jutott, a <strong>„Nem … vagyok”</strong> gombra.</li>
+          <li>Engedélyezi az értesítéseket, hogy értesüljön az új időpontokról.</li>
+          <li>Az alsó sávja <strong>Naptár · Ügyfelek · Saját jelentés · Beállítások</strong>. A Naptárban az <strong>Én | Csapat</strong> kapcsoló csak a saját vagy mindenki időpontjait mutatja.</li>
+          <li>A kilépéshez a <strong>Beállítások → Kilépés a csapatból</strong> menüpontra lép.</li>
+        </ol>
+        <ul>
+          <li>Minden borbély csak egy telefonon van bejelentkezve.</li>
+          <li>A borbélyoknak nem kötelező az alkalmazást használniuk. Az időpontjaikat követheti a recepción lévő közös eszközön, és amikor az ügyfél megérkezik, elirányíthatja az alkalmazást nem használó borbélyhoz.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Jelentkezzen be számítógépről vagy táblagépről</summary>
+        <p>A recepciós táblagépnek vagy az üzlet számítógépének nincs szüksége az alkalmazásra: a böngészőből jelentkezik be.</p>
+        <ol>
+          <li>A vezető telefonján nyissa meg a <strong>Csapat</strong> fület, majd a <strong>Webes bejelentkezés</strong> → <strong>Számítógép és táblagép</strong> menüpontot.</li>
+          <li>Válassza ki a típust: <strong>Közös eszköz (recepció)</strong> vagy <strong>Vezetői bejelentkezés</strong>. Adjon nevet az eszköznek (például „Recepciós táblagép”), és válassza ki a munkamenet hosszát (3–12 hónap).</li>
+          <li>Koppintson a <strong>Kód kérése</strong> gombra. A kód 10 percig érvényes, és egyszer használható.</li>
+          <li>A számítógépen vagy a táblagépen nyissa meg a böngészőben a <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> címet, és adja meg a kódot.</li>
+        </ol>
+        <ul>
+          <li><strong>Közös eszköz</strong> (legfeljebb 2): látja az egész csapat naptárát, időpontot vesz fel, módosítja az online időpontok idejét, áthelyez egy időpontot másik borbélyhoz, fizetést fogad és kiadásokat rögzít. A jelentések és a vezetői beállítások le vannak zárva.</li>
+          <li><strong>Vezetői bejelentkezés</strong> (legfeljebb 3): saját számítógépe vagy táblagépe, jelentésekkel és beállításokkal.</li>
+          <li>A munkamenetek név szerint vannak felsorolva. Vezetőként bármikor távolról lezárhat egyet a <strong>Csapat → Webes bejelentkezés</strong> menüpontban (hasznos egy otthagyott eszköznél).</li>
+          <li>A számítógép nem kap push-értesítéseket; ezekhez használja az alkalmazást.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Kiadások rögzítése</summary>
+        <p>Kiadást csak a vezető és a közös eszköz rögzíthet; a borbélyok nem.</p>
+        <ul>
+          <li><strong>A közös eszközön</strong>: az alsó sávban nyissa meg a <strong>Menü → Kiadások → + Kiadás hozzáadása</strong> menüpontot. Töltse ki a <strong>Dátum</strong>, <strong>Kategória</strong> (Fogyóeszközök / Fix / Berendezés / Egyéb), <strong>Kiadás neve</strong> és <strong>Összeg</strong> mezőt, majd koppintson a <strong>Mentés</strong> gombra. A dátum és az összeg kötelező. Ugyanez az ablak az utolsó 3 hónapot listázza; a közös eszköz csak a közös eszközökön megadott kiadásokat látja.</li>
+          <li><strong>Vezető</strong>: a <strong>Jelentések</strong> fülön koppintson a <strong>Kiadások</strong> dobozra a kiadáslista megnyitásához. A dobozon lévő <strong>+ Kiadás hozzáadása</strong> közvetlenül új kiadáshoz visz.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Beállítások: mi hol van?</summary>
+        <ul>
+          <li><strong>Team beállítások</strong> (a Csapat fülön): A borbélyok látják egymás naptárát · A borbélyok látják az ügyfelek telefonszámát (alapértelmezés szerint kikapcsolva) · A borbélyok látják a saját bevételüket · Én is borbélyként dolgozom · Értesítsen a többi borbély online foglalásairól (alapértelmezés szerint kikapcsolva).</li>
+          <li><strong>Munkaidő</strong> (a Beállításokban): az egyes napok órái, valamint az <strong>Ideiglenes szünet</strong> ünnepnapokra és különleges napokra. Ezeken a napokon az online foglalás zárva van; a meglévő időpontok nem törlődnek.</li>
+          <li><strong>Szolgáltatások és árak</strong> (a Beállításokban): a szolgáltatás neve, ára és időtartama.</li>
+          <li><strong>Online foglalás</strong> (a Beállításokban): az ügyfél választ-e borbélyt, vagy az üzlet jelöli ki, mennyi előzetes értesítés szükséges, és a foglalási időpontok.</li>
+          <li><strong>Jelentések</strong>: borbélyonként a kihasználtság, a ledolgozott napok és órák, az online arány és a meg nem jelenések.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Borbély eltávolítása</summary>
+        <ol>
+          <li>A vezető telefonján nyissa meg a <strong>Csapat</strong> fület.</li>
+          <li>Koppintson a borbély sorára a <strong>Borbélyok</strong> listában.</li>
+          <li>Az oldalán koppintson a piros <strong>Inaktiválás</strong> gombra. A közelgő időpontjai átkerülnek egy másik borbélyhoz; a múltbeli időpontok nála maradnak.</li>
+          <li>Az inaktív borbély rejtve marad a naptárban és az ügyfeleknek szóló oldalon. Végleges törléséhez nyissa meg az <strong>Inaktív borbélyok</strong> listát a Csapat fülön, jelölje ki a borbélyt, és koppintson a <strong>Törlés</strong> gombra.</li>
+        </ol>
+        <p>Ha egy borbély a saját telefonjáról kilép a csapatból, a listában <strong>Alkalmazás nélkül</strong> állapotban jelenik meg, és megtartja a helyét a csomagjában, amíg el nem távolítja.</p>
+      </details>
+
+      <details>
+        <summary>11. Csomagváltás és az előfizetés lejárta</summary>
+        <ul>
+          <li>Az 5-ről 10-re váltás azonnal életbe lép. Ha 10-ről 5-re vált, a módosítás az aktuális időszak végén kezdődik, és az 5-ös korlát feletti borbélyok (a vezető soha) automatikusan inaktívvá válnak.</li>
+          <li>Ha az előfizetés lejár, a naptár csak olvasható lesz, és az online link nem fogad új foglalásokat. Minden fülön piros doboz jelenik meg: <strong>Előfizetés megújítása</strong> · <strong>Folytatás egyéni borbélyként</strong> · <strong>A Team adatainak letöltése fájlként</strong>. A borbélyok láthatják az időpontjaikat, de semmit sem módosíthatnak.</li>
+          <li><strong>Folytatás egyéni borbélyként</strong>: a saját időpontjai, az összes ügyfél és a kiadások az Ön telefonjára kerülnek. A többi borbély időpontjai csak a letöltött Excel-fájlban maradnak meg.</li>
+          <li>Ha megújítja, ott folytatja, ahol abbahagyta. Ha nem, a Team adatai 180 nap után törlődnek.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">Team GYIK</div>
+
+      <details>
+        <summary>Mi a különbség a Team és a Pro + Online között?</summary>
+        <p>A Team több borbélynak szól: közös naptár és egy foglalási link, ahol az ügyfelek borbélyt választhatnak.</p>
+      </details>
+
+      <details>
+        <summary>A borbélyok fizetnek?</summary>
+        <p>Nem. Az előfizetést csak a vezető vásárolja meg.</p>
+      </details>
+
+      <details>
+        <summary>Mi van, ha egy borbélynak nincs alkalmazása?</summary>
+        <p>Adja hozzá név szerint. Az időpontjait Ön vagy a közös eszköz rögzíti, a meghívót pedig később is elküldheti.</p>
+      </details>
+
+      <details>
+        <summary>A meghívó link nem működik, vagy lejárt.</summary>
+        <p>Küldje el újra a borbély sorából. 7 napig érvényes, és egyszer használható.</p>
+      </details>
+
+      <details>
+        <summary>Melyik borbélyt kapja az ügyfél?</summary>
+        <p>Az Online foglalás beállításától függ: vagy az ügyfél választ, vagy az üzlet jelöli ki.</p>
+      </details>
+
+      <details>
+        <summary>Miért nem törölhetek egy borbélyt rögtön?</summary>
+        <p>Koppintson előbb az <strong>Inaktiválás</strong> gombra, majd <strong>Törölje</strong> az inaktív borbélyok listájából.</p>
+      </details>
+
+      <details>
+        <summary>Betelt a csomagom.</summary>
+        <p>Váltson magasabb csomagra, vagy távolítson el egy borbélyt, akire már nincs szüksége. Ha Ön a vezető, és nem vág hajat, kapcsolja ki az <strong>„Én is borbélyként dolgozom”</strong> beállítást.</p>
+      </details>
+
+      <details>
+        <summary>Telefont cseréltem.</summary>
+        <p><strong>Vezető:</strong> telepítse az alkalmazást az új telefonra, végezze el az üdvözlő lépéseket, és használja ugyanazt az áruházfiókot (az előfizetésnek aktívnak kell lennie). A linkje és a Team általában automatikusan visszatér; ha nem, lépjen a <strong>Beállítások → Online foglalás</strong> menüpontra, és koppintson a <strong>Linkem visszaállítása</strong> gombra, vagy folytassa Google- vagy Apple-fiókkal. A régi telefon elveszíti a hozzáférést.</p>
+        <p>Ha Androidról iPhone-ra (vagy fordítva) vált, az előfizetés nem vihető át a platformok között. <a href="#support-form">Lépjen velünk kapcsolatba</a>, és áthelyezzük a linkjét; ne hozzon létre újat.</p>
+        <p><strong>Borbély:</strong> a vezető a borbély oldalán a <strong>Telefonja leválasztása</strong> gombra koppint, és új meghívót küld (7 napig érvényes, egyszer használható). A borbély telepíti az alkalmazást az új telefonra, és rákoppint a linkre.</p>
+      </details>
+
+      <details>
+        <summary>Mi van, ha nincs internet?</summary>
+        <p>A naptár az utolsó ismert állapotot mutatja, és időpontot nem lehet felvenni.</p>
+      </details>
+
+      <details>
+        <summary>Mennyi ideig őrzik az adataimat?</summary>
+        <p>Az időpontokat és kiadásokat 24 hónapig; az ügyfélrekordokat, amíg előfizető. Ha az előfizetés lejár, az adatok 180 nap után törlődnek. Lásd az <a href="/barbernote/privacy#team">Adatvédelmi irányelveket</a>.</p>
+      </details>
+
+      <details>
+        <summary>Hogyan törölhetem a Team adataimat?</summary>
+        <p>Csak a vezető teheti meg: <strong>Beállítások → Fiók és adatok → „Linkem, Google-kapcsolatom és Team-adataim törlése” (iPhone-on: „Apple-kapcsolatom”)</strong>. Az adatai fájlként letöltődnek, mielőtt bármi törlődne. Az időpontok, ügyfelek, kiadások, valamint a borbélyok nevei és fotói törlődnek, a borbélyok bejelentkezései és webes munkamenetei pedig megszűnnek. Az előfizetést külön mondja le az áruházban.</p>
+        <p>Ha már nincs meg az alkalmazás, kérje tőlünk e-mailben vagy az űrlapon (lásd: <a href="#delete-account">Törölje linkjét és fiókját</a>). Így nem készül mentésfájl. A borbély, akinek kérdése van a saját adatairól, az üzlettől vagy tőlünk kérdezhet.</p>
+      </details>
+
+      <details>
+        <summary>Keverhet az üzlet Androidot és iPhone-t?</summary>
+        <p>Igen. Ha a vezető platformot vált, lépjen velünk kapcsolatba, és áthelyezzük a linkjét.</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>Törölje BarberNote linkjét és fiókját</h2>
+      <p>Egyéni borbély esetén a BarberNote nem vezet fiókokat a naptárhoz: az időpontjai, ügyfelei és kasszabejegyzései csak a telefonján vannak (a Team csomagokról lásd lejjebb a <a href="#delete-team">Team</a> részt). Ha az online foglalást használja, a foglalási linkje és a Google-fiókjához (Androidon) vagy Apple-fiókjához (iPhone-on) való kapcsolata a szerverünkön tárolódik. Bármikor törölheti őket — az alkalmazásban, vagy tőlünk kérve.</p>
+
+      <h3>Törlés az alkalmazásban</h3>
+      <ol>
+        <li>Nyissa meg a BarberNote-ot, és lépjen a <span class="ui">Beállítások → Online foglalás</span> menüpontra.</li>
+        <li>Görgessen az aljára, és koppintson a <span class="ui">„Linkem és Google-kapcsolatom törlése”</span> gombra (iPhone-on: <span class="ui">„Linkem és Apple-kapcsolatom törlése”</span>).</li>
+        <li>Erősítse meg a <span class="ui">Törlés</span> gombbal. Ezt fogja látni: „A linkjét töröltük.”</li>
+      </ol>
+
+      <h3>Törlés az alkalmazás nélkül</h3>
+      <p>Ha már nincs meg az alkalmazás, küldjön nekünk kérést:</p>
+      <ul>
+        <li>használja az <a href="#support-form" data-topic="delete">alábbi űrlapot</a>, és válassza a <span class="ui">„Linkem / fiókom törlése”</span> témát, vagy</li>
+        <li>írjon a <a class="support-email" href="#">support@elolabs.app</a> címre.</li>
+      </ul>
+      <p>Kérjük, adja meg a link nevét (például <em>book.elolabs.app/b/your-shop</em>). Hogy megbizonyosodjunk róla, hogy a kérés a link tulajdonosától érkezik, WhatsApp-üzenetet küldünk a foglalási oldalán megjelenő üzleti telefonszámra, és megerősítést kérünk. A linkjét a megerősítés után 7 napon belül töröljük.</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">Törlés kérése →</a>
+
+      <h3>Mi törlődik</h3>
+      <ul>
+        <li>A foglalási linkje és minden, ami rajta van: az üzlet neve, telefonszáma, címe, munkaideje, szolgáltatásai és árai.</li>
+        <li>A Google- vagy Apple-fiók kapcsolata.</li>
+        <li>Az online foglalási adatai: foglalt időpontok, az ügyfeleket jóváhagyó beállítások, értesítési token és előfizetési azonosítók.</li>
+        <li>Az ügyfelei online foglalásai, a nevükkel és telefonszámukkal együtt. Az ügyfelek többé nem nyithatják meg a linkjét vagy az online foglalásaikat.</li>
+      </ul>
+
+      <h3>Mi marad meg</h3>
+      <ul>
+        <li><strong>A link neve</strong> (és az esetleges korábbi linknevek) személyes adatok nélkül egy zárolt listán marad, hogy senki más ne vehesse át a linkjét, és ne kaphassa meg az ügyfeleit. Újra nem használható — Ön sem használhatja.</li>
+        <li><strong>A naptára</strong> (Team csomag nélküli egyéni borbélyok) — időpontok, ügyfelek, jegyzetek, kassza — sosem jut el a szerverünkre, ezért nincs nálunk. A telefonján marad, amíg Ön ott nem törli (Beállítások → „Összes adat törlése”), vagy el nem távolítja az alkalmazást.</li>
+      </ul>
+
+      <h3 id="delete-team">Team</h3>
+      <ul>
+        <li><strong>Az alkalmazásban (vezető):</strong> lépjen a <span class="ui">Beállítások → Fiók és adatok → „Linkem, Google-kapcsolatom és Team-adataim törlése”</span> menüpontra (iPhone-on: <span class="ui">„…Apple-kapcsolatom…”</span>). Az adatai előbb fájlként letöltődnek, majd törlődnek.</li>
+        <li><strong>Mi törlődik:</strong> időpontok, ügyfelek, kiadások, valamint a borbélyok nevei és fotói. A borbélyok bejelentkezései és webes munkamenetei megszűnnek. A link neve zárolt listán marad, és újra nem használható.</li>
+        <li><strong>Az alkalmazás nélkül:</strong> a fenti űrlap vagy e-mail a Team esetén is működik. A tulajdonjogot WhatsApp-üzenettel igazoljuk az üzleti telefonszámon, és a megerősítés után 7 napon belül törlünk. Így nem készül mentésfájl.</li>
+        <li><strong>Előfizetés:</strong> mondja le külön az áruházban. A törlés nem mondja le.</li>
+        <li><strong>Ki kérheti:</strong> törlést csak a vezető kérhet. A borbély a saját adataival kapcsolatban az üzlethez vagy hozzánk fordulhat.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>Az előfizetése folytatódik.</strong> A link törlése nem mondja le az előfizetést. A fizetés leállításához mondja le a Google Playben vagy az App Store-ban (lásd fent: „Hogyan mondhatom le az előfizetésemet?”).</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">Küldjön nekünk üzenetet</div>
+      <p class="form-sub">Nem találja a választ fent? Szívesen segítünk.</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">Az Ön neve</label>
+          <input type="text" id="name" name="name" placeholder="Kovács János" required />
+        </div>
+        <div class="field">
+          <label for="email">E-mail-cím</label>
+          <input type="email" id="email" name="email" placeholder="on@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">Téma</label>
+          <select id="topic" name="topic">
+            <option value="bug">Hibajelentés</option>
+            <option value="billing">Számlázás / Előfizetés</option>
+            <option value="feature">Funkciókérés</option>
+            <option value="delete">Linkem / fiókom törlése</option>
+            <option value="other">Egyéb</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Üzenet</label>
+          <textarea id="message" name="message" placeholder="Írja le a problémáját vagy kérdését..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Üzenet küldése →</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ Az üzenet elküldve! 1–2 munkanapon belül válaszolunk.</div>
+
+      <p class="direct-email">Vagy írjon közvetlenül a <a id="support-email-link" href="#">support@elolabs.app</a> címre</p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">Adatvédelmi irányelvek</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"Küldés...","send":"Üzenet küldése →","err":"Hiba történt. Kérjük, írjon közvetlenül a support@elolabs.app címre","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>

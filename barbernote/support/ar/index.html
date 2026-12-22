@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الدعم — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'ar', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">→ BarberNote</a>
+    <span class="nav-brand">الدعم</span>
+    <details class="lang-switch"><summary aria-label="اللغة"><span aria-hidden="true">🌐</span> <span lang="ar">العربية</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar" aria-current="true">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">مركز المساعدة</div>
+    <h1>كيف يمكننا مساعدتك؟</h1>
+    <p class="sub">تصفّح الأسئلة الشائعة أدناه أو أرسل لنا رسالة. نردّ عادةً خلال 1–2 من أيام العمل.</p>
+
+    <div class="delete-notice">
+      <span>هل تريد حذف رابط الحجز عبر الإنترنت وحسابك؟</span>
+      <a href="#delete-account">احذف رابطك وحسابك ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">الأسئلة الشائعة</div>
+
+      <details>
+        <summary>هل BarberNote مجاني فعلًا؟</summary>
+        <p>نعم. تحصل على تجربة مجانية لـ 150 موعدًا مع وصول كامل إلى الجدول والعملاء والصندوق والتقارير — بلا حدّ زمني وبلا بطاقة ائتمان. بعد أن تستنفد التجربة، يلغي BarberNote Pro حدّ المواعيد. تبقى السمات واللغات والنسخ الاحتياطي مجانية للجميع. الحجز عبر الإنترنت، أي رابط الحجز الشخصي الخاص بك، جزء من اشتراك Pro + Online.</p>
+      </details>
+
+      <details>
+        <summary>هل بياناتي خاصة وآمنة؟</summary>
+        <p>بالنسبة إلى حلاق منفرد (بدون خطة Team)، يُخزَّن جدولك — المواعيد والعملاء والملاحظات وسجلات الصندوق — على جهازك فقط. لا نستلمه أبدًا ولا نشاركه مع أحد، وتعمل هذه الميزات دون اتصال بالإنترنت. أمّا خطط Team فتحفظ السجلات المشتركة للصالون على خوادمنا.</p>
+        <p>إذا كنت تستخدم الحجز عبر الإنترنت، فلا يُخزَّن على خادمنا إلا ما يحتاجه رابط الحجز: بيانات صالونك وخدماته، والأوقات المشغولة في جدولك (الأوقات فقط، بلا أسماء)، والحجوزات التي يجريها العملاء عبر رابطك. راجع <a href="/barbernote/privacy">سياسة الخصوصية</a> للتفاصيل.</p>
+      </details>
+
+      <details>
+        <summary>هل أحتاج إلى اتصال بالإنترنت لاستخدام BarberNote؟</summary>
+        <p>ليس للجدول إذا كنت تعمل وحدك (تحتاج خطط Team إلى اتصال). تُخزَّن مواعيدك وعملاؤك وسجلات الصندوق والتقارير على جهازك وتعمل دون اتصال.</p>
+        <p>تحتاج إلى اتصال بالإنترنت لشراء اشتراك أو استعادته، وللحجز عبر الإنترنت: يعمل رابط الحجز على خادمنا، ويحتاج التطبيق إلى اتصال لاستقبال الحجوزات الجديدة عبر الإنترنت وللحفاظ على تحديث أوقاتك الفارغة. إذا تعذّر على التطبيق الوصول إلى خادمنا، يعرض الجدول “لا يوجد اتصال: الحجوزات عبر الإنترنت لا تتحدّث”.</p>
+      </details>
+
+      <details>
+        <summary>كيف أستعيد عملية شراء؟</summary>
+        <p>إذا أعدت تثبيت التطبيق أو بدّلت جهازك، افتح شاشة الاشتراك واضغط على “استعادة المشتريات”. يُستعاد اشتراكك عبر المتجر الذي اشتريته منه — حساب Apple على iPhone أو حساب Google Play على Android. لاحظ أن الاشتراك المشترى على إحدى المنصّتين لا يمكن نقله إلى الأخرى. إذا كنت تستخدم الحجز عبر الإنترنت، فراجع أدناه “غيّرت هاتفي أو أعدت تثبيت التطبيق”.</p>
+      </details>
+
+      <details>
+        <summary>كيف ألغي اشتراكي؟</summary>
+        <p>تُدار الاشتراكات (Pro وPro + Online وTeam) من المتجر الذي اشتريتها منه. يبقى وصولك قائمًا حتى نهاية فترة الفوترة.</p>
+        <ul>
+          <li><strong>Android:</strong> افتح Google Play ← اضغط على صورة ملفك الشخصي ← المدفوعات والاشتراكات ← الاشتراكات ← BarberNote ← إلغاء الاشتراك.</li>
+          <li><strong>iPhone:</strong> افتح الإعدادات ← اضغط على اسمك ← الاشتراكات ← BarberNote ← إلغاء الاشتراك.</li>
+        </ul>
+        <p>إلغاء تثبيت التطبيق أو حذف رابط الحجز لا يلغي اشتراكك.</p>
+      </details>
+
+      <details>
+        <summary>كيف أنشئ نسخة احتياطية من بياناتي؟</summary>
+        <p>انتقل إلى الإعدادات ← النسخ الاحتياطي ← إنشاء نسخة احتياطية. تُحفظ بيانات صالونك كملف JSON وتُفتح قائمة المشاركة في جهازك، فيمكنك إرساله إلى نفسك عبر WhatsApp أو حفظه في تخزينك السحابي أو الاحتفاظ به محليًا. الخطوات نفسها على iPhone وAndroid. تعرض الإعدادات أيضًا تاريخ آخر نسخة احتياطية، ويذكّرك الجدول إذا مرّ شهر.</p>
+      </details>
+
+      <details>
+        <summary>كيف أستعيد بياناتي من نسخة احتياطية؟</summary>
+        <p>انتقل إلى الإعدادات ← النسخ الاحتياطي ← الاستعادة من نسخة احتياطية، ثم اختر ملف النسخة الاحتياطية من جهازك. قبل أن يتغيّر أي شيء، يعرض لك BarberNote تاريخ الملف وعدد العملاء والمواعيد والمصروفات التي يحتويها. تُستبدل سجلاتك الحالية بالنسخة الاحتياطية، لذا أنشئ نسخة جديدة أولًا إذا لم تكن متأكدًا. لا يتأثر اشتراك Pro الخاص بك بالاستعادة.</p>
+      </details>
+
+      <details>
+        <summary>هل يمكنني حجز المواعيد كل 15 دقيقة؟</summary>
+        <p>نعم. انتقل إلى الإعدادات ← الفاصل الزمني للمواعيد واختر 15 أو 30 دقيقة — بحسب ما يناسب صالونك. تتبع مدة كل موعد خدماتك، فتأخذ الأعمال الأطول المساحة المناسبة في جدولك.</p>
+      </details>
+
+      <details>
+        <summary>التطبيق بلغة خاطئة. كيف أغيّرها؟</summary>
+        <p>انتقل إلى الإعدادات ← اللغة واختر لغتك المفضلة. يدعم BarberNote 20 لغة: Türkçe وEnglish وEspañol وFrançais وPortuguês وItaliano وPolski وBahasa Indonesia والعربية وTiếng Việt وไทย وहिन्दी وРусский وБългарски وMagyar وDeutsch وNederlands وSvenska وΕλληνικά وRomână. صفحة الحجز عبر الإنترنت الخاصة بك متاحة بنفس اللغات الـ 20.</p>
+      </details>
+
+      <details>
+        <summary>ما هي الإشعارات الأسبوعية والشهرية؟</summary>
+        <p>إذا سمحت بالإشعارات، يرسل لك BarberNote ملخصًا قصيرًا كل يوم اثنين وفي اليوم الأول من كل شهر — يُظهر عدد المواعيد المكتملة ودخلك والإكراميات والمصروفات وصافي الربح لتلك الفترة.</p>
+      </details>
+
+      <div class="faq-title sub-title">الحجز عبر الإنترنت</div>
+
+      <details>
+        <summary>ما هو الحجز عبر الإنترنت؟</summary>
+        <p>مع اشتراك Pro + Online تحصل على رابط حجز خاص بك (مثل book.elolabs.app/b/your-shop). شاركه على Instagram أو WhatsApp أو كرمز QR. يفتحه العملاء في متصفحهم، ويرون أوقاتك الفارغة يومًا بيوم ضمن ساعات عملك، ثم يحجزون — دون تثبيت تطبيق ودون إنشاء حساب. يصل الحجز إلى جدولك وتتلقى إشعارًا. لا توجد عمولة ولا رسوم على كل حجز.</p>
+        <p>يعمل الحجز عبر الإنترنت على iPhone وAndroid. لإعداده، انتقل إلى الإعدادات ← الحجز عبر الإنترنت.</p>
+      </details>
+
+      <details>
+        <summary>هل يمكنني الموافقة على حجوزات بعض العملاء قبل تأكيدها؟</summary>
+        <p>نعم. افتراضيًا يمكن لكل عميل الحجز فورًا. افتح بطاقة العميل وأوقف “يمكنه الحجز فورًا”: عندها تنتظر حجوزات هذا العميل عبر الإنترنت موافقتك في الجدول. إذا لم تردّ، ينتهي الطلب قبل الموعد بـ 30 دقيقة (أو بعد 24 ساعة، أيهما أسبق).</p>
+      </details>
+
+      <details>
+        <summary>ماذا يحدث لرابطي إذا انتهى اشتراكي؟</summary>
+        <p>تبقى صفحتك متاحة لكنها تتوقف عن استقبال حجوزات جديدة: يرى العملاء “الحجز عبر الإنترنت غير متاح حاليًا” مع زرّي الاتصال وWhatsApp الخاصين بك. لا تُلغى الحجوزات الحالية. يبقى رابطك محجوزًا لك ويعمل من جديد بمجرد أن تعيد الاشتراك. يستمر باقي BarberNote في العمل كما كان.</p>
+      </details>
+
+      <details>
+        <summary>غيّرت هاتفي أو أعدت تثبيت التطبيق. كيف أستعيد رابطي؟</summary>
+        <p>ثبّت BarberNote وتأكد أن حساب المتجر على هاتفك هو الذي اشتركت به.</p>
+        <ul>
+          <li><strong>تلقائيًا:</strong> ما دام اشتراك Pro + Online نشطًا، يعثر BarberNote على رابطك عبر اشتراكك وينقله إلى الهاتف الجديد — غالبًا دون أن تفعل شيئًا. سترى “تم نقل رابطك إلى هذا الهاتف.” على شاشة الحجز عبر الإنترنت.</li>
+          <li><strong>بحساب Google:</strong> إذا لم يعد رابطك من تلقاء نفسه، فانتقل إلى الإعدادات ← الحجز عبر الإنترنت واضغط على “المتابعة باستخدام Google”. اختر حساب Google الذي استخدمته عند إنشاء رابطك. إذا رأيت “لا يوجد رابط مرتبط بهذا الحساب”، فاختر حساب Google آخر على هاتفك.</li>
+          <li><strong>على iPhone،</strong> تابع باستخدام Apple بدلًا من ذلك، بحساب Apple الذي أنشأت به رابطك.</li>
+          <li><strong>إذا لم يُعثر على اشتراكك،</strong> فاضغط على “استعادة رابطي” في شاشة الحجز عبر الإنترنت (أو “استعادة المشتريات” في شاشة الاشتراك).</li>
+        </ul>
+        <p>ينتقل رابطك إلى الهاتف الجديد، ولا يعود الهاتف القديم قادرًا على إدارته. نقل الرابط بين iPhone وAndroid غير مدعوم تلقائيًا — <a href="#support-form">تواصل معنا</a> وسنساعدك.</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">الفريق</div>
+      <p class="faq-intro">Team مخصّص للصالونات التي فيها أكثر من حلاق: جدول مشترك ورابط حجز واحد عبر الإنترنت وتقويم منفصل لكل حلاق. يحتاج Team إلى اتصال بالإنترنت.</p>
+
+      <details>
+        <summary>1. اختر خطة واشترها</summary>
+        <ol>
+          <li>اضغط على <strong>الإعدادات</strong> في الشريط السفلي، ثم على صف <strong>الفريق</strong>.</li>
+          <li>اختر تبويب <strong>الفريق</strong> في الأعلى.</li>
+          <li>اختر <strong>شهري</strong> أو <strong>سنوي</strong>.</li>
+          <li>اختر خطة: <strong>Team 5 + Online</strong> (حتى 5 حلاقين، بمن فيهم المدير) أو <strong>Team 10 + Online</strong> (حتى 10 حلاقين).</li>
+          <li>اضغط على <strong>متابعة</strong> وأكّد في شاشة الدفع الخاصة بالمتجر.</li>
+        </ol>
+        <p><strong>ملاحظة:</strong> يُسحب المبلغ من حساب المتجر المحدد على هاتفك (Google Play أو App Store). يتجدد الاشتراك تلقائيًا؛ وتلغيه من شاشة الاشتراكات في المتجر.</p>
+      </details>
+
+      <details>
+        <summary>2. أعدّ رابط الحجز عبر الإنترنت</summary>
+        <ol>
+          <li>عند اكتمال الشراء، يفتح التطبيق شاشة الحجز عبر الإنترنت من تلقاء نفسه.</li>
+          <li>اضغط على <strong>المتابعة باستخدام Google</strong> (على iPhone، <strong>المتابعة باستخدام Apple</strong>) واختر حسابك. يرتبط الرابط بهذا الحساب، فيبقى لك إذا غيّرت هاتفك.</li>
+          <li>اكتب اسمًا للرابط (مثل <em>classic-cuts</em>) واحفظ. سيبدو عنوانك هكذا: <em>book.elolabs.app/b/classic-cuts</em>.</li>
+        </ol>
+        <p>إذا كان لديك رابط بالفعل، تُتخطّى هذه الخطوة ويبقى رابطك كما هو.</p>
+      </details>
+
+      <details>
+        <summary>3. انقل صالونك إلى Team</summary>
+        <ol>
+          <li>بمجرد إعداد الرابط، تُفتح من تلقاء نفسها شاشة <strong>“صالونك ينتقل إلى Team”</strong>. ينتقل عملاؤك ومواعيدك ومصروفاتك إلى الجدول المشترك؛ ولا تُحذف السجلات الموجودة على هاتفك.</li>
+          <li>اضغط على <strong>بدء النقل</strong>.</li>
+          <li>يُنشأ أولًا ملف نسخة احتياطية: في قائمة المشاركة اختر Drive (أو Gmail) واحفظه لنفسك.</li>
+          <li>انتظر حتى تنتهي شاشة <strong>“جارٍ نقل بياناتك إلى الفريق”</strong>. لا تُغلق التطبيق.</li>
+        </ol>
+        <p>إذا لم تُفتح الشاشة، أو توقّف النقل في منتصفه، فلا بأس: يمكنك المتابعة من حيث توقفت عبر المربع البرتقالي <strong>Team 5 + Online · إكمال النقل</strong> في أعلى الإعدادات، أو عبر الشريط <strong>“الانتقال إلى Team متوقف مؤقتًا · متابعة”</strong> في الجدول.</p>
+      </details>
+
+      <details>
+        <summary>4. شاشة الفريق وقائمة البدء</summary>
+        <ol>
+          <li>الشريط السفلي أصبح الآن <strong>الجدول · العملاء · الفريق · التقارير · الإعدادات</strong>. افتح تبويب <strong>الفريق</strong>.</li>
+          <li>يظهر في الأعلى عدّاد مثل <strong>“1 / 5 حلاقين”</strong> (الحلاقون المضافون / حدّ الخطة).</li>
+          <li>يحتوي مربع <strong>البدء</strong> على أربعة عناصر: <strong>تحقق من رابطك</strong> · <strong>أضف حلاقيك</strong> · <strong>تحقق من الساعات</strong> · <strong>تحقق من الخدمات</strong>.</li>
+          <li>الضغط على عنصر يفتح الشاشة المطابقة. عند إنجاز المهمة تظهر عليها علامة صح خضراء؛ وعند إنجاز العناصر الأربعة تختفي القائمة.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. أضف الحلاقين وادعهم</summary>
+        <p>يمكن إضافة حلاق دون أن يكون لديه التطبيق: أدخل اسمه أولًا وأرسل الدعوة لاحقًا.</p>
+        <ol>
+          <li>افتح تبويب <strong>الفريق</strong> واضغط على <strong>إضافة حلاق</strong>.</li>
+          <li>اكتب <strong>اسم الحلاق</strong> واضغط على <strong>إضافة</strong>. يظهر الحلاق في القائمة ويزداد العدّاد (مثل 2 / 5).</li>
+          <li>اضغط على صف الحلاق في قائمة <strong>الحلاقون</strong>. ستجد في صفحته: <strong>الاسم</strong> و<strong>الصورة</strong> (تُعرض الصورة عندما يختار العملاء حلاقًا) · <strong>إرسال الدعوة</strong> · <strong>يستقبل حجوزات الإنترنت</strong> (عند إيقافه لا يظهر الحلاق في صفحة العميل) · <strong>استخدام ساعات الصالون</strong> (أوقفه لمنح الحلاق أيامًا وساعات منفصلة؛ ولا يمكنه تجاوز ساعات الصالون) · <strong>استراحة منتظمة</strong> · <strong>فصل هاتفه</strong> و<strong>إيقاف</strong> (أحمر).</li>
+          <li>اضغط على <strong>إرسال الدعوة</strong>. تُفتح رسالة جاهزة تتضمن رابطي متجري iPhone وAndroid والتعليمات بالضغط على رابط الدعوة بعد التثبيت. أرسلها عبر WhatsApp أو تطبيق آخر.</li>
+        </ol>
+        <ul>
+          <li>رابط الدعوة صالح لمدة 7 أيام، ويعمل مرة واحدة، ولا يحتاج إلى كلمة مرور.</li>
+          <li><strong>ملاحظة:</strong> إذا أرسلتها بالبريد الإلكتروني، فتأكد أن الرسالة غادرت صندوق الصادر فعلًا. WhatsApp أكثر أمانًا.</li>
+          <li>تعرض القائمة حالة كل حلاق: <strong>أُرسلت الدعوة</strong> أو <strong>انضم</strong> أو <strong>بدون تطبيق</strong>. إذا انتهت صلاحية دعوة، فأرسلها من جديد من المكان نفسه.</li>
+          <li><strong>أعمل أيضًا حلاقًا:</strong> إذا كنت أنت، المدير، تستقبل مواعيد أيضًا، فأنت تشغل مقعد حلاق واحدًا. وإذا كنت تملك الصالون أو تديره فقط، فأوقف <strong>“أعمل أيضًا حلاقًا”</strong> في إعدادات Team؛ عندها يمكنك إضافة 5 حلاقين في خطة الـ 5 حلاقين. (إذا كانت لديك مواعيد قادمة، يُطلب منك نقلها أولًا.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. ما يفعله الحلاق (على هاتفه)</summary>
+        <ol>
+          <li>يثبّت الحلاق BarberNote على هاتفه ويضغط على الرابط في الرسالة.</li>
+          <li>تُفتح شاشة الانضمام: إذا كان الاسم صحيحًا يضغط على <strong>انضمام</strong>؛ وإذا وصلت الدعوة إلى الشخص الخطأ، يضغط على <strong>“لست …”</strong>.</li>
+          <li>يسمح بالإشعارات حتى يعرف بالمواعيد الجديدة.</li>
+          <li>شريطه السفلي هو <strong>الجدول · العملاء · تقريري · الإعدادات</strong>. في الجدول، يعرض المفتاح <strong>أنا | الفريق</strong> مواعيده فقط أو مواعيد الجميع.</li>
+          <li>للمغادرة، يذهب إلى <strong>الإعدادات ← مغادرة الفريق</strong>.</li>
+        </ol>
+        <ul>
+          <li>كل حلاق مسجَّل الدخول على هاتف واحد فقط.</li>
+          <li>ليس على الحلاقين استخدام التطبيق. يمكنك متابعة مواعيدهم على الجهاز المشترك في الاستقبال، وعندما يصل العميل توجّهه إلى الحلاق الذي لا يستخدم التطبيق.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. الدخول من حاسوب أو جهاز لوحي</summary>
+        <p>لا يحتاج الجهاز اللوحي في الاستقبال أو حاسوب الصالون إلى التطبيق: تدخل من المتصفح.</p>
+        <ol>
+          <li>على هاتف المدير، افتح تبويب <strong>الفريق</strong>، ثم <strong>الدخول عبر الويب</strong> ← <strong>الحاسوب والجهاز اللوحي</strong>.</li>
+          <li>اختر النوع: <strong>جهاز مشترك (الاستقبال)</strong> أو <strong>دخول المدير</strong>. أعطِ الجهاز اسمًا (مثل “جهاز الاستقبال”) واختر مدة الجلسة (من 3 إلى 12 شهرًا).</li>
+          <li>اضغط على <strong>الحصول على رمز</strong>. الرمز صالح لمدة 10 دقائق ويعمل مرة واحدة.</li>
+          <li>على الحاسوب أو الجهاز اللوحي، افتح <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> في المتصفح وأدخل الرمز.</li>
+        </ol>
+        <ul>
+          <li><strong>الجهاز المشترك</strong> (حتى 2): يرى جدول الفريق كله، ويضيف مواعيد، ويغيّر وقت المواعيد عبر الإنترنت، وينقل موعدًا إلى حلاق آخر، ويستلم الدفعات ويسجّل المصروفات. التقارير وإعدادات المدير مغلقة.</li>
+          <li><strong>دخول المدير</strong> (حتى 3): حاسوبك أو جهازك اللوحي، مع التقارير والإعدادات.</li>
+          <li>تُعرض الجلسات بالأسماء. بصفتك المدير، يمكنك إغلاق أي جلسة عن بُعد في أي وقت من <strong>الفريق ← الدخول عبر الويب</strong> (مفيد لجهاز نُسي).</li>
+          <li>لا يتلقى الحاسوب إشعارات فورية؛ استخدم التطبيق لها.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. تسجيل المصروفات</summary>
+        <p>المدير والجهاز المشترك فقط يمكنهما تسجيل المصروفات؛ أمّا الحلاقون فلا.</p>
+        <ul>
+          <li><strong>على الجهاز المشترك</strong>: في الشريط السفلي، افتح <strong>القائمة ← المصروفات ← + إضافة مصروف</strong>. املأ <strong>التاريخ</strong> و<strong>الفئة</strong> (المستلزمات / ثابتة / المعدات / أخرى) و<strong>اسم المصروف</strong> و<strong>المبلغ</strong>، ثم اضغط على <strong>حفظ</strong>. التاريخ والمبلغ إلزاميان. تعرض النافذة نفسها آخر 3 أشهر؛ ولا يرى الجهاز المشترك إلا المصروفات المدخلة على أجهزة مشتركة.</li>
+          <li><strong>المدير</strong>: في تبويب <strong>التقارير</strong>، اضغط على مربع <strong>المصروفات</strong> لفتح قائمة المصروفات. يذهب <strong>+ إضافة مصروف</strong> على المربع مباشرة إلى مصروف جديد.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. الإعدادات: ما الموجود وأين؟</summary>
+        <ul>
+          <li><strong>إعدادات Team</strong> (في تبويب الفريق): يرى الحلاقون جداول بعضهم · يرى الحلاقون هواتف العملاء (متوقف افتراضيًا) · يرى الحلاقون إيراداتهم · أعمل أيضًا حلاقًا · أخبرني بحجوزات الحلاقين الآخرين عبر الإنترنت (متوقف افتراضيًا).</li>
+          <li><strong>ساعات العمل</strong> (في الإعدادات): الساعات لكل يوم، و<strong>إغلاق مؤقت</strong> للعطلات والأيام الخاصة. يكون الحجز عبر الإنترنت مغلقًا في هذه الأيام؛ ولا تُلغى المواعيد الحالية.</li>
+          <li><strong>الخدمات والأسعار</strong> (في الإعدادات): اسم الخدمة وسعرها ومدتها.</li>
+          <li><strong>الحجز عبر الإنترنت</strong> (في الإعدادات): هل يختار العميل الحلاق أم يعيّنه الصالون، وكم من الإشعار المسبق مطلوب، وأوقات الحجز.</li>
+          <li><strong>التقارير</strong>: لكل حلاق، نسبة الإشغال والأيام والساعات المعمولة والحصة عبر الإنترنت وحالات عدم الحضور.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. إزالة حلاق</summary>
+        <ol>
+          <li>على هاتف المدير، افتح تبويب <strong>الفريق</strong>.</li>
+          <li>اضغط على صف الحلاق في قائمة <strong>الحلاقون</strong>.</li>
+          <li>في صفحته، اضغط على الزر الأحمر <strong>إيقاف</strong>. تُنقل مواعيده القادمة إلى حلاق آخر؛ وتبقى المواعيد السابقة لديه.</li>
+          <li>يُخفى الحلاق غير النشط من الجدول ومن صفحة العميل. لحذفه نهائيًا، افتح <strong>الحلاقون غير النشطين</strong> في تبويب الفريق، واختر الحلاق واضغط على <strong>حذف</strong>.</li>
+        </ol>
+        <p>إذا غادر حلاق الفريق من هاتفه، يظهر في القائمة بحالة <strong>بدون تطبيق</strong> ويحتفظ بمكانه في خطتك حتى تزيله.</p>
+      </details>
+
+      <details>
+        <summary>11. تغيير الخطط وانتهاء الاشتراك</summary>
+        <ul>
+          <li>الترقية من 5 إلى 10 تسري فورًا. وعند الانتقال من 10 إلى 5، يبدأ التغيير عند نهاية الفترة الحالية، ويصبح الحلاقون الزائدون عن حدّ الـ 5 (وليس المدير أبدًا) غير نشطين تلقائيًا.</li>
+          <li>إذا انتهى الاشتراك، يصبح الجدول للقراءة فقط ويتوقف رابط الإنترنت عن استقبال حجوزات جديدة. يظهر مربع أحمر في كل تبويب: <strong>تجديد الاشتراك</strong> · <strong>المتابعة كحلاق منفرد</strong> · <strong>تنزيل سجلات Team كملف</strong>. يستطيع الحلاقون رؤية مواعيدهم لكن لا يمكنهم تغيير أي شيء.</li>
+          <li><strong>المتابعة كحلاق منفرد</strong>: تأتي مواعيدك وكل العملاء والمصروفات إلى هاتفك. تبقى مواعيد الحلاقين الآخرين في ملف Excel الذي نزّلته فقط.</li>
+          <li>إذا جددت، تتابع من حيث توقفت. وإن لم تفعل، تُحذف سجلات Team بعد 180 يومًا.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">الأسئلة الشائعة عن Team</div>
+
+      <details>
+        <summary>ما الفرق بين Team وPro + Online؟</summary>
+        <p>Team مخصّص لأكثر من حلاق: جدول مشترك ورابط حجز واحد يمكن للعملاء أن يختاروا منه حلاقًا.</p>
+      </details>
+
+      <details>
+        <summary>هل يدفع الحلاقون؟</summary>
+        <p>لا. المدير وحده يشتري الاشتراك.</p>
+      </details>
+
+      <details>
+        <summary>ماذا لو لم يكن لدى حلاق التطبيق؟</summary>
+        <p>أضفه باسمه. تدخل أنت أو الجهاز المشترك مواعيده، ويمكنك إرسال الدعوة لاحقًا.</p>
+      </details>
+
+      <details>
+        <summary>رابط الدعوة لا يعمل أو انتهت صلاحيته.</summary>
+        <p>أرسله من جديد من صف الحلاق. هو صالح لمدة 7 أيام ويعمل مرة واحدة.</p>
+      </details>
+
+      <details>
+        <summary>أي حلاق يحصل عليه العميل؟</summary>
+        <p>يعتمد ذلك على إعداد الحجز عبر الإنترنت لديك: إمّا أن يختار العميل، أو يعيّن الصالون حلاقًا.</p>
+      </details>
+
+      <details>
+        <summary>لماذا لا يمكنني حذف حلاق فورًا؟</summary>
+        <p>اضغط أولًا على <strong>إيقاف</strong>، ثم <strong>احذفه</strong> من قائمة الحلاقين غير النشطين.</p>
+      </details>
+
+      <details>
+        <summary>خطتي ممتلئة.</summary>
+        <p>قم بترقية خطتك أو أزل حلاقًا لم تعد بحاجة إليه. إذا كنت المدير ولا تقصّ الشعر، فأوقف <strong>“أعمل أيضًا حلاقًا”</strong>.</p>
+      </details>
+
+      <details>
+        <summary>غيّرت هاتفي.</summary>
+        <p><strong>المدير:</strong> ثبّت التطبيق على الهاتف الجديد، وأكمل خطوات الترحيب، واستخدم حساب المتجر نفسه (يجب أن يكون اشتراكك نشطًا). غالبًا يعود رابطك وTeam تلقائيًا؛ وإن لم يحدث ذلك، فانتقل إلى <strong>الإعدادات ← الحجز عبر الإنترنت</strong> واضغط على <strong>استعادة رابطي</strong>، أو تابع باستخدام Google أو Apple. يفقد الهاتف القديم إمكانية الوصول.</p>
+        <p>إذا كنت تنتقل من Android إلى iPhone (أو العكس)، فلا يمكن نقل الاشتراك بين المنصّتين. <a href="#support-form">تواصل معنا</a> وسننقل رابطك؛ ولا تنشئ رابطًا جديدًا.</p>
+        <p><strong>الحلاق:</strong> يضغط المدير على <strong>فصل هاتفه</strong> في صفحة الحلاق ويرسل دعوة جديدة (صالحة لمدة 7 أيام وتعمل مرة واحدة). يثبّت الحلاق التطبيق على الهاتف الجديد ويضغط على الرابط.</p>
+      </details>
+
+      <details>
+        <summary>ماذا لو لم يكن هناك إنترنت؟</summary>
+        <p>يعرض الجدول آخر حالة معروفة، ولا يمكن إضافة مواعيد.</p>
+      </details>
+
+      <details>
+        <summary>كم من الوقت تُحفظ بياناتي؟</summary>
+        <p>المواعيد والمصروفات لمدة 24 شهرًا؛ وسجلات العملاء ما دمت مشتركًا. إذا انتهى الاشتراك تُحذف البيانات بعد 180 يومًا. راجع <a href="/barbernote/privacy#team">سياسة الخصوصية</a>.</p>
+      </details>
+
+      <details>
+        <summary>كيف أحذف بيانات Team؟</summary>
+        <p>المدير وحده يستطيع ذلك: <strong>الإعدادات ← الحساب والبيانات ← “حذف رابطي واتصال Google وبيانات Team الخاصة بي” (على iPhone: “اتصال Apple”)</strong>. تُنزَّل سجلاتك كملف قبل حذف أي شيء. تُحذف المواعيد والعملاء والمصروفات وأسماء الحلاقين وصورهم، وتنتهي عمليات دخول الحلاقين وجلسات الويب. ألغِ اشتراكك بشكل منفصل في المتجر.</p>
+        <p>إذا لم يعد لديك التطبيق، فاطلب ذلك منّا عبر البريد الإلكتروني أو النموذج (راجع <a href="#delete-account">احذف رابطك وحسابك</a>). لا يُنشأ ملف نسخة احتياطية بهذه الطريقة. يمكن للحلاق الذي لديه سؤال عن بياناته أن يسأل الصالون أو يسألنا.</p>
+      </details>
+
+      <details>
+        <summary>هل يمكن للصالون الجمع بين Android وiPhone؟</summary>
+        <p>نعم. إذا غيّر المدير المنصّة، فتواصل معنا وسننقل رابطك.</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>احذف رابط BarberNote وحسابك</h2>
+      <p>بالنسبة إلى حلاق منفرد، لا توجد في BarberNote حسابات للجدول: تعيش مواعيدك وعملاؤك وسجلات الصندوق على هاتفك فقط (لخطط Team، انظر <a href="#delete-team">الفريق</a> أدناه). إذا كنت تستخدم الحجز عبر الإنترنت، فإن رابط الحجز وارتباطه بحساب Google (على Android) أو حساب Apple (على iPhone) مخزَّنان على خادمنا. يمكنك حذفهما في أي وقت — من التطبيق أو بطلب منّا.</p>
+
+      <h3>الحذف من التطبيق</h3>
+      <ol>
+        <li>افتح BarberNote وانتقل إلى <span class="ui">الإعدادات ← الحجز عبر الإنترنت</span>.</li>
+        <li>مرّر إلى الأسفل واضغط على <span class="ui">“حذف رابطي وربط Google”</span> (على iPhone: <span class="ui">“حذف رابطي وربط Apple”</span>).</li>
+        <li>أكّد بالضغط على <span class="ui">حذف</span>. سترى “تم حذف رابطك.”</li>
+      </ol>
+
+      <h3>الحذف دون التطبيق</h3>
+      <p>إذا لم يعد لديك التطبيق، فأرسل لنا طلبًا:</p>
+      <ul>
+        <li>استخدم <a href="#support-form" data-topic="delete">النموذج أدناه</a> واختر الموضوع <span class="ui">“حذف رابطي / حسابي”</span>، أو</li>
+        <li>راسلنا على <a class="support-email" href="#">support@elolabs.app</a>.</li>
+      </ul>
+      <p>يرجى ذكر اسم رابطك (مثل <em>book.elolabs.app/b/your-shop</em>). للتأكد من أن الطلب صادر عن مالك الرابط، سنرسل رسالة WhatsApp إلى رقم هاتف الصالون الظاهر في صفحة الحجز ونطلب منك التأكيد. نحذف رابطك خلال 7 أيام من تأكيدك.</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">اطلب الحذف ←</a>
+
+      <h3>ما الذي يُحذف</h3>
+      <ul>
+        <li>رابط الحجز وكل ما عليه: اسم الصالون والهاتف والعنوان وساعات العمل والخدمات والأسعار.</li>
+        <li>ارتباط حساب Google أو Apple.</li>
+        <li>بيانات الحجز عبر الإنترنت: الأوقات المشغولة وإعدادات موافقة العملاء ورمز الإشعارات ومعرّفات الاشتراك.</li>
+        <li>حجوزات عملائك عبر الإنترنت، بما فيها أسماؤهم وأرقام هواتفهم. لا يستطيع العملاء بعد ذلك فتح رابطك أو حجوزاتهم عبر الإنترنت.</li>
+      </ul>
+
+      <h3>ما الذي يُحتفظ به</h3>
+      <ul>
+        <li><strong>اسم رابطك</strong> (وأي أسماء روابط سابقة) يُحتفظ به في قائمة مقفلة، دون أي بيانات شخصية، حتى لا يستطيع أحد غيرك أخذ رابطك واستقبال عملائك. لا يمكن استخدامه مجددًا — ولا حتى من جانبك.</li>
+        <li><strong>جدولك</strong> (الحلاقون المنفردون بدون خطة Team) — المواعيد والعملاء والملاحظات والصندوق — لا يصل أبدًا إلى خادمنا، لذا لا نحتفظ به. يبقى على هاتفك حتى تحذفه هناك (الإعدادات ← “إعادة تعيين جميع البيانات”) أو تلغي تثبيت التطبيق.</li>
+      </ul>
+
+      <h3 id="delete-team">الفريق</h3>
+      <ul>
+        <li><strong>في التطبيق (المدير):</strong> انتقل إلى <span class="ui">الإعدادات ← الحساب والبيانات ← “حذف رابطي واتصال Google وبيانات Team الخاصة بي”</span> (على iPhone: <span class="ui">“…اتصال Apple…”</span>). تُنزَّل سجلاتك أولًا كملف ثم تُحذف.</li>
+        <li><strong>ما الذي يُحذف:</strong> المواعيد والعملاء والمصروفات وأسماء الحلاقين وصورهم. تنتهي عمليات دخول الحلاقين وجلسات الويب. يبقى اسم الرابط في قائمة مقفلة ولا يمكن استخدامه مجددًا.</li>
+        <li><strong>دون التطبيق:</strong> النموذج أو البريد الإلكتروني أعلاه يعمل أيضًا مع Team. نؤكد الملكية برسالة WhatsApp إلى رقم هاتف الصالون ونحذف خلال 7 أيام من تأكيدك. لا يُنشأ ملف نسخة احتياطية بهذه الطريقة.</li>
+        <li><strong>الاشتراك:</strong> ألغِه بشكل منفصل في المتجر. الحذف لا يلغيه.</li>
+        <li><strong>من يمكنه الطلب:</strong> المدير وحده يستطيع طلب الحذف. يمكن للحلاق التواصل مع الصالون أو معنا بشأن بياناته.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>اشتراكك مستمر.</strong> حذف رابطك لا يلغي اشتراكك. لإيقاف الدفع، ألغِه في Google Play أو App Store (انظر أعلاه “كيف ألغي اشتراكي؟”).</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">أرسل لنا رسالة</div>
+      <p class="form-sub">لم تجد إجابتك أعلاه؟ نحن هنا لمساعدتك.</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">اسمك</label>
+          <input type="text" id="name" name="name" placeholder="أحمد علي" required />
+        </div>
+        <div class="field">
+          <label for="email">البريد الإلكتروني</label>
+          <input type="email" id="email" name="email" placeholder="anta@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">الموضوع</label>
+          <select id="topic" name="topic">
+            <option value="bug">بلاغ عن خطأ</option>
+            <option value="billing">الفوترة / الاشتراك</option>
+            <option value="feature">طلب ميزة</option>
+            <option value="delete">حذف رابطي / حسابي</option>
+            <option value="other">أخرى</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">الرسالة</label>
+          <textarea id="message" name="message" placeholder="صِف مشكلتك أو سؤالك..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">إرسال الرسالة ←</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ تم إرسال الرسالة! سنردّ عليك خلال 1–2 من أيام العمل.</div>
+
+      <p class="direct-email">أو راسلنا مباشرة على <a id="support-email-link" href="#">support@elolabs.app</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">سياسة الخصوصية</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"جارٍ الإرسال...","send":"إرسال الرسالة ←","err":"حدث خطأ ما. يرجى مراسلتنا مباشرة على support@elolabs.app","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>

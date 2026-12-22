@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Поддержка — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'ru', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">← BarberNote</a>
+    <span class="nav-brand">Поддержка</span>
+    <details class="lang-switch"><summary aria-label="Язык"><span aria-hidden="true">🌐</span> <span lang="ru">Русский</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru" aria-current="true">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">Центр помощи</div>
+    <h1>Чем мы можем помочь?</h1>
+    <p class="sub">Просмотрите часто задаваемые вопросы ниже или отправьте нам сообщение. Обычно мы отвечаем в течение 1–2 рабочих дней.</p>
+
+    <div class="delete-notice">
+      <span>Хотите удалить свою ссылку для онлайн-записи и аккаунт?</span>
+      <a href="#delete-account">Удалите свою ссылку и аккаунт ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">Часто задаваемые вопросы</div>
+
+      <details>
+        <summary>BarberNote действительно бесплатный?</summary>
+        <p>Да. Вам доступен бесплатный пробный период на 150 записей с полным доступом к расписанию, клиентам, кассе и отчётам — без ограничения по времени и без банковской карты. Когда пробные записи закончатся, BarberNote Pro снимает ограничение на количество записей. Темы, языки и резервное копирование остаются бесплатными для всех. Онлайн-запись, то есть ваша личная ссылка для записи, входит в подписку Pro + Online.</p>
+      </details>
+
+      <details>
+        <summary>Мои данные в безопасности и конфиденциальны?</summary>
+        <p>Для барбера-одиночки (без тарифа Team) ваше расписание — записи, клиенты, заметки и кассовые записи — хранится только на вашем устройстве. Мы никогда его не получаем и никому не передаём, и эти функции работают без интернета. Тарифы Team хранят общие данные салона на наших серверах.</p>
+        <p>Если вы пользуетесь онлайн-записью, на нашем сервере хранится только то, что нужно вашей ссылке для записи: данные и услуги вашего салона, занятое время в вашем расписании (только время, без имён) и записи, которые клиенты делают через вашу ссылку. Подробности см. в нашей <a href="/barbernote/privacy">Политике конфиденциальности</a>.</p>
+      </details>
+
+      <details>
+        <summary>Нужен ли интернет, чтобы пользоваться BarberNote?</summary>
+        <p>Для расписания — нет, если вы работаете один (для тарифов Team интернет нужен). Ваши записи, клиенты, кассовые записи и отчёты хранятся на устройстве и работают без интернета.</p>
+        <p>Интернет нужен, чтобы купить или восстановить подписку, а также для онлайн-записи: ваша ссылка для записи работает на нашем сервере, и приложению нужно соединение, чтобы получать новые онлайн-записи и поддерживать актуальность вашего свободного времени. Если приложение не может связаться с нашим сервером, в расписании отображается «Нет связи: онлайн-записи не обновляются».</p>
+      </details>
+
+      <details>
+        <summary>Как восстановить покупку?</summary>
+        <p>Если вы переустановили приложение или сменили устройство, откройте экран подписки и нажмите «Восстановить покупки». Подписка восстанавливается через магазин, в котором вы её купили, — ваш аккаунт Apple на iPhone или аккаунт Google Play на Android. Обратите внимание: подписку, купленную на одной платформе, нельзя перенести на другую. Если вы пользуетесь онлайн-записью, см. ниже «Я сменил телефон или переустановил приложение».</p>
+      </details>
+
+      <details>
+        <summary>Как отменить подписку?</summary>
+        <p>Подписками (Pro, Pro + Online и Team) управляет магазин, в котором вы их купили. Доступ сохраняется до конца оплаченного периода.</p>
+        <ul>
+          <li><strong>Android:</strong> откройте Google Play → нажмите на фото профиля → Платежи и подписки → Подписки → BarberNote → Отменить подписку.</li>
+          <li><strong>iPhone:</strong> откройте Настройки → нажмите на своё имя → Подписки → BarberNote → Отменить подписку.</li>
+        </ul>
+        <p>Удаление приложения или вашей ссылки для записи не отменяет подписку.</p>
+      </details>
+
+      <details>
+        <summary>Как сделать резервную копию данных?</summary>
+        <p>Перейдите в Настройки → Резервная копия → Создать копию. Данные салона сохраняются в файл JSON, и открывается меню «Поделиться» вашего устройства: вы можете отправить файл себе в WhatsApp, сохранить в облако или оставить в локальном хранилище. Шаги одинаковы на iPhone и Android. В Настройках также показана дата последней копии, а расписание напомнит, если прошёл месяц.</p>
+      </details>
+
+      <details>
+        <summary>Как восстановить данные из резервной копии?</summary>
+        <p>Перейдите в Настройки → Резервная копия → Восстановить из копии, затем выберите файл копии на устройстве. Перед любыми изменениями BarberNote покажет дату файла и количество клиентов, записей и расходов в нём. Ваши текущие данные будут заменены копией, поэтому, если сомневаетесь, сначала сделайте свежую копию. Восстановление не влияет на вашу подписку Pro.</p>
+      </details>
+
+      <details>
+        <summary>Можно ли записывать клиентов каждые 15 минут?</summary>
+        <p>Да. Перейдите в Настройки → Интервал записи и выберите 15 или 30 минут — как удобнее для вашего салона. Длительность каждой записи определяется услугами, поэтому более долгие услуги занимают в расписании нужное место.</p>
+      </details>
+
+      <details>
+        <summary>Приложение на неверном языке. Как его изменить?</summary>
+        <p>Перейдите в Настройки → Язык и выберите нужный язык. BarberNote поддерживает 20 языков: Türkçe, English, Español, Français, Português, Italiano, Polski, Bahasa Indonesia, العربية, Tiếng Việt, ไทย, हिन्दी, Русский, Български, Magyar, Deutsch, Nederlands, Svenska, Ελληνικά и Română. Ваша страница онлайн-записи доступна на тех же 20 языках.</p>
+      </details>
+
+      <details>
+        <summary>Что такое еженедельные и ежемесячные уведомления?</summary>
+        <p>Если вы разрешите уведомления, BarberNote будет присылать вам краткую сводку каждый понедельник и в первый день каждого месяца — с числом завершённых записей, доходом, чаевыми, расходами и чистой прибылью за период.</p>
+      </details>
+
+      <div class="faq-title sub-title">Онлайн-запись</div>
+
+      <details>
+        <summary>Что такое онлайн-запись?</summary>
+        <p>С подпиской Pro + Online вы получаете собственную ссылку для записи (например, book.elolabs.app/b/your-shop). Поделитесь ею в Instagram, WhatsApp или в виде QR-кода. Клиенты открывают её в браузере, видят ваше свободное время по дням в рамках рабочих часов и записываются — без установки приложения и без регистрации. Запись попадает в ваше расписание, и вы получаете уведомление. Комиссии и платы за каждую запись нет.</p>
+        <p>Онлайн-запись работает и на iPhone, и на Android. Чтобы настроить её, перейдите в Настройки → Онлайн-запись.</p>
+      </details>
+
+      <details>
+        <summary>Могу ли я подтверждать записи некоторых клиентов до того, как они станут окончательными?</summary>
+        <p>Да. По умолчанию каждый клиент может записаться сразу. Откройте карточку клиента и отключите «Может записаться сразу»: онлайн-записи этого клиента будут ждать вашего подтверждения в расписании. Если вы не ответите, запрос истекает за 30 минут до записи (или через 24 часа — смотря что наступит раньше).</p>
+      </details>
+
+      <details>
+        <summary>Что будет с моей ссылкой, если подписка закончится?</summary>
+        <p>Ваша страница остаётся доступной, но перестаёт принимать новые записи: клиенты видят «Онлайн-запись сейчас недоступна» с вашими кнопками «Позвонить» и WhatsApp. Существующие записи не отменяются. Ссылка остаётся закреплённой за вами и снова работает, как только вы оформите подписку заново. Остальные функции BarberNote работают как прежде.</p>
+      </details>
+
+      <details>
+        <summary>Я сменил телефон или переустановил приложение. Как вернуть ссылку?</summary>
+        <p>Установите BarberNote и убедитесь, что аккаунт магазина на телефоне — тот, с которым вы оформляли подписку.</p>
+        <ul>
+          <li><strong>Автоматически:</strong> пока подписка Pro + Online активна, BarberNote находит вашу ссылку по подписке и переносит её на новый телефон — обычно без каких-либо действий с вашей стороны. На экране «Онлайн-запись» вы увидите «Ссылка перенесена на этот телефон.»</li>
+          <li><strong>С помощью аккаунта Google:</strong> если ссылка не вернулась сама, перейдите в Настройки → Онлайн-запись и нажмите «Продолжить с Google». Выберите аккаунт Google, который вы использовали при создании ссылки. Если вы видите «К этому аккаунту не привязана ссылка», выберите другой аккаунт Google на телефоне.</li>
+          <li><strong>На iPhone</strong> продолжите через Apple, используя аккаунт Apple, с которым вы создавали ссылку.</li>
+          <li><strong>Если подписка не найдена,</strong> нажмите «Восстановить ссылку» на экране «Онлайн-запись» (или «Восстановить покупки» на экране подписки).</li>
+        </ul>
+        <p>Ссылка переносится на новый телефон; старый телефон больше не может ею управлять. Перенос ссылки между iPhone и Android автоматически не поддерживается — <a href="#support-form">свяжитесь с нами</a>, и мы поможем.</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">Team</div>
+      <p class="faq-intro">Team — для салонов с несколькими барберами: общее расписание, одна ссылка для онлайн-записи и отдельный календарь для каждого барбера. Для Team нужен интернет.</p>
+
+      <details>
+        <summary>1. Выберите тариф и купите его</summary>
+        <ol>
+          <li>Нажмите <strong>Настройки</strong> в нижней панели, затем строку <strong>Team</strong>.</li>
+          <li>Выберите вверху вкладку <strong>Team</strong>.</li>
+          <li>Выберите <strong>Месяц</strong> или <strong>Год</strong>.</li>
+          <li>Выберите тариф: <strong>Team 5 + Online</strong> (до 5 барберов, включая руководителя) или <strong>Team 10 + Online</strong> (до 10 барберов).</li>
+          <li>Нажмите <strong>Продолжить</strong> и подтвердите на экране оплаты магазина.</li>
+        </ol>
+        <p><strong>Примечание:</strong> оплата списывается с аккаунта магазина, выбранного на телефоне (Google Play или App Store). Подписка продлевается автоматически; отменить её можно на экране подписок магазина.</p>
+      </details>
+
+      <details>
+        <summary>2. Настройте ссылку для онлайн-записи</summary>
+        <ol>
+          <li>Когда покупка завершится, приложение само откроет экран «Онлайн-запись».</li>
+          <li>Нажмите <strong>Продолжить с Google</strong> (на iPhone — <strong>Продолжить с Apple</strong>) и выберите аккаунт. Ссылка привязана к этому аккаунту, поэтому остаётся вашей, даже если вы смените телефон.</li>
+          <li>Введите название ссылки (например, <em>classic-cuts</em>) и сохраните. Ваш адрес будет выглядеть так: <em>book.elolabs.app/b/classic-cuts</em>.</li>
+        </ol>
+        <p>Если у вас уже есть ссылка, этот шаг пропускается, и ссылка остаётся прежней.</p>
+      </details>
+
+      <details>
+        <summary>3. Переведите салон на Team</summary>
+        <ol>
+          <li>Когда ссылка настроена, сам открывается экран <strong>«Ваш салон переходит на Team»</strong>. Ваши клиенты, записи и расходы переносятся в общее расписание; данные на вашем телефоне не удаляются.</li>
+          <li>Нажмите <strong>Начать перенос</strong>.</li>
+          <li>Сначала создаётся файл резервной копии: в меню «Поделиться» выберите Drive (или Gmail) и сохраните его для себя.</li>
+          <li>Дождитесь завершения экрана <strong>«Ваши данные переносятся в команду»</strong>. Не закрывайте приложение.</li>
+        </ol>
+        <p>Если экран не открылся или перенос остановился на полпути, ничего страшного: вы можете продолжить с того места, где остановились, через оранжевый блок <strong>Team 5 + Online · Завершить перенос</strong> вверху Настроек или через полосу <strong>«Переход на Team приостановлен · Продолжить»</strong> в Расписании.</p>
+      </details>
+
+      <details>
+        <summary>4. Экран «Команда» и список «Первые шаги»</summary>
+        <ol>
+          <li>Нижняя панель теперь такая: <strong>Расписание · Клиенты · Команда · Отчёты · Настройки</strong>. Откройте вкладку <strong>Команда</strong>.</li>
+          <li>Вверху появляется счётчик, например <strong>«1 / 5 барберов»</strong> (добавленные барберы / лимит тарифа).</li>
+          <li>В блоке <strong>Первые шаги</strong> четыре пункта: <strong>Проверьте свою ссылку</strong> · <strong>Добавьте барберов</strong> · <strong>Проверьте часы работы</strong> · <strong>Проверьте услуги</strong>.</li>
+          <li>Нажатие на пункт открывает соответствующий экран. Когда дело сделано, пункт получает зелёную галочку; когда выполнены все четыре, список исчезает.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. Добавьте барберов и пригласите их</summary>
+        <p>Барбера можно добавить, даже если у него нет приложения: сначала введите его имя, а приглашение отправьте позже.</p>
+        <ol>
+          <li>Откройте вкладку <strong>Команда</strong> и нажмите <strong>Добавить барбера</strong>.</li>
+          <li>Введите <strong>Имя барбера</strong> и нажмите <strong>Добавить</strong>. Барбер появится в списке, а счётчик увеличится (например, 2 / 5).</li>
+          <li>Нажмите на строку барбера в списке <strong>Барберы</strong>. На его странице вы найдёте: <strong>Имя</strong> и <strong>Фото</strong> (фото показывается, когда клиенты выбирают барбера) · <strong>Отправить приглашение</strong> · <strong>Принимает онлайн-записи</strong> (если выключено, барбер не отображается на странице клиента) · <strong>По часам салона</strong> (выключите, чтобы задать барберу отдельные дни и часы; выйти за часы работы салона он не может) · <strong>Регулярный перерыв</strong> · <strong>Отключить его телефон</strong> и <strong>Деактивировать</strong> (красная).</li>
+          <li>Нажмите <strong>Отправить приглашение</strong>. Откроется готовое сообщение со ссылками на магазины iPhone и Android и указанием нажать на ссылку-приглашение после установки. Отправьте его через WhatsApp или другое приложение.</li>
+        </ol>
+        <ul>
+          <li>Ссылка-приглашение действует 7 дней, срабатывает один раз и не требует пароля.</li>
+          <li><strong>Примечание:</strong> если отправляете по электронной почте, убедитесь, что письмо действительно ушло из папки «Исходящие». WhatsApp надёжнее.</li>
+          <li>В списке показан статус каждого барбера: <strong>Приглашение отправлено</strong>, <strong>Присоединился</strong> или <strong>Без приложения</strong>. Если срок приглашения истёк, отправьте его снова оттуда же.</li>
+          <li><strong>Я тоже работаю барбером:</strong> если вы, руководитель, тоже принимаете клиентов, вы занимаете одно место барбера. Если вы только владелец или управляющий салоном, отключите <strong>«Я тоже работаю барбером»</strong> в настройках Team; тогда на тарифе для 5 барберов вы сможете добавить 5 барберов. (Если у вас есть предстоящие записи, сначала будет предложено передать их.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Что делает барбер (на своём телефоне)</summary>
+        <ol>
+          <li>Барбер устанавливает BarberNote на свой телефон и нажимает на ссылку в сообщении.</li>
+          <li>Открывается экран присоединения: если имя верное, он нажимает <strong>Присоединиться</strong>; если приглашение пришло не тому человеку — <strong>«Я не …»</strong>.</li>
+          <li>Он разрешает уведомления, чтобы узнавать о новых записях.</li>
+          <li>Его нижняя панель: <strong>Расписание · Клиенты · Мой отчёт · Настройки</strong>. В Расписании переключатель <strong>Я | Команда</strong> показывает только его записи или записи всех.</li>
+          <li>Чтобы выйти, он переходит в <strong>Настройки → Покинуть команду</strong>.</li>
+        </ol>
+        <ul>
+          <li>Каждый барбер входит только на одном телефоне.</li>
+          <li>Барберам не обязательно пользоваться приложением. Вы можете следить за их записями на общем устройстве на ресепшене, а когда придёт клиент, направить его к барберу, который не пользуется приложением.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Вход с компьютера или планшета</summary>
+        <p>Планшету на ресепшене или компьютеру салона приложение не нужно: вход выполняется через браузер.</p>
+        <ol>
+          <li>На телефоне руководителя откройте вкладку <strong>Команда</strong>, затем <strong>Вход через браузер</strong> → <strong>Компьютер и планшет</strong>.</li>
+          <li>Выберите тип: <strong>Общее устройство (ресепшен)</strong> или <strong>Вход руководителя</strong>. Дайте устройству название (например, «Планшет на ресепшене») и выберите срок сессии (от 3 до 12 месяцев).</li>
+          <li>Нажмите <strong>Получить код</strong>. Код действует 10 минут и срабатывает один раз.</li>
+          <li>На компьютере или планшете откройте в браузере <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> и введите код.</li>
+        </ol>
+        <ul>
+          <li><strong>Общее устройство</strong> (до 2): видит расписание всей команды, добавляет записи, меняет время онлайн-записей, переносит запись к другому барберу, принимает оплату и записывает расходы. Отчёты и настройки руководителя закрыты.</li>
+          <li><strong>Вход руководителя</strong> (до 3): ваш собственный компьютер или планшет, с отчётами и настройками.</li>
+          <li>Сессии перечислены по названиям. Как руководитель, вы можете в любой момент закрыть любую из них удалённо в разделе <strong>Команда → Вход через браузер</strong> (удобно для забытого устройства).</li>
+          <li>Компьютер не получает push-уведомления; для них используйте приложение.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Записывайте расходы</summary>
+        <p>Расходы могут записывать только руководитель и общее устройство; барберы — нет.</p>
+        <ul>
+          <li><strong>На общем устройстве</strong>: в нижней панели откройте <strong>Меню → Расходы → + Добавить расход</strong>. Заполните <strong>Дата</strong>, <strong>Категория</strong> (Материалы / Постоянные / Оборудование / Прочие), <strong>Название расхода</strong> и <strong>Сумма</strong>, затем нажмите <strong>Сохранить</strong>. Дата и сумма обязательны. В том же окне перечислены последние 3 месяца; общее устройство видит только расходы, введённые на общих устройствах.</li>
+          <li><strong>Руководитель</strong>: на вкладке <strong>Отчёты</strong> нажмите блок <strong>Расходы</strong>, чтобы открыть список расходов. <strong>+ Добавить расход</strong> на блоке сразу открывает новый расход.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Настройки: что где находится?</summary>
+        <ul>
+          <li><strong>Настройки Team</strong> (на вкладке «Команда»): Барберы видят расписания друг друга · Барберы видят телефоны клиентов (по умолчанию выключено) · Барберы видят свою выручку · Я тоже работаю барбером · Уведомлять об онлайн-записях других барберов (по умолчанию выключено).</li>
+          <li><strong>Рабочие часы</strong> (в Настройках): часы на каждый день и <strong>Временно закрыть</strong> для праздников и особых дней. В эти дни онлайн-запись закрыта; существующие записи не отменяются.</li>
+          <li><strong>Услуги и цены</strong> (в Настройках): название услуги, цена и длительность.</li>
+          <li><strong>Онлайн-запись</strong> (в Настройках): выбирает ли барбера клиент или его назначает салон, за какое время нужно записываться и часы записи.</li>
+          <li><strong>Отчёты</strong>: по каждому барберу — загрузка, отработанные дни и часы, доля онлайн-записей и неявки.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Удалите барбера</summary>
+        <ol>
+          <li>На телефоне руководителя откройте вкладку <strong>Команда</strong>.</li>
+          <li>Нажмите на строку барбера в списке <strong>Барберы</strong>.</li>
+          <li>На его странице нажмите красную кнопку <strong>Деактивировать</strong>. Его предстоящие записи передаются другому барберу; прошедшие записи остаются у него.</li>
+          <li>Неактивный барбер скрыт из расписания и со страницы клиента. Чтобы удалить его навсегда, откройте <strong>Неактивные барберы</strong> на вкладке «Команда», выберите барбера и нажмите <strong>Удалить</strong>.</li>
+        </ol>
+        <p>Если барбер покидает команду со своего телефона, в списке он отображается как <strong>Без приложения</strong> и сохраняет своё место в вашем тарифе, пока вы его не удалите.</p>
+      </details>
+
+      <details>
+        <summary>11. Смена тарифа и окончание подписки</summary>
+        <ul>
+          <li>Переход с 5 на 10 вступает в силу сразу. При переходе с 10 на 5 изменение начинается в конце текущего периода, а барберы сверх лимита в 5 (никогда не руководитель) автоматически становятся неактивными.</li>
+          <li>Если подписка закончилась, расписание становится доступным только для чтения, а онлайн-ссылка перестаёт принимать новые записи. На каждой вкладке появляется красный блок: <strong>Продлить подписку</strong> · <strong>Продолжить как одиночный барбер</strong> · <strong>Скачать записи Team файлом</strong>. Барберы видят свои записи, но ничего не могут менять.</li>
+          <li><strong>Продолжить как одиночный барбер</strong>: ваши собственные записи, все клиенты и расходы переходят на ваш телефон. Записи других барберов остаются только в скачанном файле Excel.</li>
+          <li>Если вы продлите подписку, вы продолжите с того же места. Если нет, данные Team удаляются через 180 дней.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">Вопросы о Team</div>
+
+      <details>
+        <summary>Чем Team отличается от Pro + Online?</summary>
+        <p>Team — для нескольких барберов: общее расписание и одна ссылка для записи, в которой клиенты могут выбрать барбера.</p>
+      </details>
+
+      <details>
+        <summary>Платят ли барберы?</summary>
+        <p>Нет. Подписку покупает только руководитель.</p>
+      </details>
+
+      <details>
+        <summary>Что, если у барбера нет приложения?</summary>
+        <p>Добавьте его по имени. Записи вносите вы или общее устройство, а приглашение можно отправить позже.</p>
+      </details>
+
+      <details>
+        <summary>Ссылка-приглашение не работает или истекла.</summary>
+        <p>Отправьте её снова из строки барбера. Она действует 7 дней и срабатывает один раз.</p>
+      </details>
+
+      <details>
+        <summary>Какого барбера получит клиент?</summary>
+        <p>Это зависит от вашей настройки онлайн-записи: либо выбирает клиент, либо назначает салон.</p>
+      </details>
+
+      <details>
+        <summary>Почему я не могу сразу удалить барбера?</summary>
+        <p>Сначала нажмите <strong>Деактивировать</strong>, затем <strong>Удалить</strong> его из списка неактивных барберов.</p>
+      </details>
+
+      <details>
+        <summary>Мой тариф заполнен.</summary>
+        <p>Перейдите на более высокий тариф или удалите барбера, который вам больше не нужен. Если вы руководитель и не стрижёте, отключите <strong>«Я тоже работаю барбером»</strong>.</p>
+      </details>
+
+      <details>
+        <summary>Я сменил телефон.</summary>
+        <p><strong>Руководитель:</strong> установите приложение на новый телефон, пройдите шаги приветствия и используйте тот же аккаунт магазина (подписка должна быть активной). Ваша ссылка и Team обычно возвращаются автоматически; если нет, перейдите в <strong>Настройки → Онлайн-запись</strong> и нажмите <strong>Восстановить ссылку</strong> либо продолжите через Google или Apple. Старый телефон теряет доступ.</p>
+        <p>Если вы переходите с Android на iPhone (или наоборот), подписку нельзя перенести между платформами. <a href="#support-form">Свяжитесь с нами</a>, и мы перенесём вашу ссылку; не создавайте новую.</p>
+        <p><strong>Барбер:</strong> руководитель нажимает <strong>Отключить его телефон</strong> на странице барбера и отправляет новое приглашение (действует 7 дней, срабатывает один раз). Барбер устанавливает приложение на новый телефон и нажимает на ссылку.</p>
+      </details>
+
+      <details>
+        <summary>Что, если нет интернета?</summary>
+        <p>Расписание показывает последнее известное состояние, и записи добавлять нельзя.</p>
+      </details>
+
+      <details>
+        <summary>Как долго хранятся мои данные?</summary>
+        <p>Записи и расходы — 24 месяца; данные клиентов — пока действует подписка. Если подписка закончилась, данные удаляются через 180 дней. См. нашу <a href="/barbernote/privacy#team">Политику конфиденциальности</a>.</p>
+      </details>
+
+      <details>
+        <summary>Как удалить мои данные Team?</summary>
+        <p>Это может сделать только руководитель: <strong>Настройки → Аккаунт и данные → «Удалить мою ссылку, связь с Google и данные Team» (на iPhone: «связь с Apple»)</strong>. Перед удалением ваши данные скачиваются файлом. Удаляются записи, клиенты, расходы, а также имена и фото барберов; входы и веб-сессии барберов завершаются. Подписку отмените отдельно в магазине.</p>
+        <p>Если у вас больше нет приложения, обратитесь к нам по электронной почте или через форму (см. <a href="#delete-account">Удалите свою ссылку и аккаунт</a>). В этом случае файл резервной копии не создаётся. Барбер, у которого есть вопрос о своих данных, может обратиться в салон или к нам.</p>
+      </details>
+
+      <details>
+        <summary>Может ли салон использовать вместе Android и iPhone?</summary>
+        <p>Да. Если руководитель меняет платформу, свяжитесь с нами, и мы перенесём вашу ссылку.</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>Удалите свою ссылку и аккаунт BarberNote</h2>
+      <p>У барбера-одиночки в BarberNote нет аккаунтов для расписания: ваши записи, клиенты и кассовые записи находятся только на вашем телефоне (о тарифах Team см. ниже раздел <a href="#delete-team">Team</a>). Если вы пользуетесь онлайн-записью, ваша ссылка для записи и её привязка к вашему аккаунту Google (на Android) или аккаунту Apple (на iPhone) хранятся на нашем сервере. Вы можете удалить их в любое время — в приложении или обратившись к нам.</p>
+
+      <h3>Удаление в приложении</h3>
+      <ol>
+        <li>Откройте BarberNote и перейдите в <span class="ui">Настройки → Онлайн-запись</span>.</li>
+        <li>Прокрутите вниз и нажмите <span class="ui">«Удалить ссылку и привязку Google»</span> (на iPhone: <span class="ui">«Удалить ссылку и привязку Apple»</span>).</li>
+        <li>Подтвердите кнопкой <span class="ui">Удалить</span>. Вы увидите «Ссылка удалена.»</li>
+      </ol>
+
+      <h3>Удаление без приложения</h3>
+      <p>Если у вас больше нет приложения, отправьте нам запрос:</p>
+      <ul>
+        <li>воспользуйтесь <a href="#support-form" data-topic="delete">формой ниже</a> и выберите тему <span class="ui">«Удалить мою ссылку / аккаунт»</span>, или</li>
+        <li>напишите на <a class="support-email" href="#">support@elolabs.app</a>.</li>
+      </ul>
+      <p>Укажите название своей ссылки (например, <em>book.elolabs.app/b/your-shop</em>). Чтобы убедиться, что запрос поступил от владельца ссылки, мы отправим сообщение в WhatsApp на телефон салона, указанный на вашей странице записи, и попросим вас подтвердить. Мы удаляем вашу ссылку в течение 7 дней после вашего подтверждения.</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">Запросить удаление →</a>
+
+      <h3>Что удаляется</h3>
+      <ul>
+        <li>Ваша ссылка для записи и всё, что на ней: название салона, телефон, адрес, рабочие часы, услуги и цены.</li>
+        <li>Привязка вашего аккаунта Google или Apple.</li>
+        <li>Ваши данные онлайн-записи: занятое время, настройки подтверждения клиентов, токен уведомлений и идентификаторы подписки.</li>
+        <li>Онлайн-записи ваших клиентов, включая их имена и номера телефонов. Клиенты больше не смогут открыть вашу ссылку или свои онлайн-записи.</li>
+      </ul>
+
+      <h3>Что сохраняется</h3>
+      <ul>
+        <li><strong>Название вашей ссылки</strong> (и прежние названия) сохраняется в закрытом списке без каких-либо личных данных, чтобы никто другой не мог занять вашу ссылку и принимать ваших клиентов. Использовать его снова нельзя — даже вам.</li>
+        <li><strong>Ваше расписание</strong> (барберы-одиночки без тарифа Team) — записи, клиенты, заметки, касса — никогда не попадает на наш сервер, поэтому у нас его нет. Оно остаётся на вашем телефоне, пока вы не удалите его там (Настройки → «Сбросить все данные») или не удалите приложение.</li>
+      </ul>
+
+      <h3 id="delete-team">Team</h3>
+      <ul>
+        <li><strong>В приложении (руководитель):</strong> перейдите в <span class="ui">Настройки → Аккаунт и данные → «Удалить мою ссылку, связь с Google и данные Team»</span> (на iPhone: <span class="ui">«…связь с Apple…»</span>). Ваши данные сначала скачиваются файлом, затем удаляются.</li>
+        <li><strong>Что удаляется:</strong> записи, клиенты, расходы, а также имена и фото барберов. Входы и веб-сессии барберов завершаются. Название ссылки остаётся в закрытом списке, и использовать его снова нельзя.</li>
+        <li><strong>Без приложения:</strong> форма или письмо выше подходят и для Team. Мы подтверждаем владение сообщением в WhatsApp на телефон салона и удаляем в течение 7 дней после вашего подтверждения. В этом случае файл резервной копии не создаётся.</li>
+        <li><strong>Подписка:</strong> отмените её отдельно в магазине. Удаление её не отменяет.</li>
+        <li><strong>Кто может обратиться:</strong> запросить удаление может только руководитель. Барбер может обратиться в салон или к нам по поводу своих данных.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>Ваша подписка продолжается.</strong> Удаление ссылки не отменяет подписку. Чтобы перестать платить, отмените её в Google Play или App Store (см. выше «Как отменить подписку?»).</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">Отправьте нам сообщение</div>
+      <p class="form-sub">Не нашли ответ выше? Мы готовы помочь.</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">Ваше имя</label>
+          <input type="text" id="name" name="name" placeholder="Иван Петров" required />
+        </div>
+        <div class="field">
+          <label for="email">Адрес электронной почты</label>
+          <input type="email" id="email" name="email" placeholder="vy@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">Тема</label>
+          <select id="topic" name="topic">
+            <option value="bug">Сообщение об ошибке</option>
+            <option value="billing">Оплата / Подписка</option>
+            <option value="feature">Предложение по функции</option>
+            <option value="delete">Удалить мою ссылку / аккаунт</option>
+            <option value="other">Другое</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Сообщение</label>
+          <textarea id="message" name="message" placeholder="Опишите вашу проблему или вопрос..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Отправить сообщение →</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ Сообщение отправлено! Мы ответим в течение 1–2 рабочих дней.</div>
+
+      <p class="direct-email">Или напишите нам напрямую: <a id="support-email-link" href="#">support@elolabs.app</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">Политика конфиденциальности</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"Отправка...","send":"Отправить сообщение →","err":"Что-то пошло не так. Напишите нам напрямую на support@elolabs.app","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>

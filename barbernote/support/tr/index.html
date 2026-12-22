@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Destek — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'tr', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">← BarberNote</a>
+    <span class="nav-brand">Destek</span>
+    <details class="lang-switch"><summary aria-label="Dil"><span aria-hidden="true">🌐</span> <span lang="tr">Türkçe</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr" aria-current="true">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">Yardım Merkezi</div>
+    <h1>Size nasıl yardımcı olabiliriz?</h1>
+    <p class="sub">Aşağıdaki sık sorulan sorulara göz atın ya da bize mesaj gönderin. Genellikle 1–2 iş günü içinde yanıt veriyoruz.</p>
+
+    <div class="delete-notice">
+      <span>Online randevu linkinizi ve hesabınızı silmek mi istiyorsunuz?</span>
+      <a href="#delete-account">Linkinizi ve hesabınızı silin ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">Sık Sorulan Sorular</div>
+
+      <details>
+        <summary>BarberNote gerçekten ücretsiz mi?</summary>
+        <p>Evet. Ajanda, müşteriler, kasa ve raporlara tam erişimle 150 randevuluk ücretsiz deneme hakkınız var — süre sınırı yok, kredi kartı gerekmez. Deneme hakkınızı kullandıktan sonra BarberNote Pro randevu sınırını kaldırır. Temalar, diller ve yedekleme herkes için ücretsiz kalır. Online randevu, yani size özel randevu linki, Pro + Online aboneliğine dahildir.</p>
+      </details>
+
+      <details>
+        <summary>Verilerim gizli ve güvende mi?</summary>
+        <p>Tek berber için (Team planı olmadan) ajandanız — randevular, müşteriler, notlar ve kasa kayıtları — yalnızca cihazınızda saklanır. Bunları biz almayız, kimseyle paylaşmayız ve bu özellikler internetsiz çalışır. Team planlarında dükkânın ortak kayıtları sunucularımızda tutulur.</p>
+        <p>Online randevu kullanıyorsanız sunucumuzda yalnızca randevu linkinizin ihtiyaç duyduğu bilgiler saklanır: dükkân bilgileriniz ve hizmetleriniz, ajandanızdaki dolu saatler (yalnızca saatler, isim yok) ve müşterilerin linkiniz üzerinden aldığı randevular. Ayrıntılar için <a href="/barbernote/privacy">Gizlilik Politikamıza</a> bakın.</p>
+      </details>
+
+      <details>
+        <summary>BarberNote’u kullanmak için internet bağlantısı gerekir mi?</summary>
+        <p>Tek başınıza çalışıyorsanız ajanda için gerekmez (Team planları için bağlantı gerekir). Randevularınız, müşterileriniz, kasa kayıtlarınız ve raporlarınız cihazınızda saklanır ve internetsiz çalışır.</p>
+        <p>Abonelik satın almak ya da geri yüklemek ve Online randevu için internet bağlantısı gerekir: randevu linkiniz sunucumuzda çalışır, uygulamanın da yeni online randevuları alması ve boş saatlerinizi güncel tutması için bağlantıya ihtiyacı vardır. Uygulama sunucumuza ulaşamazsa ajandada “Bağlantı yok: online randevular güncellenmiyor” yazar.</p>
+      </details>
+
+      <details>
+        <summary>Satın alımı nasıl geri yüklerim?</summary>
+        <p>Uygulamayı yeniden kurduysanız ya da cihaz değiştirdiyseniz abonelik ekranını açıp “Satın Alımları Geri Yükle”ye dokunun. Aboneliğiniz satın aldığınız mağaza üzerinden geri yüklenir — iPhone’da Apple Hesabınız, Android’de Google Play hesabınız. Bir platformda alınan aboneliğin diğerine aktarılamayacağını unutmayın. Online randevu kullanıyorsanız aşağıdaki “Telefonumu değiştirdim ya da uygulamayı yeniden kurdum” başlığına bakın.</p>
+      </details>
+
+      <details>
+        <summary>Aboneliğimi nasıl iptal ederim?</summary>
+        <p>Abonelikler (Pro, Pro + Online ve Team) satın aldığınız mağaza tarafından yönetilir. Faturalama döneminizin sonuna kadar erişiminiz sürer.</p>
+        <ul>
+          <li><strong>Android:</strong> Google Play’i açın → profil resminize dokunun → Ödemeler ve abonelikler → Abonelikler → BarberNote → Aboneliği iptal et.</li>
+          <li><strong>iPhone:</strong> Ayarlar’ı açın → adınıza dokunun → Abonelikler → BarberNote → Aboneliği İptal Et.</li>
+        </ul>
+        <p>Uygulamayı silmek ya da randevu linkinizi silmek aboneliğinizi iptal etmez.</p>
+      </details>
+
+      <details>
+        <summary>Verilerimi nasıl yedeklerim?</summary>
+        <p>Ayarlar → Yedekleme → Yedek al’a gidin. Dükkân verileriniz JSON dosyası olarak kaydedilir ve cihazınızın paylaşım menüsü açılır; böylece dosyayı WhatsApp’tan kendinize gönderebilir, bulut deponuza kaydedebilir ya da yerel depolamada tutabilirsiniz. Adımlar iPhone ve Android’de aynıdır. Ayarlar ayrıca son yedeğinizin tarihini gösterir ve bir ay geçerse ajanda sizi uyarır.</p>
+      </details>
+
+      <details>
+        <summary>Verilerimi yedekten nasıl geri yüklerim?</summary>
+        <p>Ayarlar → Yedekleme → Yedekten geri yükle’ye gidin, ardından yedek dosyasını cihazınızdan seçin. Herhangi bir değişiklik yapılmadan önce BarberNote size dosyanın tarihini ve içinde kaç müşteri, randevu ve gider kaydı olduğunu gösterir. Mevcut kayıtlarınız yedekle değiştirilir; emin değilseniz önce yeni bir yedek alın. Pro aboneliğiniz geri yüklemeden etkilenmez.</p>
+      </details>
+
+      <details>
+        <summary>Randevuları 15 dakikalık aralıklarla verebilir miyim?</summary>
+        <p>Evet. Ayarlar → Randevu aralığı bölümüne gidin ve dükkânınıza uyan 15 ya da 30 dakikayı seçin. Her randevunun süresi hizmetlerinize göre belirlenir; uzun işler ajandanızda gereken kadar yer kaplar.</p>
+      </details>
+
+      <details>
+        <summary>Uygulama yanlış dilde. Nasıl değiştirebilirim?</summary>
+        <p>Ayarlar → Dil’e gidin ve istediğiniz dili seçin. BarberNote 20 dili destekler: Türkçe, İngilizce, İspanyolca, Fransızca, Portekizce, İtalyanca, Lehçe, Endonezce, Arapça, Vietnamca, Tayca, Hintçe, Rusça, Bulgarca, Macarca, Almanca, Felemenkçe, İsveççe, Yunanca ve Rumence. Online randevu sayfanız da aynı 20 dilde kullanılabilir.</p>
+      </details>
+
+      <details>
+        <summary>Haftalık ve aylık bildirimler nedir?</summary>
+        <p>Bildirimlere izin verirseniz BarberNote size her pazartesi ve her ayın ilk günü kısa bir özet gönderir — o dönemde tamamladığınız randevu sayısını, gelirinizi, bahşişlerinizi, giderlerinizi ve net kârınızı gösterir.</p>
+      </details>
+
+      <div class="faq-title sub-title">Online randevu</div>
+
+      <details>
+        <summary>Online randevu nedir?</summary>
+        <p>Pro + Online aboneliğiyle size özel bir randevu linki alırsınız (örneğin book.elolabs.app/b/your-shop). Linki Instagram’da, WhatsApp’ta ya da QR kod olarak paylaşın. Müşterileriniz linki tarayıcıda açar, çalışma saatleriniz içinde gün gün boş saatlerinizi görür ve randevu alır — uygulama kurmaya, hesap açmaya gerek yok. Randevu ajandanıza düşer ve size bildirim gelir. Randevu başına komisyon ya da ücret yoktur.</p>
+        <p>Online randevu hem iPhone’da hem Android’de çalışır. Kurmak için Ayarlar → Online randevu’ya gidin.</p>
+      </details>
+
+      <details>
+        <summary>Bazı müşterilerin randevularını onaylanmadan önce kendim onaylayabilir miyim?</summary>
+        <p>Evet. Varsayılan olarak her müşteri anında randevu alabilir. Müşterinin kartını açıp “Anında randevu alabilir” seçeneğini kapatın: o müşterinin online randevuları ajandada onayınızı bekler. Yanıt vermezseniz talep, randevudan 30 dakika önce (ya da 24 saat sonra, hangisi önce gelirse) sona erer.</p>
+      </details>
+
+      <details>
+        <summary>Aboneliğim biterse linkime ne olur?</summary>
+        <p>Sayfanız açık kalır ama yeni randevu almayı durdurur: müşteriler Ara ve WhatsApp düğmelerinizle birlikte “Online randevu şu anda kullanılamıyor” mesajını görür. Mevcut randevular iptal edilmez. Linkiniz sizin için ayrılmış kalır ve yeniden abone olduğunuz anda tekrar çalışır. BarberNote’un geri kalanı eskisi gibi çalışmaya devam eder.</p>
+      </details>
+
+      <details>
+        <summary>Telefonumu değiştirdim ya da uygulamayı yeniden kurdum. Linkimi nasıl geri alırım?</summary>
+        <p>BarberNote’u kurun ve telefonunuzdaki mağaza hesabının abone olduğunuz hesap olduğundan emin olun.</p>
+        <ul>
+          <li><strong>Otomatik:</strong> Pro + Online aboneliğiniz etkinken BarberNote linkinizi aboneliğiniz üzerinden bulur ve yeni telefona taşır — genellikle sizin hiçbir şey yapmanız gerekmez. Online randevu ekranında “Linkiniz bu telefona taşındı.” mesajını görürsünüz.</li>
+          <li><strong>Google hesabınızla:</strong> linkiniz kendiliğinden gelmezse Ayarlar → Online randevu’ya gidip “Google ile devam et”e dokunun. Linkinizi oluştururken kullandığınız Google hesabını seçin. “Bu hesaba bağlı bir link bulunamadı” mesajını görürseniz telefonunuzdaki başka bir Google hesabını seçin.</li>
+          <li><strong>iPhone’da</strong> bunun yerine Apple ile devam edin; linkinizi oluştururken kullandığınız Apple Hesabını kullanın.</li>
+          <li><strong>Aboneliğiniz bulunamazsa</strong> Online randevu ekranında “Linkimi geri yükle”ye (ya da abonelik ekranında “Satın Alımları Geri Yükle”ye) dokunun.</li>
+        </ul>
+        <p>Linkiniz yeni telefona taşınır; eski telefon artık onu yönetemez. Linkin iPhone ile Android arasında taşınması otomatik olarak desteklenmez — <a href="#support-form">bize ulaşın</a>, yardımcı olalım.</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">Team</div>
+      <p class="faq-intro">Team, birden fazla berberi olan dükkânlar içindir: ortak ajanda, tek online randevu linki ve her berber için ayrı takvim. Team için internet bağlantısı gerekir.</p>
+
+      <details>
+        <summary>1. Plan seçin ve satın alın</summary>
+        <ol>
+          <li>Alt çubukta <strong>Ayarlar</strong>’a, ardından <strong>Team</strong> satırına dokunun.</li>
+          <li>Üstteki <strong>Team</strong> sekmesini seçin.</li>
+          <li><strong>Aylık</strong> ya da <strong>Yıllık</strong> seçeneğini seçin.</li>
+          <li>Bir plan seçin: <strong>Team 5 + Online</strong> (yönetici dahil en fazla 5 berber) ya da <strong>Team 10 + Online</strong> (en fazla 10 berber).</li>
+          <li><strong>Devam Et</strong>’e dokunun ve mağazanın ödeme ekranında onaylayın.</li>
+        </ol>
+        <p><strong>Not:</strong> ödeme, telefonunuzda seçili mağaza hesabından (Google Play ya da App Store) alınır. Abonelik otomatik olarak yenilenir; mağazanın abonelikler ekranından iptal edersiniz.</p>
+      </details>
+
+      <details>
+        <summary>2. Online randevu linkinizi kurun</summary>
+        <ol>
+          <li>Satın alma bitince uygulama Online randevu ekranını kendiliğinden açar.</li>
+          <li><strong>Google ile devam et</strong>’e (iPhone’da <strong>Apple ile devam et</strong>’e) dokunun ve hesabınızı seçin. Link bu hesaba bağlıdır; telefon değiştirseniz de sizin kalır.</li>
+          <li>Bir link adı yazın (örneğin <em>classic-cuts</em>) ve kaydedin. Adresiniz <em>book.elolabs.app/b/classic-cuts</em> gibi görünür.</li>
+        </ol>
+        <p>Zaten bir linkiniz varsa bu adım atlanır ve linkiniz aynı kalır.</p>
+      </details>
+
+      <details>
+        <summary>3. Dükkânınızı Team’e taşıyın</summary>
+        <ol>
+          <li>Link kurulduktan sonra <strong>“Dükkânınız Team’e geçiyor”</strong> ekranı kendiliğinden açılır. Müşterileriniz, randevularınız ve giderleriniz ortak ajandaya taşınır; telefonunuzdaki kayıtlar silinmez.</li>
+          <li><strong>Taşımayı başlat</strong>’a dokunun.</li>
+          <li>Önce bir yedek dosyası oluşturulur: paylaşım menüsünde Drive’ı (ya da Gmail’i) seçip dosyayı kendiniz için kaydedin.</li>
+          <li><strong>“Bilgileriniz ekibe taşınıyor”</strong> ekranı bitene kadar bekleyin. Uygulamayı kapatmayın.</li>
+        </ol>
+        <p>Ekran açılmazsa ya da taşıma yarıda kalırsa sorun değil: kaldığınız yerden, Ayarlar’ın en üstündeki turuncu <strong>Team 5 + Online · Geçişi tamamla</strong> kutusundan ya da Ajanda’daki <strong>“Team’e geçiş yarıda kaldı · Devam Et”</strong> şeridinden devam edebilirsiniz.</p>
+      </details>
+
+      <details>
+        <summary>4. Ekip ekranı ve Başlangıç listesi</summary>
+        <ol>
+          <li>Alt çubuk artık <strong>Ajanda · Müşteriler · Ekip · Raporlar · Ayarlar</strong> şeklindedir. <strong>Ekip</strong> sekmesini açın.</li>
+          <li>Üstte <strong>“1 / 5 berber”</strong> gibi bir sayaç görünür (eklenen berber / plan sınırı).</li>
+          <li><strong>Başlangıç</strong> kutusunda dört madde vardır: <strong>Online linkini kontrol et</strong> · <strong>Berberlerini ekle</strong> · <strong>Saatlerini kontrol et</strong> · <strong>Hizmetlerini kontrol et</strong>.</li>
+          <li>Bir maddeye dokunmak ilgili ekranı açar. İş bitince yeşil bir onay işareti alır; dördü de tamamlanınca liste kaybolur.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. Berber ekleyin ve davet edin</summary>
+        <p>Bir berber uygulaması olmadan da eklenebilir: önce adını girin, daveti sonra gönderin.</p>
+        <ol>
+          <li><strong>Ekip</strong> sekmesini açın ve <strong>Berber ekle</strong>’ye dokunun.</li>
+          <li><strong>Berberin adı</strong>nı yazın ve <strong>Ekle</strong>’ye dokunun. Berber listede görünür ve sayaç artar (örneğin 2 / 5).</li>
+          <li><strong>Berberler</strong> listesinde berberin satırına dokunun. Berberin sayfasında şunları bulursunuz: <strong>Ad</strong> ve <strong>Fotoğraf</strong> (fotoğraf, müşteriler berber seçerken gösterilir) · <strong>Davet gönder</strong> · <strong>Online randevu alır</strong> (kapalıyken berber müşteri sayfasında görünmez) · <strong>Dükkân saatlerini kullan</strong> (berbere ayrı gün ve saatler vermek için kapatın; berber dükkânın saatlerinin dışına çıkamaz) · <strong>Düzenli mola</strong> · <strong>Telefonunun bağlantısını kes</strong> ve <strong>Pasife al</strong> (kırmızı).</li>
+          <li><strong>Davet gönder</strong>’e dokunun. İçinde iPhone ve Android mağaza bağlantıları ile kurduktan sonra davet linkine dokunma talimatı bulunan hazır bir mesaj açılır. WhatsApp ya da başka bir uygulamayla gönderin.</li>
+        </ol>
+        <ul>
+          <li>Davet linki 7 gün geçerlidir, bir kez çalışır ve şifre gerektirmez.</li>
+          <li><strong>Not:</strong> e-postayla gönderirseniz mesajın Giden Kutusu’ndan gerçekten çıktığını kontrol edin. WhatsApp daha güvenlidir.</li>
+          <li>Liste her berberin durumunu gösterir: <strong>Davet gönderildi</strong>, <strong>Katıldı</strong> ya da <strong>Uygulamasız</strong>. Davetin süresi dolduysa aynı yerden yeniden gönderin.</li>
+          <li><strong>Ben de berber olarak çalışıyorum:</strong> Yönetici olarak siz de randevu alıyorsanız bir berber yeri kullanırsınız. Dükkânın yalnızca sahibi ya da yöneticisiyseniz Team ayarlarında <strong>“Ben de berber olarak çalışıyorum”</strong> seçeneğini kapatın; böylece 5 berberli planda 5 berber ekleyebilirsiniz. (Yaklaşan randevularınız varsa önce onları devretmeniz istenir.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Berber ne yapar (kendi telefonunda)</summary>
+        <ol>
+          <li>Berber BarberNote’u telefonuna kurar ve mesajdaki linke dokunur.</li>
+          <li>Katılma ekranı açılır: ad doğruysa <strong>Katıl</strong>’a dokunur; davet yanlış kişiye ulaştıysa <strong>“Ben … değilim”</strong>e dokunur.</li>
+          <li>Yeni randevulardan haberi olması için bildirimlere izin verir.</li>
+          <li>Alt çubuğu <strong>Ajanda · Müşteriler · Raporum · Ayarlar</strong> şeklindedir. Ajanda’da <strong>Ben | Ekip</strong> anahtarı yalnızca kendi randevularını ya da herkesinkini gösterir.</li>
+          <li>Ayrılmak için <strong>Ayarlar → Ekipten ayrıl</strong>’a gider.</li>
+        </ol>
+        <ul>
+          <li>Her berber yalnızca bir telefonda oturum açabilir.</li>
+          <li>Berberlerin uygulamayı kullanması gerekmez. Randevularını resepsiyondaki ortak cihazdan takip edebilirsiniz; müşteri gelince uygulamayı kullanmayan berbere yönlendirirsiniz.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Bilgisayardan ya da tabletten giriş yapın</summary>
+        <p>Resepsiyon tableti ya da dükkân bilgisayarı için uygulama gerekmez: tarayıcıdan giriş yaparsınız.</p>
+        <ol>
+          <li>Yöneticinin telefonunda <strong>Ekip</strong> sekmesini, ardından <strong>Web girişleri</strong> → <strong>Bilgisayar ve tablet</strong>’i açın.</li>
+          <li>Türü seçin: <strong>Ortak cihaz (resepsiyon)</strong> ya da <strong>Yönetici girişi</strong>. Cihaza bir ad verin (örneğin “Resepsiyon tableti”) ve oturum süresini seçin (3 ila 12 ay).</li>
+          <li><strong>Kod üret</strong>’e dokunun. Kod 10 dakika geçerlidir ve bir kez çalışır.</li>
+          <li>Bilgisayarda ya da tablette tarayıcıdan <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> adresini açın ve kodu girin.</li>
+        </ol>
+        <ul>
+          <li><strong>Ortak cihaz</strong> (en fazla 2): tüm ekibin ajandasını görür, randevu ekler, online randevuların saatini değiştirir, bir randevuyu başka bir berbere taşır, ödeme alır ve gider kaydeder. Raporlar ve yönetici ayarları kapalıdır.</li>
+          <li><strong>Yönetici girişi</strong> (en fazla 3): kendi bilgisayarınız ya da tabletiniz; raporlar ve ayarlar açıktır.</li>
+          <li>Oturumlar ada göre listelenir. Yönetici olarak istediğiniz zaman <strong>Ekip → Web girişleri</strong>’nden birini uzaktan kapatabilirsiniz (unutulan bir cihaz için yararlıdır).</li>
+          <li>Bilgisayara anlık bildirim gelmez; bildirimler için uygulamayı kullanın.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Gider kaydedin</summary>
+        <p>Gider yalnızca yönetici ve ortak cihaz kaydedebilir; berberler kaydedemez.</p>
+        <ul>
+          <li><strong>Ortak cihazda</strong>: alt çubukta <strong>Menü → Giderler → + Gider Ekle</strong>’yi açın. <strong>Tarih</strong>, <strong>Kategori</strong> (Malzeme / Sabit / Ekipman / Diğer), <strong>Gider adı</strong> ve <strong>Tutar</strong> alanlarını doldurup <strong>Kaydet</strong>’e dokunun. Tarih ve tutar zorunludur. Aynı pencerede son 3 ay listelenir; ortak cihaz yalnızca ortak cihazlarda girilen giderleri görür.</li>
+          <li><strong>Yönetici</strong>: <strong>Raporlar</strong> sekmesinde <strong>Giderler</strong> kutusuna dokunarak gider listesini açın. Kutudaki <strong>+ Gider ekle</strong> doğrudan yeni gider ekranına götürür.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Ayarlar: ne nerede?</summary>
+        <ul>
+          <li><strong>Team ayarları</strong> (Ekip sekmesinde): Berberler birbirinin ajandasını görsün · Berberler müşteri telefonlarını görsün (varsayılan olarak kapalı) · Berberler kendi cirosunu görsün · Ben de berber olarak çalışıyorum · Diğer berberlerin online randevularını bildir (varsayılan olarak kapalı).</li>
+          <li><strong>Çalışma saatleri</strong> (Ayarlar’da): her gün için saatler ve tatiller ile özel günler için <strong>Geçici olarak kapat</strong>. Online randevu o günlerde kapalıdır; mevcut randevular iptal edilmez.</li>
+          <li><strong>Hizmetler ve fiyatlar</strong> (Ayarlar’da): hizmet adı, fiyat ve süre.</li>
+          <li><strong>Online randevu</strong> (Ayarlar’da): berberi müşterinin mi seçeceği yoksa dükkânın mı atayacağı, ne kadar önceden haber gerektiği ve randevu saatleri.</li>
+          <li><strong>Raporlar</strong>: her berber için doluluk, çalışılan gün ve saat, online payı ve gelmeyenler.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Berberi çıkarın</summary>
+        <ol>
+          <li>Yöneticinin telefonunda <strong>Ekip</strong> sekmesini açın.</li>
+          <li><strong>Berberler</strong> listesinde berberin satırına dokunun.</li>
+          <li>Berberin sayfasında kırmızı <strong>Pasife al</strong> düğmesine dokunun. Yaklaşan randevuları başka bir berbere aktarılır; geçmiş randevular onda kalır.</li>
+          <li>Pasif bir berber ajandadan ve müşteri sayfasından gizlenir. Onu kalıcı olarak silmek için Ekip sekmesinde <strong>Pasif berberler</strong>’i açın, berberi seçin ve <strong>Sil</strong>’e dokunun.</li>
+        </ol>
+        <p>Bir berber kendi telefonundan ekipten ayrılırsa listede <strong>Uygulamasız</strong> olarak görünür ve siz onu çıkarana kadar planınızdaki yerini korur.</p>
+      </details>
+
+      <details>
+        <summary>11. Plan değiştirme ve aboneliğin bitmesi</summary>
+        <ul>
+          <li>5’ten 10’a yükseltme hemen geçerli olur. 10’dan 5’e düştüğünüzde değişiklik mevcut dönemin sonunda başlar ve 5 sınırını aşan berberler (yönetici asla) otomatik olarak pasife alınır.</li>
+          <li>Abonelik biterse ajanda salt okunur olur ve online link yeni randevu almayı durdurur. Her sekmede kırmızı bir kutu görünür: <strong>Aboneliği yenile</strong> · <strong>Tek berber olarak devam et</strong> · <strong>Team kayıtlarını dosya olarak indir</strong>. Berberler randevularını görebilir ama hiçbir şeyi değiştiremez.</li>
+          <li><strong>Tek berber olarak devam et</strong>: kendi randevularınız, tüm müşteriler ve giderler telefonunuza gelir. Diğer berberlerin randevuları yalnızca indirilen Excel dosyasında kalır.</li>
+          <li>Yenilerseniz kaldığınız yerden devam edersiniz. Yenilemezseniz Team kayıtları 180 gün sonra silinir.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">Team SSS</div>
+
+      <details>
+        <summary>Team ile Pro + Online arasındaki fark nedir?</summary>
+        <p>Team, birden fazla berber içindir: ortak ajanda ve müşterilerin berber seçebildiği tek randevu linki.</p>
+      </details>
+
+      <details>
+        <summary>Berberler ödeme yapıyor mu?</summary>
+        <p>Hayır. Aboneliği yalnızca yönetici satın alır.</p>
+      </details>
+
+      <details>
+        <summary>Bir berberin uygulaması yoksa ne olur?</summary>
+        <p>Onu adıyla ekleyin. Randevularını siz ya da ortak cihaz girersiniz; daveti sonra gönderebilirsiniz.</p>
+      </details>
+
+      <details>
+        <summary>Davet linki çalışmıyor ya da süresi dolmuş.</summary>
+        <p>Berberin satırından yeniden gönderin. 7 gün geçerlidir ve bir kez çalışır.</p>
+      </details>
+
+      <details>
+        <summary>Müşteri hangi berberi alır?</summary>
+        <p>Online randevu ayarınıza bağlıdır: ya müşteri seçer ya da dükkân atar.</p>
+      </details>
+
+      <details>
+        <summary>Bir berberi neden hemen silemiyorum?</summary>
+        <p>Önce <strong>Pasife al</strong>’a dokunun, ardından pasif berberler listesinden <strong>Sil</strong>’e dokunun.</p>
+      </details>
+
+      <details>
+        <summary>Planım dolu.</summary>
+        <p>Planınızı yükseltin ya da artık ihtiyacınız olmayan bir berberi çıkarın. Yöneticiyseniz ve saç kesmiyorsanız <strong>“Ben de berber olarak çalışıyorum”</strong> seçeneğini kapatın.</p>
+      </details>
+
+      <details>
+        <summary>Telefonumu değiştirdim.</summary>
+        <p><strong>Yönetici:</strong> uygulamayı yeni telefona kurun, karşılama adımlarını bitirin ve aynı mağaza hesabını kullanın (aboneliğiniz etkin olmalı). Linkiniz ve Team genellikle otomatik olarak geri gelir; gelmezse <strong>Ayarlar → Online randevu</strong>’ya gidip <strong>Linkimi geri yükle</strong>’ye dokunun ya da Google veya Apple ile devam edin. Eski telefon erişimini kaybeder.</p>
+        <p>Android’den iPhone’a (ya da tersine) geçiyorsanız abonelik platformlar arasında aktarılamaz. <a href="#support-form">Bize ulaşın</a>, linkinizi biz taşıyalım; yeni link oluşturmayın.</p>
+        <p><strong>Berber:</strong> yönetici berberin sayfasında <strong>Telefonunun bağlantısını kes</strong>’e dokunur ve yeni bir davet gönderir (7 gün geçerli, bir kez çalışır). Berber uygulamayı yeni telefona kurar ve linke dokunur.</p>
+      </details>
+
+      <details>
+        <summary>İnternet yoksa ne olur?</summary>
+        <p>Ajanda bilinen son durumunu gösterir ve randevu eklenemez.</p>
+      </details>
+
+      <details>
+        <summary>Verilerim ne kadar süre saklanır?</summary>
+        <p>Randevular ve giderler 24 ay; müşteri kayıtları abone olduğunuz sürece. Abonelik biterse veriler 180 gün sonra silinir. <a href="/barbernote/privacy#team">Gizlilik Politikamıza</a> bakın.</p>
+      </details>
+
+      <details>
+        <summary>Team verilerimi nasıl silerim?</summary>
+        <p>Yalnızca yönetici silebilir: <strong>Ayarlar → Hesap ve veriler → “Linkimi, Google bağlantımı ve Ekip verilerimi sil” (iPhone’da: “Apple bağlantımı”)</strong>. Herhangi bir şey silinmeden önce kayıtlarınız dosya olarak indirilir. Randevular, müşteriler, giderler ile berberlerin adları ve fotoğrafları silinir; berberlerin girişleri ve web oturumları sona erer. Aboneliğinizi mağazada ayrıca iptal edin.</p>
+        <p>Uygulamanız artık yoksa bize e-posta ya da form ile yazın (bkz. <a href="#delete-account">Linkinizi ve hesabınızı silin</a>). Bu yolla yedek dosyası oluşturulmaz. Kendi verileri hakkında sorusu olan bir berber dükkâna ya da bize sorabilir.</p>
+      </details>
+
+      <details>
+        <summary>Dükkân Android ve iPhone’u bir arada kullanabilir mi?</summary>
+        <p>Evet. Yönetici platform değiştirirse bize ulaşın, linkinizi biz taşıyalım.</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>BarberNote linkinizi ve hesabınızı silin</h2>
+      <p>Tek berber için BarberNote’ta ajanda adına bir hesap yoktur: randevularınız, müşterileriniz ve kasa kayıtlarınız yalnızca telefonunuzda durur (Team planları için aşağıdaki <a href="#delete-team">Team</a> bölümüne bakın). Online randevu kullanıyorsanız randevu linkiniz ve onun Google hesabınıza (Android’de) ya da Apple Hesabınıza (iPhone’da) bağlantısı sunucumuzda saklanır. Bunları istediğiniz zaman silebilirsiniz — uygulamada ya da bizden isteyerek.</p>
+
+      <h3>Uygulamada silin</h3>
+      <ol>
+        <li>BarberNote’u açın ve <span class="ui">Ayarlar → Online randevu</span>’ya gidin.</li>
+        <li>En alta kaydırın ve <span class="ui">“Linkimi ve Google bağlantımı sil”</span>e dokunun (iPhone’da: <span class="ui">“Linkimi ve Apple bağlantımı sil”</span>).</li>
+        <li><span class="ui">Sil</span> ile onaylayın. “Linkiniz silindi.” mesajını görürsünüz.</li>
+      </ol>
+
+      <h3>Uygulama olmadan silin</h3>
+      <p>Uygulamanız artık yoksa bize bir talep gönderin:</p>
+      <ul>
+        <li><a href="#support-form" data-topic="delete">aşağıdaki formu</a> kullanın ve <span class="ui">“Linkimi / hesabımı sil”</span> konusunu seçin, ya da</li>
+        <li><a class="support-email" href="#">support@elolabs.app</a> adresine e-posta gönderin.</li>
+      </ul>
+      <p>Lütfen link adınızı ekleyin (örneğin <em>book.elolabs.app/b/your-shop</em>). Talebin link sahibinden geldiğinden emin olmak için randevu sayfanızda görünen dükkân telefon numarasına bir WhatsApp mesajı gönderir ve sizden onay isteriz. Onayınızdan sonra 7 gün içinde linkinizi sileriz.</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">Silme talebi gönder →</a>
+
+      <h3>Neler silinir</h3>
+      <ul>
+        <li>Randevu linkiniz ve üzerindeki her şey: dükkân adı, telefon, adres, çalışma saatleri, hizmetler ve fiyatlar.</li>
+        <li>Google ya da Apple hesap bağlantınız.</li>
+        <li>Online randevu verileriniz: dolu saatler, müşteri onay ayarları, bildirim anahtarı ve abonelik tanımlayıcıları.</li>
+        <li>Müşterilerinizin adları ve telefon numaraları dahil online randevuları. Müşteriler artık linkinizi ya da online randevularını açamaz.</li>
+      </ul>
+
+      <h3>Neler saklanır</h3>
+      <ul>
+        <li><strong>Link adınız</strong> (ve önceki link adlarınız) hiçbir kişisel veri içermeyen kilitli bir listede tutulur; böylece başka kimse linkinizi alıp müşterilerinizi karşılayamaz. Bir daha kullanılamaz — sizin tarafınızdan bile.</li>
+        <li><strong>Ajandanız</strong> (Team planı olmayan tek berberler) — randevular, müşteriler, notlar, kasa — sunucumuza hiç ulaşmaz, bu yüzden bizde yoktur. Siz orada silene kadar (Ayarlar → “Verileri Sıfırla”) ya da uygulamayı kaldırana kadar telefonunuzda kalır.</li>
+      </ul>
+
+      <h3 id="delete-team">Team</h3>
+      <ul>
+        <li><strong>Uygulamada (yönetici):</strong> <span class="ui">Ayarlar → Hesap ve veriler → “Linkimi, Google bağlantımı ve Ekip verilerimi sil”</span>e gidin (iPhone’da: <span class="ui">“…Apple bağlantımı…”</span>). Kayıtlarınız önce dosya olarak indirilir, sonra silinir.</li>
+        <li><strong>Neler silinir:</strong> randevular, müşteriler, giderler ile berberlerin adları ve fotoğrafları. Berberlerin girişleri ve web oturumları sona erer. Link adı kilitli bir listede kalır ve bir daha kullanılamaz.</li>
+        <li><strong>Uygulama olmadan:</strong> yukarıdaki form ya da e-posta Team için de geçerlidir. Sahipliği dükkân telefon numarasına gönderdiğimiz bir WhatsApp mesajıyla doğrularız ve onayınızdan sonra 7 gün içinde sileriz. Bu yolla yedek dosyası oluşturulmaz.</li>
+        <li><strong>Abonelik:</strong> mağazada ayrıca iptal edin. Silmek aboneliği iptal etmez.</li>
+        <li><strong>Kimler talep edebilir:</strong> silme talebini yalnızca yönetici yapabilir. Berber, kendi verileri için dükkâna ya da bize başvurabilir.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>Aboneliğiniz devam eder.</strong> Linkinizi silmek aboneliğinizi iptal etmez. Ödemeyi durdurmak için Google Play’de ya da App Store’da iptal edin (yukarıdaki “Aboneliğimi nasıl iptal ederim?” başlığına bakın).</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">Bize mesaj gönderin</div>
+      <p class="form-sub">Yanıtı yukarıda bulamadınız mı? Yardıma hazırız.</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">Adınız</label>
+          <input type="text" id="name" name="name" placeholder="Ahmet Yılmaz" required />
+        </div>
+        <div class="field">
+          <label for="email">E-posta Adresi</label>
+          <input type="email" id="email" name="email" placeholder="ornek@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">Konu</label>
+          <select id="topic" name="topic">
+            <option value="bug">Hata Bildirimi</option>
+            <option value="billing">Faturalama / Abonelik</option>
+            <option value="feature">Özellik Önerisi</option>
+            <option value="delete">Linkimi / hesabımı sil</option>
+            <option value="other">Diğer</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Mesaj</label>
+          <textarea id="message" name="message" placeholder="Sorununuzu ya da sorunuzu yazın..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Mesaj Gönder →</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ Mesajınız gönderildi! 1–2 iş günü içinde size döneceğiz.</div>
+
+      <p class="direct-email">Ya da bize doğrudan e-posta gönderin: <a id="support-email-link" href="#">support@elolabs.app</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">Gizlilik Politikası</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"Gönderiliyor...","send":"Mesaj Gönder →","err":"Bir şeyler ters gitti. Lütfen bize doğrudan support@elolabs.app adresinden e-posta gönderin.","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>

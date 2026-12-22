@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pomoc — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'pl', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">← BarberNote</a>
+    <span class="nav-brand">Pomoc</span>
+    <details class="lang-switch"><summary aria-label="Język"><span aria-hidden="true">🌐</span> <span lang="pl">Polski</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl" aria-current="true">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">Centrum pomocy</div>
+    <h1>W czym możemy pomóc?</h1>
+    <p class="sub">Przejrzyj poniższe najczęściej zadawane pytania albo wyślij nam wiadomość. Zwykle odpowiadamy w ciągu 1–2 dni roboczych.</p>
+
+    <div class="delete-notice">
+      <span>Chcesz usunąć swój link do rezerwacji online i konto?</span>
+      <a href="#delete-account">Usuń swój link i konto ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">Najczęściej zadawane pytania</div>
+
+      <details>
+        <summary>Czy BarberNote naprawdę jest darmowy?</summary>
+        <p>Tak. Masz bezpłatny okres próbny obejmujący 150 wizyt, z pełnym dostępem do terminarza, klientów, kasy i raportów — bez limitu czasu i bez karty kredytowej. Gdy wykorzystasz okres próbny, BarberNote Pro znosi limit wizyt. Motywy, języki i kopia zapasowa pozostają bezpłatne dla wszystkich. Rezerwacje online, czyli Twój osobisty link do rezerwacji, są częścią subskrypcji Pro + Online.</p>
+      </details>
+
+      <details>
+        <summary>Czy moje dane są prywatne i bezpieczne?</summary>
+        <p>Dla pojedynczego fryzjera (bez planu Team) Twój terminarz — wizyty, klienci, notatki i zapisy kasowe — jest przechowywany tylko na Twoim urządzeniu. Nigdy go nie otrzymujemy ani nikomu nie udostępniamy, a te funkcje działają offline. W planach Team wspólne dane salonu są przechowywane na naszych serwerach.</p>
+        <p>Jeśli korzystasz z rezerwacji online, na naszym serwerze przechowywane jest tylko to, czego potrzebuje Twój link do rezerwacji: dane i usługi Twojego salonu, zajęte terminy w Twoim terminarzu (tylko godziny, bez imion i nazwisk) oraz rezerwacje, które klienci robią przez Twój link. Szczegóły znajdziesz w naszej <a href="/barbernote/privacy">Polityce prywatności</a>.</p>
+      </details>
+
+      <details>
+        <summary>Czy do korzystania z BarberNote potrzebne jest połączenie z internetem?</summary>
+        <p>Nie do terminarza, jeśli pracujesz sam (plany Team wymagają połączenia). Twoje wizyty, klienci, zapisy kasowe i raporty są przechowywane na urządzeniu i działają offline.</p>
+        <p>Połączenie z internetem jest potrzebne do kupna lub przywrócenia subskrypcji oraz do rezerwacji online: Twój link do rezerwacji działa na naszym serwerze, a aplikacja potrzebuje połączenia, by odbierać nowe rezerwacje online i aktualizować Twoje wolne terminy. Jeśli aplikacja nie może połączyć się z naszym serwerem, terminarz pokazuje „Brak połączenia: rezerwacje online się nie aktualizują”.</p>
+      </details>
+
+      <details>
+        <summary>Jak przywrócić zakup?</summary>
+        <p>Jeśli zainstalowano aplikację ponownie lub zmieniono urządzenie, otwórz ekran subskrypcji i dotknij „Przywróć zakupy”. Subskrypcja zostanie przywrócona przez sklep, w którym ją kupiono — konto Apple na iPhonie lub konto Google Play na Androidzie. Pamiętaj, że subskrypcji kupionej na jednej platformie nie można przenieść na drugą. Jeśli korzystasz z rezerwacji online, zobacz poniżej „Zmieniłem telefon lub ponownie zainstalowałem aplikację”.</p>
+      </details>
+
+      <details>
+        <summary>Jak anulować subskrypcję?</summary>
+        <p>Subskrypcjami (Pro, Pro + Online i Team) zarządza sklep, w którym zostały kupione. Dostęp zachowasz do końca okresu rozliczeniowego.</p>
+        <ul>
+          <li><strong>Android:</strong> otwórz Google Play → dotknij zdjęcia profilowego → Płatności i subskrypcje → Subskrypcje → BarberNote → Anuluj subskrypcję.</li>
+          <li><strong>iPhone:</strong> otwórz Ustawienia → dotknij swojego imienia → Subskrypcje → BarberNote → Anuluj subskrypcję.</li>
+        </ul>
+        <p>Odinstalowanie aplikacji ani usunięcie linku do rezerwacji nie anuluje subskrypcji.</p>
+      </details>
+
+      <details>
+        <summary>Jak zrobić kopię zapasową danych?</summary>
+        <p>Przejdź do Ustawienia → Kopia zapasowa → Utwórz kopię. Dane salonu zostaną zapisane jako plik JSON i otworzy się menu udostępniania urządzenia, dzięki czemu możesz wysłać plik sobie przez WhatsApp, zapisać go w chmurze albo zachować w pamięci lokalnej. Kroki są takie same na iPhonie i Androidzie. W Ustawieniach widać też datę ostatniej kopii, a terminarz przypomni, jeśli minął miesiąc.</p>
+      </details>
+
+      <details>
+        <summary>Jak przywrócić dane z kopii zapasowej?</summary>
+        <p>Przejdź do Ustawienia → Kopia zapasowa → Przywróć z kopii, a następnie wybierz plik kopii na urządzeniu. Zanim cokolwiek się zmieni, BarberNote pokaże datę pliku oraz liczbę klientów, wizyt i wydatków, które zawiera. Obecne dane zostaną zastąpione kopią, więc jeśli nie masz pewności, najpierw zrób nową kopię. Przywracanie nie wpływa na subskrypcję Pro.</p>
+      </details>
+
+      <details>
+        <summary>Czy mogę umawiać wizyty co 15 minut?</summary>
+        <p>Tak. Przejdź do Ustawienia → Odstęp między wizytami i wybierz 15 lub 30 minut — w zależności od tego, co pasuje do Twojego salonu. Długość każdej wizyty wynika z usług, więc dłuższe usługi zajmują w terminarzu odpowiednio więcej miejsca.</p>
+      </details>
+
+      <details>
+        <summary>Aplikacja jest w złym języku. Jak go zmienić?</summary>
+        <p>Przejdź do Ustawienia → Język i wybierz swój język. BarberNote obsługuje 20 języków: Türkçe, English, Español, Français, Português, Italiano, Polski, Bahasa Indonesia, العربية, Tiếng Việt, ไทย, हिन्दी, Русский, Български, Magyar, Deutsch, Nederlands, Svenska, Ελληνικά i Română. Strona rezerwacji online jest dostępna w tych samych 20 językach.</p>
+      </details>
+
+      <details>
+        <summary>Czym są cotygodniowe i comiesięczne powiadomienia?</summary>
+        <p>Jeśli zezwolisz na powiadomienia, BarberNote co poniedziałek i pierwszego dnia każdego miesiąca wyśle Ci krótkie podsumowanie — z liczbą zrealizowanych wizyt, przychodem, napiwkami, wydatkami i zyskiem netto za dany okres.</p>
+      </details>
+
+      <div class="faq-title sub-title">Rezerwacje online</div>
+
+      <details>
+        <summary>Czym są rezerwacje online?</summary>
+        <p>W ramach subskrypcji Pro + Online dostajesz własny link do rezerwacji (na przykład book.elolabs.app/b/your-shop). Udostępnij go na Instagramie, w WhatsAppie lub jako kod QR. Klienci otwierają go w przeglądarce, widzą Twoje wolne terminy dzień po dniu w ramach godzin pracy i rezerwują — bez instalowania aplikacji i zakładania konta. Rezerwacja trafia do Twojego terminarza, a Ty dostajesz powiadomienie. Nie pobieramy prowizji ani opłat za rezerwację.</p>
+        <p>Rezerwacje online działają zarówno na iPhonie, jak i na Androidzie. Aby je skonfigurować, przejdź do Ustawienia → Rezerwacje online.</p>
+      </details>
+
+      <details>
+        <summary>Czy mogę zatwierdzać rezerwacje niektórych klientów, zanim zostaną potwierdzone?</summary>
+        <p>Tak. Domyślnie każdy klient może rezerwować od razu. Otwórz kartę klienta i wyłącz „Może rezerwować od razu”: rezerwacje online tego klienta będą wtedy czekać w terminarzu na Twoje zatwierdzenie. Jeśli nie odpowiesz, prośba wygaśnie 30 minut przed wizytą (lub po 24 godzinach, zależnie od tego, co nastąpi wcześniej).</p>
+      </details>
+
+      <details>
+        <summary>Co dzieje się z moim linkiem, gdy skończy się subskrypcja?</summary>
+        <p>Twoja strona nadal działa, ale przestaje przyjmować nowe rezerwacje: klienci widzą „Rezerwacje online są teraz niedostępne” oraz Twoje przyciski Zadzwoń i WhatsApp. Istniejące rezerwacje nie są anulowane. Link pozostaje zarezerwowany dla Ciebie i znów działa, gdy tylko ponownie wykupisz subskrypcję. Reszta BarberNote działa jak dotąd.</p>
+      </details>
+
+      <details>
+        <summary>Zmieniłem telefon lub ponownie zainstalowałem aplikację. Jak odzyskać link?</summary>
+        <p>Zainstaluj BarberNote i upewnij się, że konto sklepu na telefonie to konto, na którym wykupiono subskrypcję.</p>
+        <ul>
+          <li><strong>Automatycznie:</strong> dopóki Twoja subskrypcja Pro + Online jest aktywna, BarberNote znajduje Twój link na podstawie subskrypcji i przenosi go na nowy telefon — zwykle bez żadnych działań z Twojej strony. Na ekranie Rezerwacje online zobaczysz „Link został przeniesiony na ten telefon.”</li>
+          <li><strong>Przez konto Google:</strong> jeśli link nie wróci sam, przejdź do Ustawienia → Rezerwacje online i dotknij „Kontynuuj z Google”. Wybierz konto Google, którego użyto przy tworzeniu linku. Jeśli zobaczysz „Z tym kontem nie jest powiązany żaden link”, wybierz inne konto Google na telefonie.</li>
+          <li><strong>Na iPhonie</strong> kontynuuj zamiast tego z Apple, używając konta Apple, którym utworzono link.</li>
+          <li><strong>Jeśli subskrypcji nie znaleziono,</strong> dotknij „Przywróć mój link” na ekranie Rezerwacje online (lub „Przywróć zakupy” na ekranie subskrypcji).</li>
+        </ul>
+        <p>Link przechodzi na nowy telefon; stary telefon nie może już nim zarządzać. Przeniesienie linku między iPhonem a Androidem nie jest obsługiwane automatycznie — <a href="#support-form">skontaktuj się z nami</a>, a pomożemy.</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">Team</div>
+      <p class="faq-intro">Team jest dla salonów z więcej niż jednym fryzjerem: wspólny terminarz, jeden link do rezerwacji online i osobny kalendarz dla każdego fryzjera. Team wymaga połączenia z internetem.</p>
+
+      <details>
+        <summary>1. Wybierz plan i kup go</summary>
+        <ol>
+          <li>Dotknij <strong>Ustawienia</strong> na dolnym pasku, a potem wiersza <strong>Team</strong>.</li>
+          <li>Wybierz u góry kartę <strong>Team</strong>.</li>
+          <li>Wybierz <strong>Miesiąc</strong> lub <strong>Rok</strong>.</li>
+          <li>Wybierz plan: <strong>Team 5 + Online</strong> (do 5 fryzjerów, wliczając kierownika) lub <strong>Team 10 + Online</strong> (do 10 fryzjerów).</li>
+          <li>Dotknij <strong>Kontynuuj</strong> i potwierdź na ekranie płatności sklepu.</li>
+        </ol>
+        <p><strong>Uwaga:</strong> płatność jest pobierana z konta sklepu wybranego na telefonie (Google Play lub App Store). Subskrypcja odnawia się automatycznie; anulujesz ją na ekranie subskrypcji sklepu.</p>
+      </details>
+
+      <details>
+        <summary>2. Skonfiguruj link do rezerwacji online</summary>
+        <ol>
+          <li>Po zakończeniu zakupu aplikacja sama otwiera ekran Rezerwacje online.</li>
+          <li>Dotknij <strong>Kontynuuj z Google</strong> (na iPhonie <strong>Kontynuuj z Apple</strong>) i wybierz konto. Link jest powiązany z tym kontem, więc pozostaje Twój, nawet gdy zmienisz telefon.</li>
+          <li>Wpisz nazwę linku (na przykład <em>classic-cuts</em>) i zapisz. Twój adres będzie wyglądał tak: <em>book.elolabs.app/b/classic-cuts</em>.</li>
+        </ol>
+        <p>Jeśli masz już link, ten krok jest pomijany, a link pozostaje bez zmian.</p>
+      </details>
+
+      <details>
+        <summary>3. Przenieś salon do Team</summary>
+        <ol>
+          <li>Gdy link jest skonfigurowany, sam otwiera się ekran <strong>„Salon przechodzi na Team”</strong>. Klienci, wizyty i wydatki trafiają do wspólnego terminarza; dane na Twoim telefonie nie są usuwane.</li>
+          <li>Dotknij <strong>Rozpocznij przenoszenie</strong>.</li>
+          <li>Najpierw powstaje plik kopii zapasowej: w menu udostępniania wybierz Dysk (lub Gmail) i zapisz go dla siebie.</li>
+          <li>Poczekaj, aż ekran <strong>„Dane są przenoszone do zespołu”</strong> się zakończy. Nie zamykaj aplikacji.</li>
+        </ol>
+        <p>Jeśli ekran się nie otworzy albo przenoszenie zatrzyma się w połowie, nic się nie stało: możesz kontynuować od miejsca, w którym skończono, z pomarańczowego pola <strong>Team 5 + Online · Dokończ przenoszenie</strong> u góry Ustawień lub z paska <strong>„Przejście na Team wstrzymane · Kontynuuj”</strong> w Terminarzu.</p>
+      </details>
+
+      <details>
+        <summary>4. Ekran Zespół i lista Na początek</summary>
+        <ol>
+          <li>Dolny pasek ma teraz postać <strong>Terminarz · Klienci · Zespół · Raporty · Ustawienia</strong>. Otwórz kartę <strong>Zespół</strong>.</li>
+          <li>U góry pojawia się licznik, np. <strong>„Fryzjerzy: 1 / 5”</strong> (dodani fryzjerzy / limit planu).</li>
+          <li>Pole <strong>Na początek</strong> ma cztery pozycje: <strong>Sprawdź link online</strong> · <strong>Dodaj fryzjerów</strong> · <strong>Sprawdź godziny</strong> · <strong>Sprawdź usługi</strong>.</li>
+          <li>Dotknięcie pozycji otwiera odpowiedni ekran. Gdy zadanie jest wykonane, dostaje zielony znaczek; gdy wszystkie cztery są gotowe, lista znika.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. Dodaj fryzjerów i zaproś ich</summary>
+        <p>Fryzjera można dodać, nawet jeśli nie ma aplikacji: najpierw wpisz jego imię, a zaproszenie wyślij później.</p>
+        <ol>
+          <li>Otwórz kartę <strong>Zespół</strong> i dotknij <strong>Dodaj fryzjera</strong>.</li>
+          <li>Wpisz <strong>Imię fryzjera</strong> i dotknij <strong>Dodaj</strong>. Fryzjer pojawi się na liście, a licznik wzrośnie (na przykład 2 / 5).</li>
+          <li>Dotknij wiersza fryzjera na liście <strong>Fryzjerzy</strong>. Na jego stronie znajdziesz: <strong>Imię i nazwisko</strong> i <strong>Zdjęcie</strong> (zdjęcie jest pokazywane, gdy klienci wybierają fryzjera) · <strong>Wyślij zaproszenie</strong> · <strong>Przyjmuje rezerwacje online</strong> (po wyłączeniu fryzjer nie pojawia się na stronie klienta) · <strong>Użyj godzin salonu</strong> (wyłącz, aby dać fryzjerowi osobne dni i godziny; nie może wyjść poza godziny salonu) · <strong>Stała przerwa</strong> · <strong>Odłącz telefon</strong> oraz <strong>Dezaktywuj</strong> (na czerwono).</li>
+          <li>Dotknij <strong>Wyślij zaproszenie</strong>. Otworzy się gotowa wiadomość z linkami do sklepów iPhone i Android oraz instrukcją, by po instalacji dotknąć linku z zaproszenia. Wyślij ją przez WhatsApp lub inną aplikację.</li>
+        </ol>
+        <ul>
+          <li>Link z zaproszeniem jest ważny 7 dni, działa jednorazowo i nie wymaga hasła.</li>
+          <li><strong>Uwaga:</strong> jeśli wysyłasz go e-mailem, sprawdź, czy wiadomość naprawdę wyszła ze skrzynki nadawczej. WhatsApp jest pewniejszy.</li>
+          <li>Lista pokazuje status każdego fryzjera: <strong>Wysłano zaproszenie</strong>, <strong>Dołączył</strong> lub <strong>Bez aplikacji</strong>. Jeśli zaproszenie wygasło, wyślij je ponownie z tego samego miejsca.</li>
+          <li><strong>Pracuję też jako fryzjer:</strong> jeśli Ty, jako kierownik, także przyjmujesz klientów, zajmujesz jedno miejsce fryzjera. Jeśli jesteś tylko właścicielem lub zarządzasz salonem, wyłącz <strong>„Pracuję też jako fryzjer”</strong> w ustawieniach Team; wtedy w planie na 5 fryzjerów możesz dodać 5 fryzjerów. (Jeśli masz nadchodzące wizyty, najpierw zostaniesz poproszony o ich przekazanie.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Co robi fryzjer (na swoim telefonie)</summary>
+        <ol>
+          <li>Fryzjer instaluje BarberNote na swoim telefonie i dotyka linku w wiadomości.</li>
+          <li>Otwiera się ekran dołączania: jeśli imię się zgadza, dotyka <strong>Dołącz</strong>; jeśli zaproszenie trafiło do niewłaściwej osoby, <strong>„To nie ja (…)”</strong>.</li>
+          <li>Zezwala na powiadomienia, aby wiedzieć o nowych wizytach.</li>
+          <li>Jego dolny pasek to <strong>Terminarz · Klienci · Mój raport · Ustawienia</strong>. W Terminarzu przełącznik <strong>Ja | Zespół</strong> pokazuje tylko jego wizyty albo wizyty wszystkich.</li>
+          <li>Aby odejść, przechodzi do <strong>Ustawienia → Opuść zespół</strong>.</li>
+        </ol>
+        <ul>
+          <li>Każdy fryzjer jest zalogowany tylko na jednym telefonie.</li>
+          <li>Fryzjerzy nie muszą korzystać z aplikacji. Możesz śledzić ich wizyty na wspólnym urządzeniu w recepcji, a gdy klient przyjdzie, skierować go do fryzjera, który nie używa aplikacji.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Zaloguj się z komputera lub tabletu</summary>
+        <p>Tablet w recepcji lub komputer w salonie nie potrzebują aplikacji: logujesz się z przeglądarki.</p>
+        <ol>
+          <li>Na telefonie kierownika otwórz kartę <strong>Zespół</strong>, potem <strong>Logowania w przeglądarce</strong> → <strong>Komputer i tablet</strong>.</li>
+          <li>Wybierz typ: <strong>Urządzenie wspólne (recepcja)</strong> lub <strong>Logowanie kierownika</strong>. Nadaj urządzeniu nazwę (na przykład „Tablet w recepcji”) i wybierz czas trwania sesji (od 3 do 12 miesięcy).</li>
+          <li>Dotknij <strong>Utwórz kod</strong>. Kod jest ważny 10 minut i działa jednorazowo.</li>
+          <li>Na komputerze lub tablecie otwórz w przeglądarce <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> i wpisz kod.</li>
+        </ol>
+        <ul>
+          <li><strong>Urządzenie wspólne</strong> (do 2): widzi terminarz całego zespołu, dodaje wizyty, zmienia godzinę wizyt online, przenosi wizytę do innego fryzjera, przyjmuje płatności i zapisuje wydatki. Raporty i ustawienia kierownika są zamknięte.</li>
+          <li><strong>Logowanie kierownika</strong> (do 3): Twój własny komputer lub tablet, z raportami i ustawieniami.</li>
+          <li>Sesje są wymienione według nazw. Jako kierownik możesz w każdej chwili zamknąć jedną zdalnie w <strong>Zespół → Logowania w przeglądarce</strong> (przydatne przy zapomnianym urządzeniu).</li>
+          <li>Komputer nie dostaje powiadomień push; do tego służy aplikacja.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Zapisuj wydatki</summary>
+        <p>Wydatki mogą zapisywać tylko kierownik i urządzenie wspólne; fryzjerzy nie mogą.</p>
+        <ul>
+          <li><strong>Na urządzeniu wspólnym</strong>: na dolnym pasku otwórz <strong>Menu → Wydatki → + Dodaj wydatek</strong>. Wypełnij <strong>Data</strong>, <strong>Kategoria</strong> (Materiały / Stałe / Sprzęt / Inne), <strong>Nazwa wydatku</strong> i <strong>Kwota</strong>, potem dotknij <strong>Zapisz</strong>. Data i kwota są wymagane. To samo okno wyświetla ostatnie 3 miesiące; urządzenie wspólne widzi tylko wydatki wprowadzone na urządzeniach wspólnych.</li>
+          <li><strong>Kierownik</strong>: na karcie <strong>Raporty</strong> dotknij pola <strong>Wydatki</strong>, aby otworzyć listę wydatków. <strong>+ Dodaj wydatek</strong> na tym polu prowadzi prosto do nowego wydatku.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Ustawienia: co gdzie jest?</summary>
+        <ul>
+          <li><strong>Ustawienia Team</strong> (na karcie Zespół): Fryzjerzy widzą nawzajem swoje terminarze · Fryzjerzy widzą telefony klientów (domyślnie wyłączone) · Fryzjerzy widzą własne przychody · Pracuję też jako fryzjer · Powiadamiaj o rezerwacjach online innych fryzjerów (domyślnie wyłączone).</li>
+          <li><strong>Godziny pracy</strong> (w Ustawieniach): godziny na każdy dzień oraz <strong>Tymczasowe zamknięcie</strong> na święta i dni specjalne. W te dni rezerwacje online są zamknięte; istniejące wizyty nie są anulowane.</li>
+          <li><strong>Usługi i ceny</strong> (w Ustawieniach): nazwa usługi, cena i czas trwania.</li>
+          <li><strong>Rezerwacje online</strong> (w Ustawieniach): czy fryzjera wybiera klient, czy przydziela salon, z jakim wyprzedzeniem trzeba rezerwować oraz godziny rezerwacji.</li>
+          <li><strong>Raporty</strong>: dla każdego fryzjera obłożenie, przepracowane dni i godziny, udział rezerwacji online i nieobecności.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Usuń fryzjera</summary>
+        <ol>
+          <li>Na telefonie kierownika otwórz kartę <strong>Zespół</strong>.</li>
+          <li>Dotknij wiersza fryzjera na liście <strong>Fryzjerzy</strong>.</li>
+          <li>Na jego stronie dotknij czerwonego przycisku <strong>Dezaktywuj</strong>. Jego nadchodzące wizyty zostają przekazane innemu fryzjerowi; minione wizyty zostają przy nim.</li>
+          <li>Nieaktywny fryzjer jest ukryty w terminarzu i na stronie klienta. Aby usunąć go na stałe, otwórz <strong>Nieaktywni fryzjerzy</strong> na karcie Zespół, wybierz fryzjera i dotknij <strong>Usuń</strong>.</li>
+        </ol>
+        <p>Jeśli fryzjer opuści zespół ze swojego telefonu, na liście widnieje jako <strong>Bez aplikacji</strong> i zachowuje miejsce w Twoim planie, dopóki go nie usuniesz.</p>
+      </details>
+
+      <details>
+        <summary>11. Zmiana planu i koniec subskrypcji</summary>
+        <ul>
+          <li>Przejście z 5 na 10 działa od razu. Przy zmianie z 10 na 5 zmiana zaczyna się z końcem bieżącego okresu, a fryzjerzy ponad limit 5 (nigdy kierownik) są dezaktywowani automatycznie.</li>
+          <li>Jeśli subskrypcja się skończy, terminarz staje się tylko do odczytu, a link online przestaje przyjmować nowe rezerwacje. Na każdej karcie pojawia się czerwone pole: <strong>Odnów subskrypcję</strong> · <strong>Kontynuuj jako pojedynczy fryzjer</strong> · <strong>Pobierz dane Team jako plik</strong>. Fryzjerzy widzą swoje wizyty, ale nic nie mogą zmienić.</li>
+          <li><strong>Kontynuuj jako pojedynczy fryzjer</strong>: Twoje wizyty, wszyscy klienci i wydatki trafiają na Twój telefon. Wizyty innych fryzjerów zostają tylko w pobranym pliku Excel.</li>
+          <li>Jeśli odnowisz, kontynuujesz od miejsca, w którym skończyłeś. Jeśli nie, dane Team są usuwane po 180 dniach.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">Najczęstsze pytania o Team</div>
+
+      <details>
+        <summary>Jaka jest różnica między Team a Pro + Online?</summary>
+        <p>Team jest dla więcej niż jednego fryzjera: wspólny terminarz i jeden link do rezerwacji, w którym klienci mogą wybrać fryzjera.</p>
+      </details>
+
+      <details>
+        <summary>Czy fryzjerzy płacą?</summary>
+        <p>Nie. Subskrypcję kupuje tylko kierownik.</p>
+      </details>
+
+      <details>
+        <summary>Co, jeśli fryzjer nie ma aplikacji?</summary>
+        <p>Dodaj go z imienia. Ty albo urządzenie wspólne wprowadzacie jego wizyty, a zaproszenie możesz wysłać później.</p>
+      </details>
+
+      <details>
+        <summary>Link z zaproszeniem nie działa lub wygasł.</summary>
+        <p>Wyślij go ponownie z wiersza fryzjera. Jest ważny 7 dni i działa jednorazowo.</p>
+      </details>
+
+      <details>
+        <summary>Którego fryzjera dostaje klient?</summary>
+        <p>To zależy od ustawienia Rezerwacje online: albo wybiera klient, albo przydziela salon.</p>
+      </details>
+
+      <details>
+        <summary>Dlaczego nie mogę od razu usunąć fryzjera?</summary>
+        <p>Najpierw dotknij <strong>Dezaktywuj</strong>, potem <strong>Usuń</strong> go z listy nieaktywnych fryzjerów.</p>
+      </details>
+
+      <details>
+        <summary>Mój plan jest pełny.</summary>
+        <p>Zmień plan na wyższy albo usuń fryzjera, który nie jest już potrzebny. Jeśli jesteś kierownikiem i nie strzyżesz, wyłącz <strong>„Pracuję też jako fryzjer”</strong>.</p>
+      </details>
+
+      <details>
+        <summary>Zmieniłem telefon.</summary>
+        <p><strong>Kierownik:</strong> zainstaluj aplikację na nowym telefonie, dokończ kroki powitalne i użyj tego samego konta sklepu (subskrypcja musi być aktywna). Link i Team zwykle wracają automatycznie; jeśli nie, przejdź do <strong>Ustawienia → Rezerwacje online</strong> i dotknij <strong>Przywróć mój link</strong> albo kontynuuj z Google lub Apple. Stary telefon traci dostęp.</p>
+        <p>Jeśli przechodzisz z Androida na iPhone’a (lub odwrotnie), subskrypcji nie można przenieść między platformami. <a href="#support-form">Skontaktuj się z nami</a>, a przeniesiemy Twój link; nie twórz nowego.</p>
+        <p><strong>Fryzjer:</strong> kierownik dotyka <strong>Odłącz telefon</strong> na stronie fryzjera i wysyła nowe zaproszenie (ważne 7 dni, działa jednorazowo). Fryzjer instaluje aplikację na nowym telefonie i dotyka linku.</p>
+      </details>
+
+      <details>
+        <summary>Co, jeśli nie ma internetu?</summary>
+        <p>Terminarz pokazuje ostatni znany stan i nie można dodawać wizyt.</p>
+      </details>
+
+      <details>
+        <summary>Jak długo przechowywane są moje dane?</summary>
+        <p>Wizyty i wydatki przez 24 miesiące; dane klientów tak długo, jak trwa subskrypcja. Jeśli subskrypcja się skończy, dane są usuwane po 180 dniach. Zobacz naszą <a href="/barbernote/privacy#team">Politykę prywatności</a>.</p>
+      </details>
+
+      <details>
+        <summary>Jak usunąć dane Team?</summary>
+        <p>Może to zrobić tylko kierownik: <strong>Ustawienia → Konto i dane → „Usuń mój link, połączenie z Google i dane Team” (na iPhonie: „połączenie z Apple”)</strong>. Twoje dane są pobierane jako plik, zanim cokolwiek zostanie usunięte. Usuwane są wizyty, klienci, wydatki oraz imiona i zdjęcia fryzjerów, a logowania i sesje w przeglądarce fryzjerów się kończą. Subskrypcję anuluj osobno w sklepie.</p>
+        <p>Jeśli nie masz już aplikacji, poproś nas e-mailem lub przez formularz (zobacz <a href="#delete-account">Usuń swój link i konto</a>). W ten sposób nie powstaje plik kopii zapasowej. Fryzjer z pytaniem o własne dane może zwrócić się do salonu lub do nas.</p>
+      </details>
+
+      <details>
+        <summary>Czy salon może łączyć Androida i iPhone’a?</summary>
+        <p>Tak. Jeśli kierownik zmieni platformę, skontaktuj się z nami, a przeniesiemy Twój link.</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>Usuń swój link i konto BarberNote</h2>
+      <p>Dla pojedynczego fryzjera BarberNote nie ma kont dla terminarza: Twoje wizyty, klienci i zapisy kasowe są tylko na Twoim telefonie (dla planów Team zobacz <a href="#delete-team">Team</a> poniżej). Jeśli korzystasz z rezerwacji online, Twój link do rezerwacji i jego powiązanie z kontem Google (na Androidzie) lub kontem Apple (na iPhonie) są przechowywane na naszym serwerze. Możesz je usunąć w dowolnej chwili — w aplikacji lub prosząc nas.</p>
+
+      <h3>Usuń w aplikacji</h3>
+      <ol>
+        <li>Otwórz BarberNote i przejdź do <span class="ui">Ustawienia → Rezerwacje online</span>.</li>
+        <li>Przewiń na sam dół i dotknij <span class="ui">„Usuń mój link i połączenie z Google”</span> (na iPhonie: <span class="ui">„Usuń mój link i połączenie z Apple”</span>).</li>
+        <li>Potwierdź przyciskiem <span class="ui">Usuń</span>. Zobaczysz „Link został usunięty.”</li>
+      </ol>
+
+      <h3>Usuń bez aplikacji</h3>
+      <p>Jeśli nie masz już aplikacji, wyślij nam prośbę:</p>
+      <ul>
+        <li>skorzystaj z <a href="#support-form" data-topic="delete">formularza poniżej</a> i wybierz temat <span class="ui">„Usuń mój link / konto”</span>, albo</li>
+        <li>napisz na <a class="support-email" href="#">support@elolabs.app</a>.</li>
+      </ul>
+      <p>Podaj nazwę swojego linku (na przykład <em>book.elolabs.app/b/your-shop</em>). Aby upewnić się, że prośba pochodzi od właściciela linku, wyślemy wiadomość WhatsApp na numer telefonu salonu widoczny na Twojej stronie rezerwacji i poprosimy o potwierdzenie. Usuwamy Twój link w ciągu 7 dni od potwierdzenia.</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">Poproś o usunięcie →</a>
+
+      <h3>Co jest usuwane</h3>
+      <ul>
+        <li>Twój link do rezerwacji i wszystko, co na nim jest: nazwa salonu, telefon, adres, godziny pracy, usługi i ceny.</li>
+        <li>Połączenie z Twoim kontem Google lub Apple.</li>
+        <li>Twoje dane rezerwacji online: zajęte terminy, ustawienia zatwierdzania klientów, token powiadomień i identyfikatory subskrypcji.</li>
+        <li>Rezerwacje online Twoich klientów, wraz z ich imionami i numerami telefonów. Klienci nie mogą już otworzyć Twojego linku ani swoich rezerwacji online.</li>
+      </ul>
+
+      <h3>Co jest zachowywane</h3>
+      <ul>
+        <li><strong>Nazwa Twojego linku</strong> (i wszystkie wcześniejsze nazwy linku) jest zachowywana na zablokowanej liście, bez żadnych danych osobowych, aby nikt inny nie mógł przejąć Twojego linku i odbierać Twoich klientów. Nie można jej użyć ponownie — nawet Ty.</li>
+        <li><strong>Twój terminarz</strong> (pojedynczy fryzjerzy bez planu Team) — wizyty, klienci, notatki, kasa — nigdy nie trafia na nasz serwer, więc go nie mamy. Zostaje na Twoim telefonie, dopóki sam go tam nie usuniesz (Ustawienia → „Zresetuj wszystkie dane”) lub nie odinstalujesz aplikacji.</li>
+      </ul>
+
+      <h3 id="delete-team">Team</h3>
+      <ul>
+        <li><strong>W aplikacji (kierownik):</strong> przejdź do <span class="ui">Ustawienia → Konto i dane → „Usuń mój link, połączenie z Google i dane Team”</span> (na iPhonie: <span class="ui">„…połączenie z Apple…”</span>). Twoje dane są najpierw pobierane jako plik, potem usuwane.</li>
+        <li><strong>Co jest usuwane:</strong> wizyty, klienci, wydatki oraz imiona i zdjęcia fryzjerów. Logowania i sesje w przeglądarce fryzjerów się kończą. Nazwa linku zostaje na zablokowanej liście i nie można jej użyć ponownie.</li>
+        <li><strong>Bez aplikacji:</strong> formularz lub e-mail powyżej działają też dla Team. Potwierdzamy własność wiadomością WhatsApp na numer telefonu salonu i usuwamy w ciągu 7 dni od potwierdzenia. W ten sposób nie powstaje plik kopii zapasowej.</li>
+        <li><strong>Subskrypcja:</strong> anuluj ją osobno w sklepie. Usunięcie jej nie anuluje.</li>
+        <li><strong>Kto może poprosić:</strong> o usunięcie może poprosić tylko kierownik. Fryzjer może zwrócić się do salonu lub do nas w sprawie własnych danych.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>Twoja subskrypcja trwa nadal.</strong> Usunięcie linku nie anuluje subskrypcji. Aby przestać płacić, anuluj ją w Google Play lub App Store (zobacz powyżej „Jak anulować subskrypcję?”).</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">Wyślij nam wiadomość</div>
+      <p class="form-sub">Nie znalazłeś odpowiedzi powyżej? Jesteśmy, by pomóc.</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">Twoje imię i nazwisko</label>
+          <input type="text" id="name" name="name" placeholder="Jan Kowalski" required />
+        </div>
+        <div class="field">
+          <label for="email">Adres e-mail</label>
+          <input type="email" id="email" name="email" placeholder="ty@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">Temat</label>
+          <select id="topic" name="topic">
+            <option value="bug">Zgłoszenie błędu</option>
+            <option value="billing">Płatności / Subskrypcja</option>
+            <option value="feature">Propozycja funkcji</option>
+            <option value="delete">Usuń mój link / konto</option>
+            <option value="other">Inne</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Wiadomość</label>
+          <textarea id="message" name="message" placeholder="Opisz problem lub pytanie..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Wyślij wiadomość →</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ Wiadomość wysłana! Odpowiemy w ciągu 1–2 dni roboczych.</div>
+
+      <p class="direct-email">Albo napisz bezpośrednio na <a id="support-email-link" href="#">support@elolabs.app</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">Polityka prywatności</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"Wysyłanie...","send":"Wyślij wiadomość →","err":"Coś poszło nie tak. Napisz bezpośrednio na support@elolabs.app","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>

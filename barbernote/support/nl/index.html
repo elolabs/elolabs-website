@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'nl', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">← BarberNote</a>
+    <span class="nav-brand">Support</span>
+    <details class="lang-switch"><summary aria-label="Taal"><span aria-hidden="true">🌐</span> <span lang="nl">Nederlands</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl" aria-current="true">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">Helpcentrum</div>
+    <h1>Waarmee kunnen we helpen?</h1>
+    <p class="sub">Bekijk de veelgestelde vragen hieronder of stuur ons een bericht. We reageren meestal binnen 1–2 werkdagen.</p>
+
+    <div class="delete-notice">
+      <span>Wilt u uw online boeklink en account verwijderen?</span>
+      <a href="#delete-account">Link en account verwijderen ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">Veelgestelde vragen</div>
+
+      <details>
+        <summary>Is BarberNote echt gratis?</summary>
+        <p>Ja. U krijgt een gratis proefperiode van 150 afspraken met volledige toegang tot de agenda, klanten, kas en rapporten — zonder tijdslimiet en zonder creditcard. Zodra u uw proefperiode heeft gebruikt, heft BarberNote Pro de limiet op het aantal afspraken op. Thema's, talen en back-up blijven voor iedereen gratis. Online boeken, uw persoonlijke boeklink, maakt deel uit van het abonnement Pro + Online.</p>
+      </details>
+
+      <details>
+        <summary>Zijn mijn gegevens privé en veilig?</summary>
+        <p>Voor een enkele kapper (zonder Team-abonnement) worden uw agenda — afspraken, klanten, notities en kasgegevens — alleen op uw toestel opgeslagen. Wij ontvangen ze nooit en delen ze met niemand; deze functies werken ook offline. Team-abonnementen bewaren de gedeelde gegevens van de zaak op onze servers.</p>
+        <p>Als u Online boeken gebruikt, wordt op onze server alleen opgeslagen wat uw boeklink nodig heeft: de gegevens en diensten van uw zaak, de bezette tijden in uw agenda (alleen tijden, geen namen) en de boekingen die klanten via uw link maken. Zie ons <a href="/barbernote/privacy">privacybeleid</a> voor de details.</p>
+      </details>
+
+      <details>
+        <summary>Heb ik een internetverbinding nodig om BarberNote te gebruiken?</summary>
+        <p>Niet voor de agenda, als u alleen werkt (Team-abonnementen hebben wel een verbinding nodig). Uw afspraken, klanten, kasgegevens en rapporten worden op uw toestel opgeslagen en werken offline.</p>
+        <p>U hebt een internetverbinding nodig om een abonnement te kopen of te herstellen en voor Online boeken: uw boeklink draait op onze server, en de app heeft een verbinding nodig om nieuwe online boekingen te ontvangen en uw vrije tijden actueel te houden. Als de app onze server niet kan bereiken, toont de agenda „Geen verbinding: online afspraken worden niet bijgewerkt”.</p>
+      </details>
+
+      <details>
+        <summary>Hoe herstel ik een aankoop?</summary>
+        <p>Als u de app opnieuw hebt geïnstalleerd of van toestel bent gewisseld, opent u het abonnementsscherm en tikt u op „Aankopen herstellen”. Uw abonnement wordt hersteld via de winkel waar u het hebt gekocht — uw Apple-account op de iPhone of uw Google Play-account op Android. Let op: een abonnement dat op het ene platform is gekocht, kan niet naar het andere worden overgezet. Als u Online boeken gebruikt, zie hieronder „Ik heb een nieuwe telefoon of de app opnieuw geïnstalleerd”.</p>
+      </details>
+
+      <details>
+        <summary>Hoe zeg ik mijn abonnement op?</summary>
+        <p>Abonnementen (Pro, Pro + Online en Team) worden beheerd via de winkel waar u ze hebt gekocht. U houdt toegang tot het einde van uw factureringsperiode.</p>
+        <ul>
+          <li><strong>Android:</strong> open Google Play → tik op uw profielfoto → Betalingen en abonnementen → Abonnementen → BarberNote → Abonnement opzeggen.</li>
+          <li><strong>iPhone:</strong> open Instellingen → tik op uw naam → Abonnementen → BarberNote → Abonnement opzeggen.</li>
+        </ul>
+        <p>Het verwijderen van de app of van uw boeklink zegt uw abonnement niet op.</p>
+      </details>
+
+      <details>
+        <summary>Hoe maak ik een back-up van mijn gegevens?</summary>
+        <p>Ga naar Instellingen → Back-up → Back-up maken. Uw gegevens worden opgeslagen als JSON-bestand en het deelmenu van uw toestel opent, zodat u het via WhatsApp naar uzelf kunt sturen, in uw clouddrive kunt opslaan of lokaal kunt bewaren. De stappen zijn hetzelfde op iPhone en Android. In Instellingen ziet u ook de datum van uw laatste back-up, en de agenda herinnert u eraan als er een maand is verstreken.</p>
+      </details>
+
+      <details>
+        <summary>Hoe herstel ik mijn gegevens uit een back-up?</summary>
+        <p>Ga naar Instellingen → Back-up → Herstellen uit back-up en kies het back-upbestand op uw toestel. Voordat er iets verandert, toont BarberNote de datum van het bestand en hoeveel klanten, afspraken en uitgaven erin staan. Uw huidige gegevens worden vervangen door de back-up, dus maak eerst een nieuwe back-up als u het niet zeker weet. Uw Pro-abonnement wordt niet beïnvloed door het herstellen.</p>
+      </details>
+
+      <details>
+        <summary>Kan ik afspraken om de 15 minuten boeken?</summary>
+        <p>Ja. Ga naar Instellingen → Afspraakinterval en kies 15 of 30 minuten — wat bij uw zaak past. De duur van elke afspraak volgt uw diensten, zodat langere behandelingen de juiste ruimte in uw agenda innemen.</p>
+      </details>
+
+      <details>
+        <summary>De app staat in de verkeerde taal. Hoe wijzig ik die?</summary>
+        <p>Ga naar Instellingen → Taal en kies uw gewenste taal. BarberNote ondersteunt 20 talen: Türkçe, English, Español, Français, Português, Italiano, Polski, Bahasa Indonesia, العربية, Tiếng Việt, ไทย, हिन्दी, Русский, Български, Magyar, Deutsch, Nederlands, Svenska, Ελληνικά en Română. Uw online boekpagina is beschikbaar in dezelfde 20 talen.</p>
+      </details>
+
+      <details>
+        <summary>Wat zijn de wekelijkse en maandelijkse meldingen?</summary>
+        <p>Als u meldingen toestaat, stuurt BarberNote u elke maandag en op de eerste dag van elke maand een korte samenvatting — met het aantal voltooide afspraken, uw inkomsten, fooien, uitgaven en nettowinst over die periode.</p>
+      </details>
+
+      <div class="faq-title sub-title">Online boeken</div>
+
+      <details>
+        <summary>Wat is Online boeken?</summary>
+        <p>Met het abonnement Pro + Online krijgt u uw eigen boeklink (bijvoorbeeld book.elolabs.app/b/your-shop). Deel die op Instagram, WhatsApp of als QR-code. Klanten openen hem in hun browser, zien uw vrije tijden per dag binnen uw werktijden en boeken — zonder app te installeren en zonder account. De boeking verschijnt in uw agenda en u krijgt een melding. Er is geen commissie of vergoeding per boeking.</p>
+        <p>Online boeken werkt op zowel iPhone als Android. Om het in te stellen, ga naar Instellingen → Online boeken.</p>
+      </details>
+
+      <details>
+        <summary>Kan ik boekingen van sommige klanten goedkeuren voordat ze bevestigd worden?</summary>
+        <p>Ja. Standaard kan elke klant direct boeken. Open de kaart van een klant en zet „Kan direct boeken” uit: de online boekingen van die klant wachten dan in de agenda op uw goedkeuring. Als u niet reageert, verloopt het verzoek 30 minuten vóór de afspraak (of na 24 uur, wat het eerst komt).</p>
+      </details>
+
+      <details>
+        <summary>Wat gebeurt er met mijn link als mijn abonnement afloopt?</summary>
+        <p>Uw pagina blijft online maar neemt geen nieuwe boekingen meer aan: klanten zien „Online boeken is momenteel niet beschikbaar” met uw knoppen Bellen en WhatsApp. Bestaande boekingen worden niet geannuleerd. Uw link blijft voor u gereserveerd en werkt weer zodra u opnieuw abonneert. De rest van BarberNote werkt gewoon door.</p>
+      </details>
+
+      <details>
+        <summary>Ik heb een nieuwe telefoon of de app opnieuw geïnstalleerd. Hoe krijg ik mijn link terug?</summary>
+        <p>Installeer BarberNote en zorg dat op uw telefoon het winkelaccount staat waarmee u het abonnement hebt afgesloten.</p>
+        <ul>
+          <li><strong>Automatisch:</strong> zolang uw abonnement Pro + Online actief is, vindt BarberNote uw link via uw abonnement en zet die over naar de nieuwe telefoon — meestal zonder dat u iets hoeft te doen. U ziet dan „Uw link is naar deze telefoon overgezet.” op het scherm Online boeken.</li>
+          <li><strong>Met uw Google-account:</strong> als uw link niet vanzelf terugkomt, ga naar Instellingen → Online boeken en tik op „Doorgaan met Google”. Kies het Google-account waarmee u uw link hebt gemaakt. Ziet u „Er is geen link aan dit account gekoppeld”, kies dan een ander Google-account op uw telefoon.</li>
+          <li><strong>Op de iPhone</strong> gaat u in plaats daarvan door met Apple, met het Apple-account waarmee u uw link hebt gemaakt.</li>
+          <li><strong>Als uw abonnement niet wordt gevonden,</strong> tik op het scherm Online boeken op „Mijn link herstellen” (of op het abonnementsscherm op „Aankopen herstellen”).</li>
+        </ul>
+        <p>Uw link gaat naar de nieuwe telefoon; de oude telefoon kan hem niet meer beheren. Een link overzetten tussen iPhone en Android wordt niet automatisch ondersteund — <a href="#support-form">neem contact met ons op</a> en we helpen u.</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">Team</div>
+      <p class="faq-intro">Team is voor zaken met meer dan één kapper: een gedeelde agenda, één online boeklink en een aparte agenda voor elke kapper. Team heeft een internetverbinding nodig.</p>
+
+      <details>
+        <summary>1. Kies een abonnement en koop het</summary>
+        <ol>
+          <li>Tik in de onderste balk op <strong>Instellingen</strong> en daarna op de rij <strong>Team</strong>.</li>
+          <li>Kies bovenaan het tabblad <strong>Team</strong>.</li>
+          <li>Kies <strong>Maand</strong> of <strong>Jaar</strong>.</li>
+          <li>Kies een abonnement: <strong>Team 5 + Online</strong> (maximaal 5 kappers, inclusief de manager) of <strong>Team 10 + Online</strong> (maximaal 10 kappers).</li>
+          <li>Tik op <strong>Doorgaan</strong> en bevestig op het betaalscherm van de winkel.</li>
+        </ol>
+        <p><strong>Let op:</strong> de betaling wordt afgeschreven via het winkelaccount dat op uw telefoon is gekozen (Google Play of de App Store). Het abonnement wordt automatisch verlengd; u zegt het op via het abonnementsscherm van de winkel.</p>
+      </details>
+
+      <details>
+        <summary>2. Uw online boeklink instellen</summary>
+        <ol>
+          <li>Zodra de aankoop klaar is, opent de app zelf het scherm Online boeken.</li>
+          <li>Tik op <strong>Doorgaan met Google</strong> (op de iPhone <strong>Doorgaan met Apple</strong>) en kies uw account. De link is aan dit account gekoppeld, dus hij blijft van u als u van telefoon wisselt.</li>
+          <li>Typ een linknaam (bijvoorbeeld <em>classic-cuts</em>) en sla op. Uw adres ziet er dan zo uit: <em>book.elolabs.app/b/classic-cuts</em>.</li>
+        </ol>
+        <p>Als u al een link hebt, wordt deze stap overgeslagen en blijft uw link hetzelfde.</p>
+      </details>
+
+      <details>
+        <summary>3. Uw zaak overzetten naar Team</summary>
+        <ol>
+          <li>Zodra de link is ingesteld, opent het scherm <strong>„Uw zaak gaat over op Team”</strong> vanzelf. Uw klanten, afspraken en uitgaven gaan naar de gedeelde agenda; de gegevens op uw telefoon worden niet verwijderd.</li>
+          <li>Tik op <strong>Overzetten starten</strong>.</li>
+          <li>Eerst wordt een back-upbestand gemaakt: kies in het deelmenu Drive (of Gmail) en bewaar het voor uzelf.</li>
+          <li>Wacht tot het scherm <strong>„Uw gegevens worden naar het team verplaatst”</strong> klaar is. Sluit de app niet.</li>
+        </ol>
+        <p>Als het scherm niet opent, of het overzetten halverwege stopt, is dat geen probleem: u kunt verdergaan waar u gebleven was via het oranje vak <strong>Team 5 + Online · Overzetten voltooien</strong> bovenaan Instellingen, of via de balk <strong>„Overstap naar Team gepauzeerd · Doorgaan”</strong> in de Agenda.</p>
+      </details>
+
+      <details>
+        <summary>4. Het Team-scherm en de lijst Aan de slag</summary>
+        <ol>
+          <li>De onderste balk is nu <strong>Agenda · Klanten · Team · Rapporten · Instellingen</strong>. Open het tabblad <strong>Team</strong>.</li>
+          <li>Bovenaan verschijnt een teller zoals <strong>„1 / 5 kappers”</strong> (toegevoegde kappers / limiet van het abonnement).</li>
+          <li>Het vak <strong>Aan de slag</strong> heeft vier onderdelen: <strong>Controleer uw online link</strong> · <strong>Voeg uw kappers toe</strong> · <strong>Controleer de tijden</strong> · <strong>Controleer de diensten</strong>.</li>
+          <li>Als u op een onderdeel tikt, opent het bijbehorende scherm. Als de taak klaar is, krijgt hij een groen vinkje; zijn alle vier klaar, dan verdwijnt de lijst.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. Kappers toevoegen en uitnodigen</summary>
+        <p>Een kapper kan worden toegevoegd zonder dat die de app heeft: voer eerst de naam in en stuur de uitnodiging later.</p>
+        <ol>
+          <li>Open het tabblad <strong>Team</strong> en tik op <strong>Kapper toevoegen</strong>.</li>
+          <li>Typ de <strong>Naam van de kapper</strong> en tik op <strong>Toevoegen</strong>. De kapper verschijnt in de lijst en de teller loopt op (bijvoorbeeld 2 / 5).</li>
+          <li>Tik in de lijst <strong>Kappers</strong> op de rij van de kapper. Op de pagina van de kapper vindt u: <strong>Naam</strong> en <strong>Foto</strong> (de foto wordt getoond als klanten een kapper kiezen) · <strong>Uitnodiging sturen</strong> · <strong>Neemt online boekingen aan</strong> (als uit, verschijnt de kapper niet op de klantpagina) · <strong>Tijden van de zaak gebruiken</strong> (zet uit om de kapper eigen dagen en tijden te geven; buiten de tijden van de zaak kan niet) · <strong>Vaste pauze</strong> · <strong>Telefoon ontkoppelen</strong> en <strong>Deactiveren</strong> (rood).</li>
+          <li>Tik op <strong>Uitnodiging sturen</strong>. Er opent een kant-en-klaar bericht met de winkellinks voor iPhone en Android en de instructie om na de installatie op de uitnodigingslink te tikken. Verstuur het via WhatsApp of een andere app.</li>
+        </ol>
+        <ul>
+          <li>Een uitnodigingslink is 7 dagen geldig, werkt één keer en heeft geen wachtwoord nodig.</li>
+          <li><strong>Let op:</strong> als u het per e-mail verstuurt, controleer dan of het bericht echt uw Postvak UIT heeft verlaten. WhatsApp is veiliger.</li>
+          <li>De lijst toont de status van elke kapper: <strong>Uitnodiging verzonden</strong>, <strong>Lid geworden</strong> of <strong>Zonder app</strong>. Is een uitnodiging verlopen, stuur hem dan op dezelfde plek opnieuw.</li>
+          <li><strong>Ik werk ook als kapper:</strong> als u, de manager, ook afspraken aanneemt, gebruikt u één kapperplek. Als u de zaak alleen bezit of leidt, zet dan in de Team-instellingen <strong>„Ik werk ook als kapper”</strong> uit; dan kunt u in het abonnement voor 5 kappers 5 kappers toevoegen. (Als u aankomende afspraken hebt, wordt u gevraagd die eerst over te dragen.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Wat de kapper doet (op zijn eigen telefoon)</summary>
+        <ol>
+          <li>De kapper installeert BarberNote op zijn telefoon en tikt op de link in het bericht.</li>
+          <li>Het scherm om lid te worden opent: klopt de naam, dan tikt hij op <strong>Lid worden</strong>; is de uitnodiging bij de verkeerde persoon terechtgekomen, dan op <strong>„Ik ben … niet”</strong>.</li>
+          <li>Hij staat meldingen toe, zodat hij nieuwe afspraken hoort.</li>
+          <li>Zijn onderste balk is <strong>Agenda · Klanten · Mijn rapport · Instellingen</strong>. In de Agenda toont de schakelaar <strong>Ik | Team</strong> alleen zijn eigen afspraken of die van iedereen.</li>
+          <li>Om te vertrekken gaat hij naar <strong>Instellingen → Team verlaten</strong>.</li>
+        </ol>
+        <ul>
+          <li>Elke kapper is op slechts één telefoon aangemeld.</li>
+          <li>Kappers hoeven de app niet te gebruiken. U kunt hun afspraken volgen op het gedeelde apparaat aan de balie, en als de klant aankomt, stuurt u hem naar de kapper die de app niet gebruikt.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Inloggen vanaf een computer of tablet</summary>
+        <p>Een tablet aan de balie of de computer van de zaak heeft de app niet nodig: u logt in via de browser.</p>
+        <ol>
+          <li>Open op de telefoon van de manager het tabblad <strong>Team</strong>, dan <strong>Inloggen via web</strong> → <strong>Computer en tablet</strong>.</li>
+          <li>Kies het type: <strong>Gedeeld apparaat (receptie)</strong> of <strong>Inloggen leidinggevende</strong>. Geef het apparaat een naam (bijvoorbeeld „Balietablet”) en kies de sessieduur (3 tot 12 maanden).</li>
+          <li>Tik op <strong>Code ophalen</strong>. De code is 10 minuten geldig en werkt één keer.</li>
+          <li>Open op de computer of tablet in de browser <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> en voer de code in.</li>
+        </ol>
+        <ul>
+          <li><strong>Gedeeld apparaat</strong> (maximaal 2): ziet de agenda van het hele team, voegt afspraken toe, wijzigt de tijd van online afspraken, verplaatst een afspraak naar een andere kapper, int betalingen en legt uitgaven vast. Rapporten en beheerinstellingen zijn gesloten.</li>
+          <li><strong>Inloggen leidinggevende</strong> (maximaal 3): uw eigen computer of tablet, met rapporten en instellingen.</li>
+          <li>Sessies worden op naam weergegeven. Als manager kunt u er op elk moment een op afstand sluiten via <strong>Team → Inloggen via web</strong> (handig bij een vergeten apparaat).</li>
+          <li>De computer krijgt geen pushmeldingen; gebruik daarvoor de app.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Uitgaven vastleggen</summary>
+        <p>Alleen de manager en het gedeelde apparaat kunnen uitgaven vastleggen; kappers niet.</p>
+        <ul>
+          <li><strong>Op het gedeelde apparaat</strong>: open in de onderste balk <strong>Menu → Uitgaven → + Uitgave toevoegen</strong>. Vul <strong>Datum</strong>, <strong>Categorie</strong> (Verbruiksmateriaal / Vast / Apparatuur / Overig), <strong>Omschrijving</strong> en <strong>Bedrag</strong> in en tik op <strong>Opslaan</strong>. Datum en bedrag zijn verplicht. Hetzelfde venster toont de laatste 3 maanden; het gedeelde apparaat ziet alleen uitgaven die op gedeelde apparaten zijn ingevoerd.</li>
+          <li><strong>Manager</strong>: tik op het tabblad <strong>Rapporten</strong> op het vak <strong>Uitgaven</strong> om de uitgavenlijst te openen. <strong>+ Uitgave toevoegen</strong> op het vak gaat rechtstreeks naar een nieuwe uitgave.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Instellingen: wat staat waar?</summary>
+        <ul>
+          <li><strong>Team-instellingen</strong> (op het tabblad Team): Kappers zien elkaars agenda · Kappers zien telefoonnummers van klanten (standaard uit) · Kappers zien hun eigen omzet · Ik werk ook als kapper · Online afspraken van andere kappers melden (standaard uit).</li>
+          <li><strong>Werktijden</strong> (in Instellingen): tijden voor elke dag en <strong>Tijdelijk sluiten</strong> voor vakanties en bijzondere dagen. Online boeken is op die dagen gesloten; bestaande afspraken worden niet geannuleerd.</li>
+          <li><strong>Diensten en prijzen</strong> (in Instellingen): naam, prijs en duur van de dienst.</li>
+          <li><strong>Online boeken</strong> (in Instellingen): of de klant de kapper kiest of de zaak er een toewijst, hoeveel vooraankondiging nodig is en de boektijden.</li>
+          <li><strong>Rapporten</strong>: per kapper bezettingsgraad, gewerkte dagen en uren, online aandeel en no-shows.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Een kapper verwijderen</summary>
+        <ol>
+          <li>Open op de telefoon van de manager het tabblad <strong>Team</strong>.</li>
+          <li>Tik in de lijst <strong>Kappers</strong> op de rij van de kapper.</li>
+          <li>Tik op zijn pagina op de rode knop <strong>Deactiveren</strong>. Zijn aankomende afspraken worden overgedragen aan een andere kapper; afspraken uit het verleden blijven bij hem.</li>
+          <li>Een inactieve kapper is verborgen in de agenda en op de klantpagina. Om hem definitief te verwijderen, opent u op het tabblad Team <strong>Inactieve kappers</strong>, selecteert u de kapper en tikt u op <strong>Verwijderen</strong>.</li>
+        </ol>
+        <p>Als een kapper het team vanaf zijn eigen telefoon verlaat, staat hij in de lijst als <strong>Zonder app</strong> en behoudt hij zijn plek in uw abonnement totdat u hem verwijdert.</p>
+      </details>
+
+      <details>
+        <summary>11. Van abonnement wisselen en het einde van een abonnement</summary>
+        <ul>
+          <li>Upgraden van 5 naar 10 gaat meteen in. Als u van 10 naar 5 gaat, begint de wijziging aan het einde van de lopende periode en worden kappers boven de limiet van 5 (nooit de manager) automatisch inactief gemaakt.</li>
+          <li>Als het abonnement afloopt, wordt de agenda alleen-lezen en neemt de online link geen nieuwe boekingen meer aan. Op elk tabblad verschijnt een rood vak: <strong>Abonnement verlengen</strong> · <strong>Doorgaan als enkele kapper</strong> · <strong>Gegevens van Team downloaden als bestand</strong>. Kappers kunnen hun afspraken zien maar niets wijzigen.</li>
+          <li><strong>Doorgaan als enkele kapper</strong>: uw eigen afspraken, alle klanten en uitgaven komen op uw telefoon. De afspraken van andere kappers blijven alleen in het gedownloade Excel-bestand.</li>
+          <li>Als u verlengt, gaat u verder waar u gebleven was. Zo niet, dan worden de Team-gegevens na 180 dagen verwijderd.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">Team-FAQ</div>
+
+      <details>
+        <summary>Wat is het verschil tussen Team en Pro + Online?</summary>
+        <p>Team is voor meer dan één kapper: een gedeelde agenda en één boeklink waarop klanten een kapper kunnen kiezen.</p>
+      </details>
+
+      <details>
+        <summary>Betalen de kappers?</summary>
+        <p>Nee. Alleen de manager neemt het abonnement af.</p>
+      </details>
+
+      <details>
+        <summary>Wat als een kapper de app niet heeft?</summary>
+        <p>Voeg hem toe met zijn naam. U of het gedeelde apparaat voert zijn afspraken in, en u kunt de uitnodiging later sturen.</p>
+      </details>
+
+      <details>
+        <summary>De uitnodigingslink werkt niet of is verlopen.</summary>
+        <p>Stuur hem opnieuw vanaf de rij van de kapper. Hij is 7 dagen geldig en werkt één keer.</p>
+      </details>
+
+      <details>
+        <summary>Welke kapper krijgt de klant?</summary>
+        <p>Dat hangt af van uw instelling voor Online boeken: ofwel kiest de klant, ofwel wijst de zaak er een toe.</p>
+      </details>
+
+      <details>
+        <summary>Waarom kan ik een kapper niet meteen verwijderen?</summary>
+        <p>Tik eerst op <strong>Deactiveren</strong> en <strong>verwijder</strong> hem daarna uit de lijst met inactieve kappers.</p>
+      </details>
+
+      <details>
+        <summary>Mijn abonnement zit vol.</summary>
+        <p>Upgrade uw abonnement of verwijder een kapper die u niet meer nodig hebt. Als u de manager bent en zelf niet knipt, zet dan <strong>„Ik werk ook als kapper”</strong> uit.</p>
+      </details>
+
+      <details>
+        <summary>Ik heb een nieuwe telefoon.</summary>
+        <p><strong>Manager:</strong> installeer de app op de nieuwe telefoon, doorloop de welkomststappen en gebruik hetzelfde winkelaccount (uw abonnement moet actief zijn). Uw link en Team komen meestal vanzelf terug; zo niet, ga dan naar <strong>Instellingen → Online boeken</strong> en tik op <strong>Mijn link herstellen</strong>, of ga door met Google of Apple. De oude telefoon verliest de toegang.</p>
+        <p>Als u van Android naar iPhone overstapt (of andersom), kan een abonnement niet tussen platforms worden overgezet. <a href="#support-form">Neem contact met ons op</a> en we verplaatsen uw link; maak geen nieuwe aan.</p>
+        <p><strong>Kapper:</strong> de manager tikt op de pagina van de kapper op <strong>Telefoon ontkoppelen</strong> en stuurt een nieuwe uitnodiging (7 dagen geldig, werkt één keer). De kapper installeert de app op de nieuwe telefoon en tikt op de link.</p>
+      </details>
+
+      <details>
+        <summary>Wat als er geen internet is?</summary>
+        <p>De agenda toont de laatst bekende stand en er kunnen geen afspraken worden toegevoegd.</p>
+      </details>
+
+      <details>
+        <summary>Hoe lang worden mijn gegevens bewaard?</summary>
+        <p>Afspraken en uitgaven 24 maanden; klantgegevens zolang u geabonneerd bent. Als het abonnement afloopt, worden de gegevens na 180 dagen verwijderd. Zie ons <a href="/barbernote/privacy#team">privacybeleid</a>.</p>
+      </details>
+
+      <details>
+        <summary>Hoe verwijder ik mijn Team-gegevens?</summary>
+        <p>Dat kan alleen de manager: <strong>Instellingen → Account en gegevens → „Mijn link, mijn Google-koppeling en mijn Team-gegevens verwijderen” (op de iPhone: „mijn Apple-koppeling”)</strong>. Uw gegevens worden als bestand gedownload voordat er iets wordt verwijderd. Afspraken, klanten, uitgaven en de namen en foto's van kappers worden verwijderd, en de aanmeldingen en websessies van kappers eindigen. Zeg uw abonnement apart op in de winkel.</p>
+        <p>Als u de app niet meer hebt, vraag het ons dan per e-mail of formulier (zie <a href="#delete-account">Link en account verwijderen</a>). Op deze manier wordt geen back-upbestand gemaakt. Een kapper met een vraag over zijn eigen gegevens kan zich tot de zaak of tot ons wenden.</p>
+      </details>
+
+      <details>
+        <summary>Kan de zaak Android en iPhone combineren?</summary>
+        <p>Ja. Als de manager van platform wisselt, neem dan contact met ons op en we verplaatsen uw link.</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>Uw BarberNote-link en account verwijderen</h2>
+      <p>Voor een enkele kapper heeft BarberNote geen accounts voor de agenda: uw afspraken, klanten en kasgegevens staan alleen op uw telefoon (voor Team-abonnementen, zie hieronder <a href="#delete-team">Team</a>). Als u Online boeken gebruikt, worden uw boeklink en de koppeling met uw Google-account (op Android) of Apple-account (op de iPhone) op onze server opgeslagen. U kunt ze op elk moment verwijderen — in de app, of door het ons te vragen.</p>
+
+      <h3>Verwijderen in de app</h3>
+      <ol>
+        <li>Open BarberNote en ga naar <span class="ui">Instellingen → Online boeken</span>.</li>
+        <li>Scrol naar beneden en tik op <span class="ui">„Mijn link en Google-koppeling verwijderen”</span> (op de iPhone: <span class="ui">„Mijn link en Apple-koppeling verwijderen”</span>).</li>
+        <li>Bevestig met <span class="ui">Verwijderen</span>. U ziet „Uw link is verwijderd.”</li>
+      </ol>
+
+      <h3>Verwijderen zonder de app</h3>
+      <p>Als u de app niet meer hebt, stuur ons dan een verzoek:</p>
+      <ul>
+        <li>gebruik het <a href="#support-form" data-topic="delete">formulier hieronder</a> en kies het onderwerp <span class="ui">„Mijn link / account verwijderen”</span>, of</li>
+        <li>stuur een e-mail naar <a class="support-email" href="#">support@elolabs.app</a>.</li>
+      </ul>
+      <p>Vermeld uw linknaam (bijvoorbeeld <em>book.elolabs.app/b/your-shop</em>). Om zeker te zijn dat het verzoek van de eigenaar van de link komt, sturen we een WhatsApp-bericht naar het telefoonnummer van de zaak op uw boekpagina en vragen u te bevestigen. We verwijderen uw link binnen 7 dagen nadat u hebt bevestigd.</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">Verwijdering aanvragen →</a>
+
+      <h3>Wat wordt verwijderd</h3>
+      <ul>
+        <li>Uw boeklink en alles daarop: naam van de zaak, telefoon, adres, werktijden, diensten en prijzen.</li>
+        <li>De koppeling met uw Google- of Apple-account.</li>
+        <li>Uw online boekgegevens: bezette tijden, goedkeuringsinstellingen voor klanten, meldingstoken en abonnementsidentificaties.</li>
+        <li>De online boekingen van uw klanten, inclusief hun namen en telefoonnummers. Klanten kunnen uw link en hun online boekingen niet meer openen.</li>
+      </ul>
+
+      <h3>Wat wordt bewaard</h3>
+      <ul>
+        <li><strong>Uw linknaam</strong> (en eventuele eerdere linknamen) wordt zonder persoonsgegevens op een vergrendelde lijst bewaard, zodat niemand anders uw link kan overnemen en uw klanten kan bereiken. Hij kan niet opnieuw worden gebruikt — ook niet door u.</li>
+        <li><strong>Uw agenda</strong> (enkele kappers zonder Team-abonnement) — afspraken, klanten, notities, kas — komt nooit op onze server, dus wij hebben die niet. Hij blijft op uw telefoon totdat u hem daar verwijdert (Instellingen → „Alle gegevens wissen”) of de app verwijdert.</li>
+      </ul>
+
+      <h3 id="delete-team">Team</h3>
+      <ul>
+        <li><strong>In de app (manager):</strong> ga naar <span class="ui">Instellingen → Account en gegevens → „Mijn link, mijn Google-koppeling en mijn Team-gegevens verwijderen”</span> (op de iPhone: <span class="ui">„…mijn Apple-koppeling…”</span>). Uw gegevens worden eerst als bestand gedownload en daarna verwijderd.</li>
+        <li><strong>Wat wordt verwijderd:</strong> afspraken, klanten, uitgaven en de namen en foto's van kappers. De aanmeldingen en websessies van kappers eindigen. De linknaam blijft op een vergrendelde lijst staan en kan niet opnieuw worden gebruikt.</li>
+        <li><strong>Zonder de app:</strong> het formulier of de e-mail hierboven werkt ook voor Team. We bevestigen het eigenaarschap met een WhatsApp-bericht naar het telefoonnummer van de zaak en verwijderen binnen 7 dagen nadat u hebt bevestigd. Op deze manier wordt geen back-upbestand gemaakt.</li>
+        <li><strong>Abonnement:</strong> zeg het apart op in de winkel. Verwijderen zegt het niet op.</li>
+        <li><strong>Wie kan het aanvragen:</strong> alleen de manager kan verwijdering aanvragen. Een kapper kan zich voor zijn eigen gegevens tot de zaak of tot ons wenden.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>Uw abonnement loopt door.</strong> Het verwijderen van uw link zegt uw abonnement niet op. Om niet meer te betalen, zegt u het op in Google Play of de App Store (zie hierboven „Hoe zeg ik mijn abonnement op?”).</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">Stuur ons een bericht</div>
+      <p class="form-sub">Uw antwoord niet gevonden? We helpen u graag.</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">Uw naam</label>
+          <input type="text" id="name" name="name" placeholder="Jan de Vries" required />
+        </div>
+        <div class="field">
+          <label for="email">E-mailadres</label>
+          <input type="email" id="email" name="email" placeholder="u@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">Onderwerp</label>
+          <select id="topic" name="topic">
+            <option value="bug">Foutmelding</option>
+            <option value="billing">Facturatie / abonnement</option>
+            <option value="feature">Functieverzoek</option>
+            <option value="delete">Mijn link / account verwijderen</option>
+            <option value="other">Overig</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Bericht</label>
+          <textarea id="message" name="message" placeholder="Beschrijf uw probleem of vraag..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Bericht verzenden →</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ Bericht verzonden! We reageren binnen 1–2 werkdagen.</div>
+
+      <p class="direct-email">Of mail ons rechtstreeks via <a id="support-email-link" href="#">support@elolabs.app</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">Privacybeleid</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"Verzenden...","send":"Bericht verzenden →","err":"Er is iets misgegaan. Mail ons rechtstreeks via support@elolabs.app","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>

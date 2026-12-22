@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dukungan — BarberNote</title>
+<meta name="theme-color" content="#0B0D12" />
+  <link rel="alternate" hreflang="en" href="https://elolabs.app/barbernote/support/" />
+  <link rel="alternate" hreflang="tr" href="https://elolabs.app/barbernote/support/tr/" />
+  <link rel="alternate" hreflang="es" href="https://elolabs.app/barbernote/support/es/" />
+  <link rel="alternate" hreflang="fr" href="https://elolabs.app/barbernote/support/fr/" />
+  <link rel="alternate" hreflang="pt" href="https://elolabs.app/barbernote/support/pt/" />
+  <link rel="alternate" hreflang="it" href="https://elolabs.app/barbernote/support/it/" />
+  <link rel="alternate" hreflang="pl" href="https://elolabs.app/barbernote/support/pl/" />
+  <link rel="alternate" hreflang="id" href="https://elolabs.app/barbernote/support/id/" />
+  <link rel="alternate" hreflang="ar" href="https://elolabs.app/barbernote/support/ar/" />
+  <link rel="alternate" hreflang="vi" href="https://elolabs.app/barbernote/support/vi/" />
+  <link rel="alternate" hreflang="th" href="https://elolabs.app/barbernote/support/th/" />
+  <link rel="alternate" hreflang="hi" href="https://elolabs.app/barbernote/support/hi/" />
+  <link rel="alternate" hreflang="ru" href="https://elolabs.app/barbernote/support/ru/" />
+  <link rel="alternate" hreflang="bg" href="https://elolabs.app/barbernote/support/bg/" />
+  <link rel="alternate" hreflang="hu" href="https://elolabs.app/barbernote/support/hu/" />
+  <link rel="alternate" hreflang="de" href="https://elolabs.app/barbernote/support/de/" />
+  <link rel="alternate" hreflang="nl" href="https://elolabs.app/barbernote/support/nl/" />
+  <link rel="alternate" hreflang="sv" href="https://elolabs.app/barbernote/support/sv/" />
+  <link rel="alternate" hreflang="el" href="https://elolabs.app/barbernote/support/el/" />
+  <link rel="alternate" hreflang="ro" href="https://elolabs.app/barbernote/support/ro/" />
+  <link rel="alternate" hreflang="x-default" href="https://elolabs.app/barbernote/support/" />
+  <script>
+    (function () {
+      var L = ["en","tr","es","fr","pt","it","pl","id","ar","vi","th","hi","ru","bg","hu","de","nl","sv","el","ro"], CUR = 'id', KEY = 'bn-support-lang', BASE = '/barbernote/support/';
+      var ALIAS = { 'in': 'id', 'iw': 'he', 'nb': 'no' };
+      function norm(x) { x = String(x || '').toLowerCase().split(/[-_]/)[0]; return ALIAS[x] || x; }
+      function read() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+      function save(c) { try { localStorage.setItem(KEY, c); } catch (e) {} }
+      function dest(c) {
+        var p = new URLSearchParams(location.search); p.delete('lang'); var s = p.toString();
+        return BASE + (c === 'en' ? '' : c + '/') + (s ? '?' + s : '') + location.hash;
+      }
+      window.__bnLang = { save: save, dest: dest };
+      var q = norm(new URLSearchParams(location.search).get('lang'));
+      if (q && L.indexOf(q) > -1) {
+        save(q);
+        if (q !== CUR) location.replace(dest(q));
+        return;
+      }
+      if (CUR !== 'en') return;
+      var saved = read();
+      if (saved && L.indexOf(saved) > -1) { if (saved !== 'en') location.replace(dest(saved)); return; }
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        var c = norm(prefs[i]);
+        if (c === 'en') return;
+        if (L.indexOf(c) > -1) { location.replace(dest(c)); return; }
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+  <style>
+    :root { --panel: #43161B; --accent: #FFA9A4; }
+    body.doc .page { overflow-wrap: break-word; }
+    body.doc nav { flex-wrap: wrap; row-gap: 0; }
+    body.doc .lang-switch { position: relative; margin: 0; padding: 0; overflow: visible; background: none; border: 0; border-radius: 0; flex: none; }
+    body.doc .lang-switch > summary { display: inline-flex; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0 14px; font-size: 15px; font-weight: 500; color: #fff; border: 1px solid rgba(255,255,255,.3); border-radius: 22px; }
+    body.doc .lang-switch > summary::after { content: '▾'; font-size: 12px; color: #fff; }
+    body.doc .lang-switch[open] > summary::after { content: '▴'; }
+    body.doc .lang-switch > summary:hover { border-color: var(--accent); }
+    body.doc .lang-switch > summary:focus-visible, body.doc .lang-switch a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    body.doc .lang-switch .lang-list { position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 50; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; width: min(340px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; margin: 0; padding: 8px; list-style: none; background: var(--surface-card, #171B24); border: 1px solid var(--line-strong, #333A48); border-radius: 14px; box-shadow: 0 12px 32px rgba(0,0,0,.5); }
+    body.doc .lang-switch .lang-list li { margin: 0; font-size: 15px; line-height: 1.3; }
+    body.doc .lang-switch .lang-list a { display: flex; align-items: center; min-height: 44px; padding: 6px 12px; color: var(--text-2, #C6CCD8); text-decoration: none; border-radius: 10px; overflow-wrap: anywhere; }
+    body.doc .lang-switch .lang-list a:hover { background: rgba(255,255,255,.07); color: #fff; }
+    body.doc .lang-switch .lang-list a[aria-current="true"] { color: var(--accent); font-weight: 600; }
+    @media (max-width: 639px) { body.doc nav { position: relative; } body.doc .lang-switch { position: static; } body.doc .lang-switch .lang-list { inset-inline: 16px; width: auto; } }
+    @media (min-width: 640px) { body.doc .lang-switch .lang-list { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 460px; } }
+    @media (max-width: 480px) { body.doc nav { padding-top: 4px; padding-bottom: 4px; } }
+    [dir="rtl"] body.doc .doc-label, body.doc[dir="rtl"] .doc-label { letter-spacing: 0; }
+  </style>
+</head>
+<body class="doc">
+
+  <nav>
+    <a href="/barbernote" class="nav-back">← BarberNote</a>
+    <span class="nav-brand">Dukungan</span>
+    <details class="lang-switch"><summary aria-label="Bahasa"><span aria-hidden="true">🌐</span> <span lang="id">Bahasa Indonesia</span></summary><ul class="lang-list"><li><a href="/barbernote/support/" hreflang="en" lang="en" data-lang="en">English</a></li><li><a href="/barbernote/support/tr/" hreflang="tr" lang="tr" data-lang="tr">Türkçe</a></li><li><a href="/barbernote/support/es/" hreflang="es" lang="es" data-lang="es">Español</a></li><li><a href="/barbernote/support/fr/" hreflang="fr" lang="fr" data-lang="fr">Français</a></li><li><a href="/barbernote/support/pt/" hreflang="pt" lang="pt" data-lang="pt">Português</a></li><li><a href="/barbernote/support/it/" hreflang="it" lang="it" data-lang="it">Italiano</a></li><li><a href="/barbernote/support/pl/" hreflang="pl" lang="pl" data-lang="pl">Polski</a></li><li><a href="/barbernote/support/id/" hreflang="id" lang="id" data-lang="id" aria-current="true">Bahasa Indonesia</a></li><li><a href="/barbernote/support/ar/" hreflang="ar" lang="ar" data-lang="ar">العربية</a></li><li><a href="/barbernote/support/vi/" hreflang="vi" lang="vi" data-lang="vi">Tiếng Việt</a></li><li><a href="/barbernote/support/th/" hreflang="th" lang="th" data-lang="th">ไทย</a></li><li><a href="/barbernote/support/hi/" hreflang="hi" lang="hi" data-lang="hi">हिन्दी</a></li><li><a href="/barbernote/support/ru/" hreflang="ru" lang="ru" data-lang="ru">Русский</a></li><li><a href="/barbernote/support/bg/" hreflang="bg" lang="bg" data-lang="bg">Български</a></li><li><a href="/barbernote/support/hu/" hreflang="hu" lang="hu" data-lang="hu">Magyar</a></li><li><a href="/barbernote/support/de/" hreflang="de" lang="de" data-lang="de">Deutsch</a></li><li><a href="/barbernote/support/nl/" hreflang="nl" lang="nl" data-lang="nl">Nederlands</a></li><li><a href="/barbernote/support/sv/" hreflang="sv" lang="sv" data-lang="sv">Svenska</a></li><li><a href="/barbernote/support/el/" hreflang="el" lang="el" data-lang="el">Ελληνικά</a></li><li><a href="/barbernote/support/ro/" hreflang="ro" lang="ro" data-lang="ro">Română</a></li></ul></details>
+  </nav>
+
+  <div class="page">
+    <div class="doc-label">Pusat Bantuan</div>
+    <h1>Ada yang bisa kami bantu?</h1>
+    <p class="sub">Lihat tanya jawab di bawah atau kirim pesan kepada kami. Biasanya kami membalas dalam 1–2 hari kerja.</p>
+
+    <div class="delete-notice">
+      <span>Ingin menghapus link booking online dan akun Anda?</span>
+      <a href="#delete-account">Hapus link dan akun Anda ↓</a>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq">
+      <div class="faq-title">Pertanyaan yang Sering Diajukan</div>
+
+      <details>
+        <summary>Apakah BarberNote benar-benar gratis?</summary>
+        <p>Ya. Anda mendapat uji coba gratis untuk 150 janji dengan akses penuh ke agenda, pelanggan, kas, dan laporan — tanpa batas waktu dan tanpa kartu kredit. Setelah uji coba terpakai, BarberNote Pro menghapus batas janji. Tema, bahasa, dan cadangan tetap gratis untuk semua orang. Booking online, yaitu link booking pribadi Anda, termasuk dalam langganan Pro + Online.</p>
+      </details>
+
+      <details>
+        <summary>Apakah data saya pribadi dan aman?</summary>
+        <p>Untuk barber tunggal (tanpa paket Team), agenda Anda — janji, pelanggan, catatan, dan catatan kas — disimpan hanya di perangkat Anda. Kami tidak pernah menerimanya dan tidak membagikannya kepada siapa pun, dan fitur-fitur ini berfungsi offline. Paket Team menyimpan catatan bersama salon di server kami.</p>
+        <p>Jika Anda memakai booking online, hanya yang dibutuhkan link booking Anda yang disimpan di server kami: data dan layanan salon Anda, jam sibuk di agenda Anda (hanya jam, tanpa nama), dan booking yang dibuat pelanggan lewat link Anda. Lihat <a href="/barbernote/privacy">Kebijakan Privasi</a> kami untuk rinciannya.</p>
+      </details>
+
+      <details>
+        <summary>Apakah saya butuh koneksi internet untuk memakai BarberNote?</summary>
+        <p>Tidak untuk agenda, jika Anda bekerja sendiri (paket Team memerlukan koneksi). Janji, pelanggan, catatan kas, dan laporan Anda disimpan di perangkat dan berfungsi offline.</p>
+        <p>Anda butuh koneksi internet untuk membeli atau memulihkan langganan, dan untuk booking online: link booking Anda berjalan di server kami, dan aplikasi memerlukan koneksi untuk menerima booking online baru dan menjaga jam kosong Anda tetap terbaru. Jika aplikasi tidak dapat menjangkau server kami, agenda menampilkan “Tidak ada koneksi: booking online tidak diperbarui”.</p>
+      </details>
+
+      <details>
+        <summary>Bagaimana cara memulihkan pembelian?</summary>
+        <p>Jika Anda memasang ulang aplikasi atau berganti perangkat, buka layar langganan dan ketuk “Pulihkan pembelian”. Langganan Anda dipulihkan melalui toko tempat Anda membelinya — Akun Apple Anda di iPhone, atau akun Google Play Anda di Android. Perlu diingat bahwa langganan yang dibeli di satu platform tidak dapat dipindahkan ke platform lain. Jika Anda memakai booking online, lihat “Saya ganti ponsel atau memasang ulang aplikasi” di bawah.</p>
+      </details>
+
+      <details>
+        <summary>Bagaimana cara membatalkan langganan?</summary>
+        <p>Langganan (Pro, Pro + Online, dan Team) dikelola oleh toko tempat Anda membelinya. Anda tetap punya akses sampai akhir periode tagihan.</p>
+        <ul>
+          <li><strong>Android:</strong> buka Google Play → ketuk foto profil Anda → Pembayaran &amp; langganan → Langganan → BarberNote → Batalkan langganan.</li>
+          <li><strong>iPhone:</strong> buka Pengaturan → ketuk nama Anda → Langganan → BarberNote → Batalkan Langganan.</li>
+        </ul>
+        <p>Menghapus aplikasi atau menghapus link booking Anda tidak membatalkan langganan.</p>
+      </details>
+
+      <details>
+        <summary>Bagaimana cara mencadangkan data saya?</summary>
+        <p>Buka Pengaturan → Cadangan → Buat cadangan. Data salon Anda disimpan sebagai file JSON dan menu bagikan di perangkat terbuka, sehingga Anda bisa mengirimnya ke diri sendiri lewat WhatsApp, menyimpannya di cloud, atau menyimpannya di penyimpanan lokal. Langkahnya sama di iPhone dan Android. Pengaturan juga menampilkan tanggal cadangan terakhir, dan agenda mengingatkan Anda jika sudah sebulan berlalu.</p>
+      </details>
+
+      <details>
+        <summary>Bagaimana cara memulihkan data saya dari cadangan?</summary>
+        <p>Buka Pengaturan → Cadangan → Pulihkan dari cadangan, lalu pilih file cadangan dari perangkat Anda. Sebelum ada yang berubah, BarberNote menunjukkan tanggal file dan berapa banyak pelanggan, janji, dan catatan pengeluaran di dalamnya. Catatan Anda saat ini diganti dengan cadangan, jadi buat cadangan baru terlebih dahulu jika Anda ragu. Langganan Pro Anda tidak terpengaruh oleh pemulihan.</p>
+      </details>
+
+      <details>
+        <summary>Bisakah saya mengatur janji setiap 15 menit?</summary>
+        <p>Bisa. Buka Pengaturan → Interval janji dan pilih 15 atau 30 menit — mana yang cocok untuk salon Anda. Durasi setiap janji mengikuti layanan Anda, sehingga pekerjaan yang lebih lama memakan ruang yang sesuai di agenda.</p>
+      </details>
+
+      <details>
+        <summary>Bahasa aplikasi salah. Bagaimana cara mengubahnya?</summary>
+        <p>Buka Pengaturan → Bahasa dan pilih bahasa Anda. BarberNote mendukung 20 bahasa: Türkçe, English, Español, Français, Português, Italiano, Polski, Bahasa Indonesia, العربية, Tiếng Việt, ไทย, हिन्दी, Русский, Български, Magyar, Deutsch, Nederlands, Svenska, Ελληνικά, dan Română. Halaman booking online Anda tersedia dalam 20 bahasa yang sama.</p>
+      </details>
+
+      <details>
+        <summary>Apa itu notifikasi mingguan dan bulanan?</summary>
+        <p>Jika Anda mengizinkan notifikasi, BarberNote mengirimi Anda ringkasan singkat setiap hari Senin dan pada hari pertama setiap bulan — berisi jumlah janji yang selesai, pendapatan, tip, pengeluaran, dan laba bersih untuk periode itu.</p>
+      </details>
+
+      <div class="faq-title sub-title">Booking online</div>
+
+      <details>
+        <summary>Apa itu Booking online?</summary>
+        <p>Dengan langganan Pro + Online Anda mendapat link booking sendiri (misalnya book.elolabs.app/b/your-shop). Bagikan di Instagram, WhatsApp, atau sebagai kode QR. Pelanggan membukanya di browser, melihat jam kosong Anda hari demi hari dalam jam kerja Anda, lalu booking — tanpa memasang aplikasi dan tanpa membuat akun. Booking masuk ke agenda Anda dan Anda menerima notifikasi. Tidak ada komisi atau biaya per booking.</p>
+        <p>Booking online berfungsi di iPhone maupun Android. Untuk mengaturnya, buka Pengaturan → Booking online.</p>
+      </details>
+
+      <details>
+        <summary>Bisakah saya menyetujui booking beberapa pelanggan sebelum dikonfirmasi?</summary>
+        <p>Bisa. Secara default setiap pelanggan dapat langsung booking. Buka kartu pelanggan lalu matikan “Bisa langsung booking”: booking online pelanggan itu akan menunggu persetujuan Anda di agenda. Jika Anda tidak menjawab, permintaan kedaluwarsa 30 menit sebelum janji (atau setelah 24 jam, mana yang lebih dulu).</p>
+      </details>
+
+      <details>
+        <summary>Apa yang terjadi pada link saya jika langganan berakhir?</summary>
+        <p>Halaman Anda tetap aktif tetapi berhenti menerima booking baru: pelanggan melihat “Booking online sedang tidak tersedia” beserta tombol Telepon dan WhatsApp Anda. Booking yang sudah ada tidak dibatalkan. Link Anda tetap dicadangkan untuk Anda dan berfungsi lagi segera setelah Anda berlangganan kembali. Bagian BarberNote lainnya tetap berfungsi seperti biasa.</p>
+      </details>
+
+      <details>
+        <summary>Saya ganti ponsel atau memasang ulang aplikasi. Bagaimana cara mendapatkan link saya kembali?</summary>
+        <p>Pasang BarberNote dan pastikan akun toko di ponsel Anda adalah akun yang Anda pakai untuk berlangganan.</p>
+        <ul>
+          <li><strong>Otomatis:</strong> selama langganan Pro + Online Anda aktif, BarberNote menemukan link Anda lewat langganan dan memindahkannya ke ponsel baru — biasanya tanpa Anda melakukan apa pun. Anda akan melihat “Link Anda telah dipindahkan ke ponsel ini.” di layar Booking online.</li>
+          <li><strong>Dengan akun Google Anda:</strong> jika link tidak kembali sendiri, buka Pengaturan → Booking online lalu ketuk “Lanjutkan dengan Google”. Pilih akun Google yang Anda pakai saat membuat link. Jika Anda melihat “Tidak ada link yang terhubung ke akun ini”, pilih akun Google lain di ponsel Anda.</li>
+          <li><strong>Di iPhone,</strong> lanjutkan dengan Apple, memakai Akun Apple yang Anda pakai saat membuat link.</li>
+          <li><strong>Jika langganan Anda tidak ditemukan,</strong> ketuk “Pulihkan link saya” di layar Booking online (atau “Pulihkan pembelian” di layar langganan).</li>
+        </ul>
+        <p>Link Anda pindah ke ponsel baru; ponsel lama tidak dapat lagi mengelolanya. Memindahkan link antara iPhone dan Android tidak didukung secara otomatis — <a href="#support-form">hubungi kami</a> dan kami akan membantu.</p>
+      </details>
+
+      <div class="faq-title sub-title" id="team">Team</div>
+      <p class="faq-intro">Team untuk salon dengan lebih dari satu barber: agenda bersama, satu link booking online, dan kalender terpisah untuk setiap barber. Team memerlukan koneksi internet.</p>
+
+      <details>
+        <summary>1. Pilih paket dan beli</summary>
+        <ol>
+          <li>Ketuk <strong>Pengaturan</strong> di bilah bawah, lalu baris <strong>Team</strong>.</li>
+          <li>Pilih tab <strong>Team</strong> di bagian atas.</li>
+          <li>Pilih <strong>Bulanan</strong> atau <strong>Tahunan</strong>.</li>
+          <li>Pilih paket: <strong>Team 5 + Online</strong> (hingga 5 barber, termasuk manajer) atau <strong>Team 10 + Online</strong> (hingga 10 barber).</li>
+          <li>Ketuk <strong>Lanjutkan</strong> dan konfirmasi di layar pembayaran toko.</li>
+        </ol>
+        <p><strong>Catatan:</strong> pembayaran diambil dari akun toko yang dipilih di ponsel Anda (Google Play atau App Store). Langganan diperpanjang otomatis; Anda membatalkannya di layar langganan toko.</p>
+      </details>
+
+      <details>
+        <summary>2. Atur link booking online Anda</summary>
+        <ol>
+          <li>Setelah pembelian selesai, aplikasi membuka layar Booking online dengan sendirinya.</li>
+          <li>Ketuk <strong>Lanjutkan dengan Google</strong> (di iPhone, <strong>Lanjutkan dengan Apple</strong>) dan pilih akun Anda. Link terikat pada akun ini, jadi tetap menjadi milik Anda jika Anda ganti ponsel.</li>
+          <li>Ketik nama link (misalnya <em>classic-cuts</em>) lalu simpan. Alamat Anda akan terlihat seperti <em>book.elolabs.app/b/classic-cuts</em>.</li>
+        </ol>
+        <p>Jika Anda sudah punya link, langkah ini dilewati dan link Anda tetap sama.</p>
+      </details>
+
+      <details>
+        <summary>3. Pindahkan salon Anda ke Team</summary>
+        <ol>
+          <li>Setelah link diatur, layar <strong>“Salon Anda pindah ke Team”</strong> terbuka dengan sendirinya. Pelanggan, janji, dan pengeluaran Anda pindah ke agenda bersama; catatan di ponsel Anda tidak dihapus.</li>
+          <li>Ketuk <strong>Mulai pemindahan</strong>.</li>
+          <li>File cadangan dibuat lebih dulu: di menu bagikan, pilih Drive (atau Gmail) dan simpan untuk Anda sendiri.</li>
+          <li>Tunggu sampai layar <strong>“Data Anda sedang dipindahkan ke tim”</strong> selesai. Jangan tutup aplikasi.</li>
+        </ol>
+        <p>Jika layar tidak terbuka, atau pemindahan berhenti di tengah jalan, tidak masalah: Anda bisa melanjutkan dari tempat terakhir lewat kotak oranye <strong>Team 5 + Online · Selesaikan pemindahan</strong> di bagian atas Pengaturan, atau lewat strip <strong>“Pindah ke Team dijeda · Lanjutkan”</strong> di Agenda.</p>
+      </details>
+
+      <details>
+        <summary>4. Layar Tim dan daftar Memulai</summary>
+        <ol>
+          <li>Bilah bawah kini menjadi <strong>Agenda · Pelanggan · Tim · Laporan · Pengaturan</strong>. Buka tab <strong>Tim</strong>.</li>
+          <li>Penghitung seperti <strong>“1 / 5 barber”</strong> muncul di bagian atas (barber yang ditambahkan / batas paket).</li>
+          <li>Kotak <strong>Memulai</strong> memiliki empat item: <strong>Periksa link online Anda</strong> · <strong>Tambahkan barber Anda</strong> · <strong>Periksa jam Anda</strong> · <strong>Periksa layanan Anda</strong>.</li>
+          <li>Mengetuk item membuka layar yang sesuai. Saat tugas selesai, item mendapat tanda centang hijau; setelah keempatnya selesai, daftar itu hilang.</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>5. Tambahkan dan undang barber</summary>
+        <p>Barber bisa ditambahkan tanpa memiliki aplikasi: masukkan namanya dulu dan kirim undangan nanti.</p>
+        <ol>
+          <li>Buka tab <strong>Tim</strong> dan ketuk <strong>Tambah barber</strong>.</li>
+          <li>Ketik <strong>Nama barber</strong> dan ketuk <strong>Tambah</strong>. Barber muncul di daftar dan penghitung naik (misalnya 2 / 5).</li>
+          <li>Ketuk baris barber di daftar <strong>Barber</strong>. Di halamannya Anda akan menemukan: <strong>Nama</strong> dan <strong>Foto</strong> (foto ditampilkan saat pelanggan memilih barber) · <strong>Kirim undangan</strong> · <strong>Menerima booking online</strong> (jika dimatikan, barber tidak muncul di halaman pelanggan) · <strong>Pakai jam salon</strong> (matikan untuk memberi barber hari dan jam tersendiri; ia tidak bisa keluar dari jam salon) · <strong>Istirahat rutin</strong> · <strong>Putuskan ponselnya</strong> dan <strong>Nonaktifkan</strong> (merah).</li>
+          <li>Ketuk <strong>Kirim undangan</strong>. Pesan siap kirim terbuka, berisi link toko iPhone dan Android serta petunjuk untuk mengetuk link undangan setelah memasang aplikasi. Kirim lewat WhatsApp atau aplikasi lain.</li>
+        </ol>
+        <ul>
+          <li>Link undangan berlaku 7 hari, hanya bisa dipakai sekali, dan tidak memerlukan kata sandi.</li>
+          <li><strong>Catatan:</strong> jika Anda mengirimnya lewat email, pastikan pesan benar-benar sudah keluar dari Kotak Keluar. WhatsApp lebih aman.</li>
+          <li>Daftar menampilkan status setiap barber: <strong>Undangan terkirim</strong>, <strong>Sudah gabung</strong>, atau <strong>Tanpa aplikasi</strong>. Jika undangan kedaluwarsa, kirim lagi dari tempat yang sama.</li>
+          <li><strong>Saya juga bekerja sebagai barber:</strong> jika Anda, sebagai manajer, juga melayani janji, Anda memakai satu tempat barber. Jika Anda hanya pemilik atau pengelola salon, matikan <strong>“Saya juga bekerja sebagai barber”</strong> di pengaturan Team; maka Anda bisa menambahkan 5 barber di paket 5 barber. (Jika Anda punya janji mendatang, Anda diminta memindahkannya dulu.)</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>6. Apa yang dilakukan barber (di ponselnya sendiri)</summary>
+        <ol>
+          <li>Barber memasang BarberNote di ponselnya dan mengetuk link di pesan.</li>
+          <li>Layar bergabung terbuka: jika namanya benar, ia mengetuk <strong>Gabung</strong>; jika undangan sampai ke orang yang salah, <strong>“Saya bukan …”</strong>.</li>
+          <li>Ia mengizinkan notifikasi agar tahu tentang janji baru.</li>
+          <li>Bilah bawahnya adalah <strong>Agenda · Pelanggan · Laporan saya · Pengaturan</strong>. Di Agenda, sakelar <strong>Saya | Tim</strong> menampilkan hanya janjinya sendiri atau janji semua orang.</li>
+          <li>Untuk keluar, ia membuka <strong>Pengaturan → Keluar dari tim</strong>.</li>
+        </ol>
+        <ul>
+          <li>Setiap barber hanya masuk di satu ponsel.</li>
+          <li>Barber tidak wajib memakai aplikasi. Anda bisa memantau janji mereka di perangkat bersama di meja resepsionis, dan saat pelanggan datang, arahkan ke barber yang tidak memakai aplikasi.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>7. Masuk dari komputer atau tablet</summary>
+        <p>Tablet di meja resepsionis atau komputer salon tidak memerlukan aplikasi: Anda masuk lewat browser.</p>
+        <ol>
+          <li>Di ponsel manajer, buka tab <strong>Tim</strong>, lalu <strong>Login web</strong> → <strong>Komputer dan tablet</strong>.</li>
+          <li>Pilih jenisnya: <strong>Perangkat bersama (resepsionis)</strong> atau <strong>Login manajer</strong>. Beri nama perangkat (misalnya “Tablet resepsionis”) dan pilih lama sesi (3 sampai 12 bulan).</li>
+          <li>Ketuk <strong>Buat kode</strong>. Kode berlaku 10 menit dan hanya bisa dipakai sekali.</li>
+          <li>Di komputer atau tablet, buka <a href="https://book.elolabs.app/team">book.elolabs.app/team</a> di browser dan masukkan kode.</li>
+        </ol>
+        <ul>
+          <li><strong>Perangkat bersama</strong> (hingga 2): melihat agenda seluruh tim, menambah janji, mengubah jam janji online, memindahkan janji ke barber lain, menerima pembayaran, dan mencatat pengeluaran. Laporan dan pengaturan manajer tertutup.</li>
+          <li><strong>Login manajer</strong> (hingga 3): komputer atau tablet Anda sendiri, dengan laporan dan pengaturan.</li>
+          <li>Sesi ditampilkan berdasarkan nama. Sebagai manajer, Anda dapat menutup satu sesi dari jarak jauh kapan saja di <strong>Tim → Login web</strong> (berguna untuk perangkat yang terlupa).</li>
+          <li>Komputer tidak menerima notifikasi push; gunakan aplikasi untuk itu.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>8. Catat pengeluaran</summary>
+        <p>Hanya manajer dan perangkat bersama yang dapat mencatat pengeluaran; barber tidak bisa.</p>
+        <ul>
+          <li><strong>Di perangkat bersama</strong>: di bilah bawah, buka <strong>Menu → Pengeluaran → + Tambah pengeluaran</strong>. Isi <strong>Tanggal</strong>, <strong>Kategori</strong> (Perlengkapan / Tetap / Peralatan / Lainnya), <strong>Nama pengeluaran</strong>, dan <strong>Jumlah</strong>, lalu ketuk <strong>Simpan</strong>. Tanggal dan jumlah wajib diisi. Jendela yang sama menampilkan 3 bulan terakhir; perangkat bersama hanya melihat pengeluaran yang dimasukkan di perangkat bersama.</li>
+          <li><strong>Manajer</strong>: di tab <strong>Laporan</strong>, ketuk kotak <strong>Pengeluaran</strong> untuk membuka daftar pengeluaran. <strong>+ Tambah pengeluaran</strong> pada kotak itu langsung menuju pengeluaran baru.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>9. Pengaturan: apa di mana?</summary>
+        <ul>
+          <li><strong>Pengaturan Team</strong> (di tab Tim): Barber bisa saling melihat agenda · Barber bisa melihat nomor telepon pelanggan (nonaktif secara default) · Barber bisa melihat pendapatannya sendiri · Saya juga bekerja sebagai barber · Beri tahu saya booking online barber lain (nonaktif secara default).</li>
+          <li><strong>Jam kerja</strong> (di Pengaturan): jam untuk setiap hari, dan <strong>Tutup sementara</strong> untuk hari libur dan hari khusus. Booking online ditutup pada hari-hari itu; janji yang sudah ada tidak dibatalkan.</li>
+          <li><strong>Layanan dan harga</strong> (di Pengaturan): nama layanan, harga, dan durasi.</li>
+          <li><strong>Booking online</strong> (di Pengaturan): apakah pelanggan memilih barber atau salon yang menentukan, berapa lama pemberitahuan di muka yang diperlukan, dan jam booking.</li>
+          <li><strong>Laporan</strong>: untuk setiap barber, okupansi, hari dan jam kerja, porsi online, dan tidak datang.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>10. Hapus barber</summary>
+        <ol>
+          <li>Di ponsel manajer, buka tab <strong>Tim</strong>.</li>
+          <li>Ketuk baris barber di daftar <strong>Barber</strong>.</li>
+          <li>Di halamannya, ketuk tombol merah <strong>Nonaktifkan</strong>. Janji mendatangnya dipindahkan ke barber lain; janji yang sudah lewat tetap bersamanya.</li>
+          <li>Barber nonaktif disembunyikan dari agenda dan halaman pelanggan. Untuk menghapusnya selamanya, buka <strong>Barber nonaktif</strong> di tab Tim, pilih barber, dan ketuk <strong>Hapus</strong>.</li>
+        </ol>
+        <p>Jika barber keluar dari tim lewat ponselnya sendiri, ia tampil sebagai <strong>Tanpa aplikasi</strong> di daftar dan tetap memegang tempatnya di paket Anda sampai Anda menghapusnya.</p>
+      </details>
+
+      <details>
+        <summary>11. Mengubah paket dan saat langganan berakhir</summary>
+        <ul>
+          <li>Naik dari 5 ke 10 berlaku seketika. Saat Anda turun dari 10 ke 5, perubahan dimulai di akhir periode berjalan, dan barber di atas batas 5 (tidak pernah manajer) dinonaktifkan otomatis.</li>
+          <li>Jika langganan berakhir, agenda menjadi hanya-baca dan link online berhenti menerima booking baru. Kotak merah muncul di setiap tab: <strong>Perpanjang langganan</strong> · <strong>Lanjutkan sebagai barber tunggal</strong> · <strong>Unduh catatan Team sebagai file</strong>. Barber dapat melihat janji mereka tetapi tidak dapat mengubah apa pun.</li>
+          <li><strong>Lanjutkan sebagai barber tunggal</strong>: janji Anda sendiri, semua pelanggan, dan pengeluaran pindah ke ponsel Anda. Janji barber lain hanya tersisa di file Excel yang diunduh.</li>
+          <li>Jika Anda memperpanjang, Anda melanjutkan dari tempat terakhir. Jika tidak, catatan Team dihapus setelah 180 hari.</li>
+        </ul>
+      </details>
+
+      <div class="faq-title sub-title">FAQ Team</div>
+
+      <details>
+        <summary>Apa bedanya Team dengan Pro + Online?</summary>
+        <p>Team untuk lebih dari satu barber: agenda bersama dan satu link booking tempat pelanggan bisa memilih barber.</p>
+      </details>
+
+      <details>
+        <summary>Apakah para barber membayar?</summary>
+        <p>Tidak. Hanya manajer yang membeli langganan.</p>
+      </details>
+
+      <details>
+        <summary>Bagaimana jika barber tidak punya aplikasi?</summary>
+        <p>Tambahkan dengan namanya. Anda atau perangkat bersama memasukkan janjinya, dan Anda bisa mengirim undangan nanti.</p>
+      </details>
+
+      <details>
+        <summary>Link undangan tidak berfungsi atau sudah kedaluwarsa.</summary>
+        <p>Kirim ulang dari baris barber. Berlaku 7 hari dan hanya bisa dipakai sekali.</p>
+      </details>
+
+      <details>
+        <summary>Barber mana yang didapat pelanggan?</summary>
+        <p>Tergantung pengaturan Booking online Anda: pelanggan yang memilih atau salon yang menentukan.</p>
+      </details>
+
+      <details>
+        <summary>Mengapa saya tidak bisa langsung menghapus barber?</summary>
+        <p>Ketuk <strong>Nonaktifkan</strong> dulu, lalu <strong>Hapus</strong> dari daftar barber nonaktif.</p>
+      </details>
+
+      <details>
+        <summary>Paket saya penuh.</summary>
+        <p>Tingkatkan paket Anda atau hapus barber yang tidak lagi Anda perlukan. Jika Anda manajer dan tidak memotong rambut, matikan <strong>“Saya juga bekerja sebagai barber”</strong>.</p>
+      </details>
+
+      <details>
+        <summary>Saya ganti ponsel.</summary>
+        <p><strong>Manajer:</strong> pasang aplikasi di ponsel baru, selesaikan langkah sambutan, dan pakai akun toko yang sama (langganan Anda harus aktif). Link dan Team Anda biasanya kembali otomatis; jika tidak, buka <strong>Pengaturan → Booking online</strong> dan ketuk <strong>Pulihkan link saya</strong>, atau lanjutkan dengan Google atau Apple. Ponsel lama kehilangan akses.</p>
+        <p>Jika Anda pindah dari Android ke iPhone (atau sebaliknya), langganan tidak dapat dipindahkan antarplatform. <a href="#support-form">Hubungi kami</a> dan kami akan memindahkan link Anda; jangan buat yang baru.</p>
+        <p><strong>Barber:</strong> manajer mengetuk <strong>Putuskan ponselnya</strong> di halaman barber dan mengirim undangan baru (berlaku 7 hari, hanya bisa dipakai sekali). Barber memasang aplikasi di ponsel baru dan mengetuk link.</p>
+      </details>
+
+      <details>
+        <summary>Bagaimana jika tidak ada internet?</summary>
+        <p>Agenda menampilkan kondisi terakhir yang diketahui, dan janji tidak dapat ditambahkan.</p>
+      </details>
+
+      <details>
+        <summary>Berapa lama data saya disimpan?</summary>
+        <p>Janji dan pengeluaran selama 24 bulan; catatan pelanggan selama Anda berlangganan. Jika langganan berakhir, data dihapus setelah 180 hari. Lihat <a href="/barbernote/privacy#team">Kebijakan Privasi</a> kami.</p>
+      </details>
+
+      <details>
+        <summary>Bagaimana cara menghapus data Team saya?</summary>
+        <p>Hanya manajer yang bisa: <strong>Pengaturan → Akun dan data → “Hapus link saya, koneksi Google saya, dan data Team saya” (di iPhone: “koneksi Apple saya”)</strong>. Catatan Anda diunduh sebagai file sebelum apa pun dihapus. Janji, pelanggan, pengeluaran, serta nama dan foto barber dihapus, dan login serta sesi web barber berakhir. Batalkan langganan Anda secara terpisah di toko.</p>
+        <p>Jika Anda tidak lagi memiliki aplikasi, minta kepada kami lewat email atau formulir (lihat <a href="#delete-account">Hapus link dan akun Anda</a>). Dengan cara ini tidak ada file cadangan yang dibuat. Barber yang punya pertanyaan tentang datanya sendiri dapat bertanya kepada salon atau kami.</p>
+      </details>
+
+      <details>
+        <summary>Bisakah salon mencampur Android dan iPhone?</summary>
+        <p>Bisa. Jika manajer berganti platform, hubungi kami dan kami akan memindahkan link Anda.</p>
+      </details>
+    </div>
+
+    <!-- DELETE LINK AND ACCOUNT -->
+    <section class="delete-card" id="delete-account">
+      <h2>Hapus link dan akun BarberNote Anda</h2>
+      <p>Untuk barber tunggal, BarberNote tidak memiliki akun untuk agenda: janji, pelanggan, dan catatan kas Anda hanya ada di ponsel Anda (untuk paket Team, lihat <a href="#delete-team">Team</a> di bawah). Jika Anda memakai booking online, link booking Anda dan koneksinya ke akun Google Anda (di Android) atau Akun Apple (di iPhone) disimpan di server kami. Anda dapat menghapusnya kapan saja — di aplikasi, atau dengan meminta kepada kami.</p>
+
+      <h3>Hapus di aplikasi</h3>
+      <ol>
+        <li>Buka BarberNote lalu buka <span class="ui">Pengaturan → Booking online</span>.</li>
+        <li>Gulir ke bawah dan ketuk <span class="ui">“Hapus link dan koneksi Google saya”</span> (di iPhone: <span class="ui">“Hapus link dan koneksi Apple saya”</span>).</li>
+        <li>Konfirmasi dengan <span class="ui">Hapus</span>. Anda akan melihat “Link Anda telah dihapus.”</li>
+      </ol>
+
+      <h3>Hapus tanpa aplikasi</h3>
+      <p>Jika Anda tidak lagi memiliki aplikasi, kirim permintaan kepada kami:</p>
+      <ul>
+        <li>gunakan <a href="#support-form" data-topic="delete">formulir di bawah</a> dan pilih topik <span class="ui">“Hapus link / akun saya”</span>, atau</li>
+        <li>kirim email ke <a class="support-email" href="#">support@elolabs.app</a>.</li>
+      </ul>
+      <p>Sertakan nama link Anda (misalnya <em>book.elolabs.app/b/your-shop</em>). Untuk memastikan permintaan berasal dari pemilik link, kami akan mengirim pesan WhatsApp ke nomor telepon salon yang tampil di halaman booking Anda dan meminta Anda mengonfirmasi. Kami menghapus link Anda dalam 7 hari setelah Anda mengonfirmasi.</p>
+      <a href="#support-form" class="delete-btn" data-topic="delete">Minta penghapusan →</a>
+
+      <h3>Apa yang dihapus</h3>
+      <ul>
+        <li>Link booking Anda dan semua isinya: nama salon, telepon, alamat, jam kerja, layanan, dan harga.</li>
+        <li>Koneksi akun Google atau Apple Anda.</li>
+        <li>Data booking online Anda: jam sibuk, pengaturan persetujuan pelanggan, token notifikasi, dan pengenal langganan.</li>
+        <li>Booking online pelanggan Anda, termasuk nama dan nomor telepon mereka. Pelanggan tidak dapat lagi membuka link Anda atau booking online mereka.</li>
+      </ul>
+
+      <h3>Apa yang disimpan</h3>
+      <ul>
+        <li><strong>Nama link Anda</strong> (dan nama link sebelumnya) disimpan dalam daftar terkunci, tanpa data pribadi apa pun, agar tidak ada orang lain yang bisa mengambil link Anda dan menerima pelanggan Anda. Nama itu tidak dapat dipakai lagi — bahkan oleh Anda.</li>
+        <li><strong>Agenda Anda</strong> (barber tunggal tanpa paket Team) — janji, pelanggan, catatan, kas — tidak pernah sampai ke server kami, jadi kami tidak menyimpannya. Agenda tetap di ponsel Anda sampai Anda menghapusnya di sana (Pengaturan → “Reset semua data”) atau menghapus aplikasi.</li>
+      </ul>
+
+      <h3 id="delete-team">Team</h3>
+      <ul>
+        <li><strong>Di aplikasi (manajer):</strong> buka <span class="ui">Pengaturan → Akun dan data → “Hapus link saya, koneksi Google saya, dan data Team saya”</span> (di iPhone: <span class="ui">“…koneksi Apple saya…”</span>). Catatan Anda diunduh sebagai file lebih dulu, lalu dihapus.</li>
+        <li><strong>Apa yang dihapus:</strong> janji, pelanggan, pengeluaran, serta nama dan foto barber. Login dan sesi web barber berakhir. Nama link tetap di daftar terkunci dan tidak dapat dipakai lagi.</li>
+        <li><strong>Tanpa aplikasi:</strong> formulir atau email di atas juga berlaku untuk Team. Kami memastikan kepemilikan lewat pesan WhatsApp ke nomor telepon salon dan menghapus dalam 7 hari setelah Anda mengonfirmasi. Dengan cara ini tidak ada file cadangan yang dibuat.</li>
+        <li><strong>Langganan:</strong> batalkan secara terpisah di toko. Penghapusan tidak membatalkannya.</li>
+        <li><strong>Siapa yang dapat meminta:</strong> hanya manajer yang dapat meminta penghapusan. Barber dapat menghubungi salon atau kami tentang datanya sendiri.</li>
+      </ul>
+
+      <div class="note">
+        <p><strong>Langganan Anda berlanjut.</strong> Menghapus link Anda tidak membatalkan langganan. Untuk berhenti membayar, batalkan di Google Play atau App Store (lihat “Bagaimana cara membatalkan langganan?” di atas).</p>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <div class="form-card">
+      <div class="form-title">Kirim pesan kepada kami</div>
+      <p class="form-sub">Tidak menemukan jawaban di atas? Kami siap membantu.</p>
+
+      <form id="support-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="d0b15246-1cdf-4ab9-af90-dd48ee421998" />
+        <input type="hidden" name="subject" value="BarberNote User Support" />
+        <input type="hidden" name="from_name" value="BarberNote Support Form" />
+        <input type="hidden" name="redirect" value="false" />
+        <div class="field">
+          <label for="name">Nama Anda</label>
+          <input type="text" id="name" name="name" placeholder="Budi Santoso" required />
+        </div>
+        <div class="field">
+          <label for="email">Alamat Email</label>
+          <input type="email" id="email" name="email" placeholder="anda@example.com" required />
+        </div>
+        <div class="field">
+          <label for="topic">Topik</label>
+          <select id="topic" name="topic">
+            <option value="bug">Laporan Bug</option>
+            <option value="billing">Tagihan / Langganan</option>
+            <option value="feature">Permintaan Fitur</option>
+            <option value="delete">Hapus link / akun saya</option>
+            <option value="other">Lainnya</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="message">Pesan</label>
+          <textarea id="message" name="message" placeholder="Jelaskan masalah atau pertanyaan Anda..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Kirim Pesan →</button>
+      </form>
+
+      <div class="success-msg" id="success-msg">✅ Pesan terkirim! Kami akan membalas dalam 1–2 hari kerja.</div>
+
+      <p class="direct-email">Atau kirim email langsung ke <a id="support-email-link" href="#">support@elolabs.app</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <span>© 2026 EloLabs</span>
+    <a href="/barbernote/privacy">Kebijakan Privasi</a>
+  </footer>
+
+    <script>
+    (function () {
+      var sw = document.querySelector('.lang-switch'); if (!sw) return;
+      sw.querySelectorAll('a[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { var B = window.__bnLang; if (B) { B.save(a.getAttribute('data-lang')); a.href = B.dest(a.getAttribute('data-lang')); } });
+      });
+      document.addEventListener('click', function (e) { if (sw.open && !sw.contains(e.target)) sw.open = false; });
+      sw.addEventListener('keydown', function (e) { if (e.key === 'Escape' && sw.open) { sw.open = false; sw.querySelector('summary').focus(); } });
+    })();
+  </script>
+  <script>
+    const T = {"sending":"Mengirim...","send":"Kirim Pesan →","err":"Terjadi kesalahan. Silakan kirim email langsung ke support@elolabs.app","subject":"Delete my link / account"};
+    const u = 'support'; const d = 'elolabs.app';
+    const el = document.getElementById('support-email-link');
+    if (el) { el.href = 'mailto:' + u + '@' + d; el.textContent = u + '@' + d; }
+    document.querySelectorAll('.support-email').forEach(a => {
+      a.href = 'mailto:' + u + '@' + d + '?subject=' + encodeURIComponent(T.subject);
+      a.textContent = u + '@' + d;
+    });
+
+    // "Request deletion" links pick the matching topic in the form.
+    const topic = document.getElementById('topic');
+    document.querySelectorAll('[data-topic]').forEach(a => {
+      a.addEventListener('click', () => { topic.value = a.dataset.topic; });
+    });
+    if (new URLSearchParams(location.search).get('topic') === 'delete') topic.value = 'delete';
+
+    const form = document.getElementById('support-form');
+    const successMsg = document.getElementById('success-msg');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = form.querySelector('.submit-btn');
+      submitBtn.textContent = T.sending;
+      submitBtn.disabled = true;
+      const data = new FormData(form);
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data });
+        const json = await res.json();
+        if (json.success) {
+          form.style.display = 'none';
+          successMsg.style.display = 'block';
+        } else {
+          submitBtn.textContent = T.send;
+          submitBtn.disabled = false;
+          alert(T.err);
+        }
+      } catch {
+        submitBtn.textContent = T.send;
+        submitBtn.disabled = false;
+        alert(T.err);
+      }
+    });
+  </script>
+
+</body>
+</html>
