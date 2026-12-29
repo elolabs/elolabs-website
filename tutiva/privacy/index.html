@@ -4,61 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — Tutiva</title>
+  <meta name="theme-color" content="#141A1D" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/theme.css" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --teal: #1E6B66; --teal2: #165450; --teal3: #EAF2F1; --teal-b: #B9D6D3;
-      --ink: #0D1117; --ink2: #3A4251; --muted: #6B7484;
-      --border: #E8ECF2; --bg: #F7F9FC; --white: #FFFFFF;
+      --panel: #103F3B; --accent: #2EC4B6;
+      --surface-base: #141A1D; --surface-alt: #192125; --surface-card: #1F282C;
+      --line: #273237; --line-strong: #354247;
     }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'DM Sans', sans-serif; background: var(--white); color: var(--ink); }
-
-    nav {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 5vw; height: 64px; border-bottom: 1px solid var(--border);
-    }
-    .nav-back { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color .2s; }
-    .nav-back:hover { color: var(--teal); }
-    .nav-brand { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; color: var(--ink); }
-
-    .content { max-width: 720px; margin: 0 auto; padding: 64px 5vw 100px; }
-    .doc-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 12px; }
-    h1 { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; letter-spacing: -1px; color: var(--ink); margin-bottom: 8px; }
-    .updated { font-size: 13px; color: var(--muted); margin-bottom: 40px; }
-
-    .highlight-box {
-      background: var(--teal3); border: 1px solid var(--teal-b);
-      border-radius: 16px; padding: 24px 28px; margin-bottom: 36px;
-    }
-    .highlight-box p { font-size: 15px; line-height: 1.7; color: var(--teal2); font-weight: 500; margin: 0; }
-
-    .toc { background: var(--bg); border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; margin-bottom: 16px; }
-    .toc-title { font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
-    .toc ol { padding-left: 20px; margin: 0; }
-    .toc li { font-size: 14px; line-height: 1.9; color: var(--ink2); }
-    .toc a { color: var(--ink2); text-decoration: none; }
-    .toc a:hover { color: var(--teal); }
-
-    h2 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: var(--ink); margin: 40px 0 12px; scroll-margin-top: 20px; }
-    p { font-size: 15px; line-height: 1.75; color: var(--ink2); margin-bottom: 14px; }
-    ul { padding-left: 20px; margin-bottom: 14px; }
-    ul li { font-size: 15px; line-height: 1.75; color: var(--ink2); margin-bottom: 6px; }
-    a { color: var(--teal); }
-
-    footer {
-      padding: 32px 5vw; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-    }
-    footer span { font-size: 13px; color: var(--muted); }
-    footer a { font-size: 13px; color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--teal); }
+    :root { --teal: var(--accent); }
+    body.doc .content { overflow-wrap: break-word; }
+    body.doc h2 { scroll-margin-top: 20px; }
+    body.doc .toc-title { margin-bottom: 10px; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
+    body.doc .toc ol { margin: 0; }
   </style>
 </head>
-<body>
+<body class="doc">
 
   <nav>
     <a href="/tutiva" class="nav-back">← Tutiva</a>
